@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ngữ văn 12 • Kết nối tri thức: So sánh, đánh giá hai tác phẩm truyện</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --success: #047857;
+      --purple: #6d28d9;
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --body-fs: 22px;
+      --ui-fs: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      font-size: var(--ui-fs);
+    }
+    button, select, input, textarea, label { touch-action: manipulation; }
+    .slide button, .slide select, .slide input, .slide textarea, .slide label { font-size: var(--body-fs); }
+
+    .student-quickbar {
+      display: none;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 5px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+    body.student-mode .student-quickbar { display: flex; }
+    .sq-btn {
+      white-space: nowrap;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+      z-index: 20;
+      font-size: 13.5px;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topbar .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .topbar .btn:hover { background: #475569; }
+    .topbar .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .topbar .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    select.slide-select {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      max-width: 360px;
+    }
+    .progress-wrap { height: 3px; background: #334155; width: 100%; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-warn { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .stage {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1360px;
+      height: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      padding: 16px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: var(--body-fs);
+      line-height: 1.48;
+      text-align: justify;
+      animation: fadeIn 0.2s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-mini-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: calc(var(--body-fs) * 1.15);
+      color: var(--primary);
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .method-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .method-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .timer-inline { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; }
+    .timer-inline .btn { padding: 4px 10px; font-size: 16px; }
+    .timer-val { font-family: monospace; font-weight: 800; color: #b91c1c; min-width: 72px; text-align: center; }
+
+    .prompt-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .reveal-item { transition: opacity 0.25s ease; }
+    .reveal-item.is-hidden { display: none; }
+    body.student-mode .reveal-item.is-hidden.allow-student { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .card.accent { border-left-color: var(--accent); background: #fffbeb; }
+    .card.success { border-left-color: var(--success); background: #ecfdf5; }
+    .card.purple { border-left-color: var(--purple); background: #f5f3ff; }
+    .card h3 { margin: 0 0 8px 0; font-size: calc(var(--body-fs) * 1.02); font-weight: 800; color: var(--primary); text-align: left; }
+    .card.accent h3 { color: var(--accent); }
+    .card.success h3 { color: var(--success); }
+    .card.purple h3 { color: var(--purple); }
+    .card p, .card li { text-align: justify; }
+
+    /* Quy ước màu hệ thống lập luận theo yêu cầu GV:
+       - Vấn đề nghị luận: Màu đỏ
+       - Tên tác giả, tác phẩm: In đậm
+       - Luận điểm: Màu xanh dương
+       - Lí lẽ: Màu xanh lá
+       - Dẫn chứng: Màu tím
+       - Phân tích rõ lí lẽ và bằng chứng: Màu đen
+       - Từ nối / Thao tác: Màu nâu cam */
+    .c-vd, .c-red-bold { color: #dc2626; font-weight: 700; }
+    .c-tgtp { font-weight: 800; color: #0f172a; }
+    .c-ld { color: #1d4ed8; font-weight: 700; }
+    .c-ll { color: #047857; font-weight: 600; }
+    .c-dc { color: #6d28d9; font-weight: 600; }
+    .c-pt { color: #000000; font-weight: 400; }
+    .c-other { color: #b45309; font-weight: 600; }
+
+    .no-color .c-vd,
+    .no-color .c-red-bold,
+    .no-color .c-ld,
+    .no-color .c-ll,
+    .no-color .c-dc,
+    .no-color .c-pt,
+    .no-color .c-other {
+      color: inherit;
+      font-weight: inherit;
+    }
+    .no-color .c-tgtp {
+      color: inherit;
+      font-weight: 800;
+    }
+
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .legend-chip { font-size: 15.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; }
+
+    /* Cover */
+    .cover-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .cover-org { font-weight: 800; color: var(--primary); text-align: center; }
+    .cover-main h1 { font-family: 'Merriweather', Georgia, serif; font-size: calc(var(--body-fs) * 1.28); color: var(--primary); margin: 12px 0; line-height: 1.3; text-align: center; }
+    .cover-sub { color: var(--accent); font-weight: 700; text-align: center; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: calc(var(--body-fs) * 0.88);
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      text-align: center;
+      border: 1px solid #94a3b8;
+    }
+    table.data-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      text-align: justify;
+    }
+
+    /* Pair layout cho ngữ liệu tham khảo song song với Thảo luận & Phân tích, nhận xét */
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .pair-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .excerpt-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: justify;
+      line-height: 1.5;
+    }
+    .excerpt-card p { margin-bottom: 8px; text-indent: 1.4em; text-align: justify; }
+    .excerpt-card p:last-child { margin-bottom: 0; }
+
+    .comment-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+      line-height: 1.48;
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comment-card p { text-align: justify; margin-bottom: 6px; }
+
+    .q4-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+    .q4-box-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .q4-box textarea {
+      min-height: 64px;
+      font-size: 17px;
+      padding: 6px 9px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .q4-box label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      display: block;
+      text-align: left;
+    }
+
+    .grp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .grp-tab { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 11px; font-size: 17px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .grp-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grp-pane { display: none; }
+    .grp-pane.active { display: block; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      margin-top: 4px;
+      background: #fff;
+      color: var(--text);
+      text-align: justify;
+    }
+    textarea { min-height: 108px; resize: vertical; line-height: 1.48; }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: justify;
+      padding: 9px 13px;
+      margin: 6px 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .essay-box {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: justify;
+      line-height: 1.56;
+    }
+    .essay-box p { text-indent: 1.5em; margin-bottom: 10px; text-align: justify; }
+
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f766e; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 15px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 999; display: none; max-width: 92vw; text-align: center; }
+
+    .bottombar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom, 0px)) 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .pair-row { grid-template-columns: 1fr !important; }
+      .slide { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      .hide-mobile { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="student-quickbar" aria-label="Đi nhanh tới trang">
+    <button type="button" class="sq-btn" onclick="goToSlide(0)">1. Bìa</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(1)">2. Khởi động</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(2)">3. I. Yêu cầu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(3)">4. II. Ngữ liệu (1)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(4)">5. II. Ngữ liệu (2)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(5)">6. II. Tóm tắt &amp; KN</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(6)">7. III. Quy trình &amp; Dàn ý</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(7)">8. III. Bố cục &amp; Lập dàn ý</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(8)">9. III. Tìm ý &amp; đối chiếu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(9)">10. III. Định hướng 2 cách</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(10)">11. III. Công thức triển khai</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(11)">12. III. Tự viết bài</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(12)">13. IV. Bảng kiểm</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(13)">14. IV. Bài viết mẫu</button>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-group">
+      <button class="btn" onclick="prevSlide()">◀ Trước</button>
+      <select id="slideSelect" class="slide-select" onchange="goToSlide(Number(this.value))" aria-label="Chọn trang"></select>
+      <button class="btn" onclick="nextSlide()">Sau ▶</button>
+      <button class="btn btn-primary" onclick="revealNext()">→</button>
+      <button id="btnStudentMode" class="btn" onclick="toggleStudentMode()">Chế độ HS</button>
+      <button class="btn btn-success hide-mobile" onclick="revealAll()">👁 Hiện tất cả</button>
+    </div>
+    <div class="topbar-group hide-mobile">
+      <button class="btn" onclick="changeFont(-0.08)">A-</button>
+      <button class="btn" onclick="changeFont(0.08)">A+</button>
+      <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+      <button class="btn btn-primary" onclick="downloadHtml()">⬇ Tải về</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <!-- SLIDE 1: TRANG BÌA -->
+    <section class="slide active" data-title="1. Trang bìa bài giảng">
+      <div class="cover-box">
+        <div class="cover-org">
+          SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG • TRƯỜNG THPT THẠNH MỸ TÂY<br>
+          <span style="color:#b45309;">NGỮ VĂN 12 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+        </div>
+        <div class="cover-main">
+          <span class="tag">Kĩ năng Viết • Đối chiếu hai tác phẩm truyện</span>
+          <h1>VIẾT BÀI VĂN NGHỊ LUẬN SO SÁNH, ĐÁNH GIÁ HAI TÁC PHẨM TRUYỆN</h1>
+          <div class="cover-sub">Ngữ văn 12 • Kết nối tri thức với cuộc sống</div>
+        </div>
+        <div class="cover-meta">
+          <div><strong>Giáo viên:</strong> Nguyễn Phượng Hằng</div>
+          <div><strong>Đơn vị:</strong> Trường THPT Thạnh Mỹ Tây</div>
+          <div><strong>Môn học:</strong> Ngữ văn 12</div>
+          <div><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: KHỞI ĐỘNG -->
+    <section class="slide" data-title="2. Khởi động">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện</span>
+        <span>Trang 2 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">KHỞI ĐỘNG</h2>
+        <span class="tag">Kết nối tri thức</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhiệm vụ cá nhân</span> Chọn đáp án đúng nhất cho câu hỏi khởi động để kích hoạt kiến thức nền về kiểu bài nghị luận so sánh, đánh giá hai tác phẩm truyện.</div>
+      </div>
+
+      <div class="card">
+        <h3>Câu hỏi khởi động</h3>
+        <p style="margin-bottom:8px;">Khi so sánh, đánh giá hai tác phẩm truyện cùng đề tài hoặc giai đoạn văn học, trọng tâm lập luận cần làm rõ là gì?</p>
+        <button type="button" class="opt-btn" onclick="checkWarmup(this, false)">A. Tóm tắt cốt truyện của từng truyện một cách độc lập rồi liệt kê vài chi tiết giống nhau</button>
+        <button type="button" class="opt-btn" onclick="checkWarmup(this, true)">B. Nêu mục đích, cơ sở so sánh và thông tin khái quát; làm rõ tương đồng, khác biệt về nội dung – hình thức; rút ra nhận xét, đánh giá và ý nghĩa</button>
+        <button type="button" class="opt-btn" onclick="checkWarmup(this, false)">C. Chỉ nêu cảm nhận yêu/ghét cá nhân mà không đối chiếu tình huống, nhân vật, ngôi kể hay cá tính sáng tạo</button>
+        <button type="button" class="opt-btn" onclick="checkWarmup(this, false)">D. Chỉ thống kê số lượng nhân vật của hai truyện ngắn</button>
+        <div id="warmupFb" style="font-weight:700; margin-top:8px; display:none;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: I. YÊU CẦU -->
+    <section class="slide" data-title="3. I. Yêu cầu">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • I. Yêu cầu kiểu bài &amp; Bảng tiêu chí so sánh truyện</span>
+        <span>Trang 3 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">I. YÊU CẦU</h2>
+        <span class="tag">Yêu cầu SGK &amp; Tiêu chí chuyên đề</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Yêu cầu cần đạt</span> Bấm <strong>→</strong> mở 5 yêu cầu cốt lõi của kiểu bài, sau đó đối chiếu <strong>Bảng tiêu chí Nội dung (10 phương diện) và Nghệ thuật (12 phương diện)</strong> trích từ tài liệu chuyên đề.</div>
+      </div>
+
+      <div class="card accent">
+        <h3>1. Yêu cầu đối với bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện (SGK KNTT)</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-vd">• 5 yêu cầu cốt lõi:</span> <span class="c-ll">(1) Nêu mục đích và cơ sở so sánh, đánh giá hai tác phẩm truyện; (2) Trình bày thông tin khái quát về hai tác phẩm; (3) Làm rõ điểm tương đồng và khác biệt trên phương diện nội dung, hình thức theo mục đích, phạm vi đã xác định; (4) Rút ra nhận xét, đánh giá cần thiết, phù hợp căn cứ kết quả so sánh; (5) Nêu ý nghĩa của việc đánh giá thông qua so sánh.</span></p>
+      </div>
+
+      <div class="card">
+        <h3>2. Bảng tiêu chí so sánh về Nội dung và Nghệ thuật truyện (theo chuyên đề)</h3>
+        <table class="data-table">
+<thead><tr><th style="width:50%;">Tiêu chí Nội dung (10 phương diện)</th><th style="width:50%;">Tiêu chí Nghệ thuật (12 phương diện)</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600; text-align:left;">1. Đề tài</td><td style="font-weight:600; text-align:left;">1. Cốt truyện</td></tr>
+<tr><td style="font-weight:600; text-align:left;">2. Bức tranh hiện thực đời sống</td><td style="font-weight:600; text-align:left;">2. Tình huống truyện</td></tr>
+<tr><td style="font-weight:600; text-align:left;">3. Chủ đề</td><td style="font-weight:600; text-align:left;">3. Xây dựng nhân vật</td></tr>
+<tr><td style="font-weight:600; text-align:left;">4. Hoàn cảnh, số phận nhân vật</td><td style="font-weight:600; text-align:left;">4. Miêu tả tâm lí nhân vật</td></tr>
+<tr><td style="font-weight:600; text-align:left;">5. Phẩm chất, vẻ đẹp nhân vật</td><td style="font-weight:600; text-align:left;">5. Ngôi kể</td></tr>
+<tr><td style="font-weight:600; text-align:left;">6. Khát vọng, ước mơ</td><td style="font-weight:600; text-align:left;">6. Điểm nhìn trần thuật</td></tr>
+<tr><td style="font-weight:600; text-align:left;">7. Cảm hứng nhân đạo</td><td style="font-weight:600; text-align:left;">7. Chi tiết nghệ thuật</td></tr>
+<tr><td style="font-weight:600; text-align:left;">8. Thái độ, tình cảm của nhà văn</td><td style="font-weight:600; text-align:left;">8. Không gian, thời gian nghệ thuật</td></tr>
+<tr><td style="font-weight:600; text-align:left;">9. Tư tưởng, quan niệm về con người và cuộc sống</td><td style="font-weight:600; text-align:left;">9. Ngôn ngữ kể chuyện</td></tr>
+<tr><td style="font-weight:600; text-align:left;">10. Thông điệp</td><td style="font-weight:600; text-align:left;">10. Ngôn ngữ đối thoại, độc thoại</td></tr>
+<tr><td style="font-weight:600; text-align:left;"></td><td style="font-weight:600; text-align:left;">11. Giọng điệu trần thuật</td></tr>
+<tr><td style="font-weight:600; text-align:left;"></td><td style="font-weight:600; text-align:left;">12. Kết thúc truyện</td></tr>
+</tbody>
+</table>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: II. NGỮ LIỆU THAM KHẢO (PHẦN 1: MỞ ĐẦU & THÔNG TIN KHÁI QUÁT) -->
+    <section class="slide" data-title="4. II. Ngữ liệu tham khảo (Mở – Thông tin)">
+      <div class="lesson-mini-header">
+        <span>Ngữ liệu SGK KNTT (Tr.28–30) • Song song Thảo luận nhóm 4HS &amp; Phân tích, nhận xét</span>
+        <span>Trang 4 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO: MỞ ĐẦU &amp; THÔNG TIN KHÁI QUÁT</h2>
+        <span class="tag">Nhóm 4HS • Song song</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhóm 4HS</span> Thảo luận ngay từng chặng ngữ liệu theo 4 yêu cầu (<em>Nhận xét Mở bài</em>, <em>Hệ thống lập luận</em>, <em>Thao tác nghị luận</em>, <em>Nhận xét Kết bài</em>) → bấm <strong>→</strong> mở phân tích, nhận xét của GV.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tNlP1">06:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tNlP1')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tNlP1')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tNlP1', 360)">6'</button>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="toggleColors()">Bật / Tắt màu</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ nối / Thao tác</span>
+      </div>
+
+      <!-- CẶP 1: MỞ BÀI – CƠ SỞ & MỤC ĐÍCH SO SÁNH -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <div style="text-align:center; font-weight:800; color:var(--primary); margin-bottom:6px;"><span class="c-tgtp">Mảnh trăng cuối rừng</span> và <span class="c-tgtp">Những đứa con trong gia đình</span> – hai truyện ngắn tiêu biểu của văn học cách mạng Việt Nam giai đoạn 1954 – 1975</div>
+          <p><span class="c-ll">Mỗi khi nói đến thành tựu của truyện ngắn cách mạng Việt Nam thuộc giai đoạn văn học 1954 – 1975 viết về đề tài chiến tranh,</span> <span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span> và <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span> <span class="c-ll">là hai trong số những tác phẩm thường được các nhà phê bình nhắc đến đầu tiên.</span> <span class="c-pt">Điều đó có liên quan đến vị trí nổi bật của</span> <span class="c-tgtp">Nguyễn Minh Châu</span> và <span class="c-tgtp">Nguyễn Thi</span> <span class="c-pt">trong đội ngũ những nhà văn – chiến sĩ, lại cùng xuất phát từ ý nghĩa đại diện của hai truyện ngắn này cho cách tiếp cận hiện thực chiến tranh trong văn học một thời.</span></p>
+          <p><span class="c-other">Ở bài viết này,</span> <span class="c-vd">vấn đề sẽ được làm rõ qua so sánh <span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span> và <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span> chính là sự thống nhất trong cảm hứng sáng tác của các nhà văn cách mạng khi viết về cùng một đề tài, bên cạnh đó là cách họ thể hiện phong cách cá nhân độc đáo ở các tác phẩm cụ thể</span> <span class="c-pt">– một điều không dễ làm trong bối cảnh mọi sáng tác văn học phải mang tính định hướng cao và cần được chuốt nhọn thành “vũ khí”.</span></p>
+        </div>
+
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Thảo luận nhóm 4HS &amp; Phân tích, nhận xét Mở bài (Tr.28)</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Phiếu thảo luận 4HS – Chặng Mở bài</div>
+              <label for="nl-p1-mb">• Nhận xét Mở bài (cơ sở, mục đích so sánh, bối cảnh):</label>
+              <textarea id="nl-p1-mb" placeholder="Cơ sở &amp; mục đích so sánh ở Mở bài là gì?..." oninput="saveField('nl-p1-mb')"></textarea>
+              <label for="nl-p1-tt">• Hệ thống lập luận &amp; Thao tác nghị luận chặng này:</label>
+              <textarea id="nl-p1-tt" placeholder="Cách dẫn dắt, đối chiếu vị trí 2 tác giả &amp; thao tác nào mở đầu?..." oninput="saveField('nl-p1-tt')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-vd">• Nhận xét Mở bài:</span> <span class="c-pt">Mở bài xác lập rõ cơ sở so sánh (cùng đề tài chiến tranh 1954–1975, tiêu biểu cho cách tiếp cận hiện thực giai đoạn) và</span> <span class="c-vd">vấn đề nghị luận (làm rõ sự thống nhất trong cảm hứng sáng tác cùng phong cách cá nhân độc đáo của <span class="c-tgtp">Nguyễn Minh Châu</span>, <span class="c-tgtp">Nguyễn Thi</span>).</span></p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-ld">• Phân tích lập luận &amp; thao tác:</span> <span class="c-other">Thao tác so sánh, bình luận</span> <span class="c-pt">mở đường tự nhiên từ thành tựu đề tài chiến tranh đến vấn đề cốt lõi của bài viết, tạo “độ mở” cho toàn bộ hệ thống luận điểm phía sau.</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <!-- CẶP 2: NÉT CHUNG & THÔNG TIN KHÁI QUÁT TỪNG TRUYỆN -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ld">Hai truyện ngắn đều được viết ra trong khoảng nửa cuối thập niên sáu mươi của thế kỉ XX, lúc cuộc kháng chiến chống đế quốc Mỹ xâm lược của nhân dân ta bước vào giai đoạn quyết liệt.</span> <span class="c-ll">Ở cả hai miền Nam, Bắc lúc đó đều nóng bỏng không khí chiến tranh. Tuy nhiên, nét nổi bật trong đời sống tinh thần của mọi người Việt Nam yêu nước là sự bình tĩnh, tự tin, lạc quan và ý chí quyết tâm.</span> <span class="c-pt">Những điều này được các nhà văn nhận thức một cách sâu sắc và từ đó tác phẩm của họ luôn mang cảm hứng khẳng định mạnh mẽ. Điều đáng nói khác là <span class="c-tgtp">Nguyễn Minh Châu</span> và <span class="c-tgtp">Nguyễn Thi</span> không dừng ở việc miêu tả những biểu hiện bên ngoài của đời sống mà luôn tìm cách cắt nghĩa bề sâu của nó, tập trung soi tỏ những điều bí ẩn kì diệu đã làm nên sức mạnh tinh thần to lớn của con người Việt Nam trong hoàn cảnh thử thách khốc liệt.</span></p>
+          <p><span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span> <span class="c-ll">được in vào sách lần đầu năm 1970, trong tập <em>Những vùng trời khác nhau</em> của <span class="c-tgtp">Nguyễn Minh Châu</span>. Truyện gồm một câu chuyện “khung” được kể từ ngôi thứ ba và câu chuyện chính được kể từ ngôi thứ nhất xưng “tôi” của nhân vật Lãm.</span> <span class="c-pt">Cả hai câu chuyện đều diễn ra trong bối cảnh đế quốc Mỹ leo thang đánh phá miền Bắc một cách ác liệt.</span> <span class="c-dc">Nhân một chuyến công tác, chiến sĩ lái xe Lãm dự định sẽ đến thăm Nguyệt, người anh chưa biết mặt nhưng đã thấy cảm mến, nhờ sự giới thiệu và đảm bảo của người chị gái làm việc ở cầu Đá Xanh. Tình cờ, cô gái đi nhờ xe Lãm trong đêm lại chính là người anh đang mong được gặp. Qua thử thách cam go trên chặng đường đầy bom lửa, trước vẻ nhẹ nhõm, thanh thoát và sự bình tĩnh, dũng cảm của “người đi nhờ”, ở Lãm dấy lên một cảm giác “gần như mê muội lẫn cảm phục”. Hai người chia tay, không hỏi han thêm gì về nhau; đến ngày Lãm đến thăm đơn vị thì Nguyệt lại đi công tác.</span> <span class="c-pt">Câu chuyện tình yêu giữa hai người giống như một trò ú tim, mang màu sắc “huyền thoại”, nhưng không phải không có cơ sở hiện thực nếu người đọc nghĩ tới bối cảnh thời chiến của nó.</span></p>
+          <p><span class="c-ll">Đọc truyện <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span> của <span class="c-tgtp">Nguyễn Thi</span> (in lần đầu trong tập <em>Truyện và kí</em>, xuất bản năm 1969), độc giả được đến với một vùng không gian khác và gặp những con người khác: không gian sông nước ở miền Tây Nam Bộ và những nhân vật vừa chớm bước vào tuổi thanh niên. Truyện được kể từ ngôi thứ ba</span> <span class="c-pt">và đúng như nhan đề cho biết, nói về chuyện những đứa con trong một gia đình nông dân có truyền thống yêu nước, cách mạng, phải chịu nỗi đau cha mẹ bị kẻ thù giết.</span> <span class="c-dc">Thừa hưởng từ ba, má đức tính can trường, tháo vát, hai chị em Chiến và Việt lớn lên trong sự đùm bọc của chú Năm và bà con làng xóm, cùng nhập ngũ một lần sau khi thu xếp việc nhà, khiêng bàn thờ má sang gửi nhà chú. Trong một trận chiến đấu, Việt bị thương, ngất đi nhiều lần nhưng mỗi khi hồi tỉnh lại quyết bò đi tìm đồng đội và sẵn sàng chiến đấu; dù đã lập chiến công nhưng Việt vẫn nắn ná chưa muốn viết thư gửi chị vì cho rằng mình chưa làm được bao nhiêu theo tâm nguyện của mẹ.</span></p>
+        </div>
+
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--accent);">Thảo luận nhóm 4HS &amp; Phân tích, nhận xét Nét chung – Thông tin (Tr.28–30)</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Phiếu thảo luận 4HS – Chặng Nét chung &amp; Thông tin</div>
+              <label for="nl-p2-lp">• Hệ thống lập luận (nét chung &amp; giới thiệu 2 truyện):</label>
+              <textarea id="nl-p2-lp" placeholder="Luận điểm nét chung và cách giới thiệu từng truyện có điểm gì đáng chú ý?..." oninput="saveField('nl-p2-lp')"></textarea>
+              <label for="nl-p2-tt">• Thao tác nghị luận &amp; nhận xét dung lượng thông tin:</label>
+              <textarea id="nl-p2-tt" placeholder="Có dùng thao tác phân tích, đối chiếu không? Cách tóm tắt cốt truyện phục vụ gì cho lập luận sau?..." oninput="saveField('nl-p2-tt')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-ld">• Phân tích hệ thống lập luận:</span> <span class="c-pt">Chốt luận điểm chung về bối cảnh nửa cuối thập niên 1960 và tinh thần lạc quan, ý chí cắt nghĩa chiều sâu sức mạnh tinh thần; sau đó trình bày thông tin khái quát (1970, ngôi 1/3, Lãm – Nguyệt; 1969, ngôi 3, miền Tây Nam Bộ, Chiến – Việt).</span></p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">• Nhận xét thao tác &amp; dung lượng:</span> <span class="c-pt">Kết hợp</span> <span class="c-other">so sánh, phân tích, giới thiệu/tóm tắt có chọn lọc</span>; <span class="c-pt">phần giới thiệu truyện hơi dài nhưng chọn lọc sát các chi tiết làm tiền đề cho luận điểm tương đồng – khác biệt.</span></p>
+          </div>
+          <button type="button" class="btn btn-warn" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: II. NGỮ LIỆU THAM KHẢO (PHẦN 2: TƯƠNG ĐỒNG, NÉT RIÊNG & KẾT LUẬN) -->
+    <section class="slide" data-title="5. II. Ngữ liệu tham khảo (Tương đồng – Kết)">
+      <div class="lesson-mini-header">
+        <span>Ngữ liệu SGK KNTT (Tr.30–31 &amp; Kết) • Song song Thảo luận nhóm 4HS &amp; Phân tích, nhận xét</span>
+        <span>Trang 5 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO: TƯƠNG ĐỒNG, NÉT RIÊNG &amp; KẾT</h2>
+        <span class="tag">Nhóm 4HS • Song song</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhóm 4HS</span> Thảo luận 4 yêu cầu trên phần tương đồng, nét riêng và kết luận ngữ liệu → bấm <strong>→</strong> mở phân tích, nhận xét của GV.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tNlP2">06:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tNlP2')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tNlP2')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tNlP2', 360)">6'</button>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="toggleColors()">Bật / Tắt màu</button>
+      </div>
+
+      <!-- CẶP 3: TƯƠNG ĐỒNG & NÉT RIÊNG TRONG CÁCH VIẾT -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-other">Qua phần tóm tắt cốt truyện ở trên, có thể thấy</span> <span class="c-ld">cả hai tác phẩm đều cố gắng làm sáng tỏ chủ nghĩa anh hùng bao trùm đời sống tinh thần của cả dân tộc trong cuộc kháng chiến.</span> <span class="c-ll">Nhân vật nào cũng tràn đầy tinh thần cách mạng, dám đương đầu mọi thử thách bằng sự kiên cường, dẻo dai đáng khâm phục; mọi hành động đều diễn ra tự nhiên theo đạo lí sống chung của cộng đồng.</span> <span class="c-dc">Ở truyện <span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span>, Nguyệt vẫn kiên tâm chờ đợi Lãm bằng lòng tin tuyệt đối, giúp Lãm dập lửa cứu xe, đẩy Lãm vào chỗ trú an toàn khi bom dội, thản nhiên nói về vết thương của mình. Tương tự, ở <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span>, hai chị em Chiến, Việt tranh nhau đi bộ đội, được chú Năm và đơn vị đồng thuận; cuốn sổ gia đình ghi chép mọi việc qua năm tháng.</span> <span class="c-pt">Tất cả hành xử ấy không diễn ra đột ngột mà hướng về đạo lí tự nhiên của đời sống cộng đồng, như sông thì phải chảy về với biển.</span></p>
+          <p><span class="c-ll">Cả hai truyện ngắn không thiếu các chi tiết nói về khuôn mặt hung bạo của chiến tranh</span> <span class="c-dc">(máy bay ập tới thình lình, bom đánh sập cầu Đá Xanh trong <span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span>; giặc chặt đầu người kháng chiến, đạn ca-nông bắn bừa bãi vào làng xóm trong <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span>).</span> <span class="c-ll">Nhưng điều đọng lại ở người đọc luôn là cảm giác tin yêu, ấm áp làm nên chất thơ của mỗi truyện:</span> <span class="c-dc">vẻ đẹp thanh tân “giản dị và mát mẻ như sương núi toả ra” của Nguyệt, “mảnh trăng khuyết đứng yên ở cuối trời, sáng trong như một mảnh bạc” (<span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span>), mùi hoa cam thoang thoảng nơi chị em Chiến, Việt khiêng bàn thờ má đi qua, điệu cười lớn lên của chàng tân binh Việt (<span class="c-tgtp"><em>Những đứa con trong gia đình</em></span>).</span> <span class="c-pt">Rõ ràng, một phần do cách tiếp cận hiện thực như vậy, các tác phẩm của <span class="c-tgtp">Nguyễn Minh Châu</span>, <span class="c-tgtp">Nguyễn Thi</span> thấm đẫm tính sử thi và cảm hứng lãng mạn, thống nhất với đặc điểm chung của mọi tác phẩm văn học cách mạng được viết vào giai đoạn đó.</span></p>
+          <p><span class="c-ll">Phong cách thời đại tuy chi phối cách viết của từng tác giả nhưng không hoàn toàn lấn át phong cách cá nhân mỗi nhà văn.</span> <span class="c-ld">Để thể hiện ý đồ cắt nghĩa chiều sâu của “tinh thần, ý chí Việt Nam”, <span class="c-tgtp">Nguyễn Minh Châu</span> nghiêng về tổ chức tác phẩm theo kiểu luận đề và để cho nhân vật trực tiếp nói những lời mang màu sắc chính luận rõ nét:</span> <span class="c-dc">“Trong tâm hồn người con gái nhỏ bé, tình yêu và niềm tin mãnh liệt vào cuộc sống, cái sợi chỉ xanh óng ánh ấy, bao nhiêu bom đạn giội xuống cũng không hề đứt, không thể nào tàn phá nổi ư?”.</span> <span class="c-ld">Trong khi đó, <span class="c-tgtp">Nguyễn Thi</span> lại dày công chọn lọc các chi tiết nóng hổi tính hiện thực</span> <span class="c-dc">như cuốn sổ gia đình, bàn thờ người mẹ, những cuộc đối thoại trẻ con,...</span> <span class="c-pt">để người đọc nghiệm ra cội rễ của những hành động mà nhân vật đã thực hiện; cảnh sắc và con người miền Tây Nam Bộ hiện lên sống động khiến tác phẩm mang dáng dấp một tiểu thuyết thu nhỏ.</span></p>
+          <p><span class="c-ld">Ở <span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span>, tình huống truyện là điều được tác giả hết sức chăm chút; còn ở <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span>, câu chuyện được kể theo dòng hồi ức đứt nối với bút pháp “dòng ý thức” và thủ pháp đồng hiện.</span> <span class="c-dc">Nguyễn Minh Châu cân nhắc đặt tên nhân vật (chị Tính, anh Lãm, cô Nguyệt, chị “Nguyệt lão”) có sự hô ứng nhịp nhàng; còn Nguyễn Thi giúp độc giả “đọc” được bề sâu tâm hồn nhân vật Việt qua mạch hồi ức.</span> <span class="c-other">Như vậy,</span> <span class="c-pt">tuy nhập vào dàn đồng ca của văn học thời chiến, hai tác phẩm của <span class="c-tgtp">Nguyễn Minh Châu</span> và <span class="c-tgtp">Nguyễn Thi</span> vẫn cho thấy rõ cá tính sáng tạo của mỗi người, nói lên sự đa dạng của một nền văn học hướng về nhân dân.</span></p>
+        </div>
+
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--success);">Thảo luận nhóm 4HS &amp; Phân tích, nhận xét Tương đồng – Nét riêng (Tr.30–31)</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Phiếu thảo luận 4HS – Tương đồng &amp; Nét riêng</div>
+              <label for="nl-p3-lp">• Hệ thống lập luận (tương đồng nội dung/nghệ thuật &amp; nét riêng):</label>
+              <textarea id="nl-p3-lp" placeholder="Tương đồng được triển khai thế nào? Nét riêng của 2 tác giả khác nhau ra sao?..." oninput="saveField('nl-p3-lp')"></textarea>
+              <label for="nl-p3-tt">• Thao tác nghị luận &amp; dẫn chứng thuyết phục:</label>
+              <textarea id="nl-p3-tt" placeholder="Chỉ ra thao tác so sánh, phân tích, chứng minh, bình luận cùng dẫn chứng tiêu biểu..." oninput="saveField('nl-p3-tt')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-ld">• Phân tích hệ thống lập luận:</span> <span class="c-pt">Chuyển ý mạch lạc từ tóm tắt cốt truyện sang luận điểm tương đồng (chủ nghĩa anh hùng, đạo lí cộng đồng, chi tiết chiến tranh &amp; chất thơ – sử thi, cảm hứng lãng mạn), rồi chuyển sang đối lập nét riêng (<span class="c-tgtp">Nguyễn Minh Châu</span>: kiểu luận đề, lời chính luận, tình huống &amp; tên gọi; <span class="c-tgtp">Nguyễn Thi</span>: chi tiết Nam Bộ, hồi ức đứt nối, dòng ý thức &amp; đồng hiện).</span></p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">• Nhận xét thao tác &amp; dẫn chứng:</span> <span class="c-pt">Vận dụng nhuần nhuyễn</span> <span class="c-other">so sánh (tương đồng &amp; tương phản), phân tích, chứng minh, bình luận</span> <span class="c-pt">kèm</span> <span class="c-dc">dẫn chứng sát ngữ liệu (Nguyệt, Chiến – Việt, sổ gia đình, bàn thờ má, câu thoại chính luận, tên nhân vật)</span> <span class="c-pt">tạo sức thuyết phục cao.</span></p>
+          </div>
+          <button type="button" class="btn btn-success" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <!-- CẶP 4: KẾT LUẬN CHUNG -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-vd"><span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span> và <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span> là những sáng tác mang dấu ấn thời đại rõ nét.</span> <span class="c-pt">Giờ đây, viết về cuộc chiến đã qua, các nhà văn có thể có cách tiếp cận khác và sử dụng những phương thức, phương tiện biểu hiện nghệ thuật khác, đa dạng hơn, mới mẻ hơn.</span> <span class="c-vd">Tuy nhiên, không thể phủ nhận rằng những tác phẩm được viết ra trong khói lửa chiến tranh vẫn mang một vẻ đẹp riêng, vì ở vào thời điểm đó, những tác phẩm này đã tìm được sự đồng vọng sâu sắc trong lòng biết bao con người tin tưởng vào sự lựa chọn vì phẩm giá của một dân tộc.</span></p>
+          <p style="text-align:right; font-style:italic; color:var(--muted);">(Nhóm biên soạn – SGK Ngữ văn 12, Kết nối tri thức với cuộc sống)</p>
+        </div>
+
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--purple);">Thảo luận nhóm 4HS &amp; Nhận xét Kết bài (Tr.31)</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Phiếu thảo luận 4HS – Kết bài</div>
+              <label for="nl-p4-kb">• Nhận xét Kết bài (vẻ đẹp riêng &amp; ý nghĩa đánh giá qua so sánh):</label>
+              <textarea id="nl-p4-kb" placeholder="Kết bài khẳng định điều gì về tác phẩm thời chiến và ý nghĩa đánh giá?... " oninput="saveField('nl-p4-kb')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-vd">• Nhận xét Kết bài:</span> <span class="c-pt">Khép lại gọn ghẽ, sâu sắc bằng việc đặt tác phẩm thời chiến trong tương quan với sáng tác hậu chiến hiện nay; khẳng định vẻ đẹp riêng và sự đồng vọng vì phẩm giá dân tộc, đáp ứng yêu cầu nêu ý nghĩa đánh giá qua so sánh.</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: II. NGỮ LIỆU THAM KHẢO (TÓM TẮT LẬP LUẬN & RÚT KINH NGHIỆM VIẾT) -->
+    <section class="slide" data-title="6. II. Ngữ liệu tham khảo (Tóm tắt &amp; Kinh nghiệm)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • Tổng kết cấu trúc lập luận ngữ liệu &amp; kinh nghiệm viết bài</span>
+        <span>Trang 6 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO: TÓM TẮT LẬP LUẬN &amp; KINH NGHIỆM</h2>
+        <span class="tag">Chốt kiến thức</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Tổng kết ngữ liệu</span> Bấm <strong>→</strong> mở lần lượt sơ đồ tóm tắt hệ thống lập luận và 4 bài học kinh nghiệm khi viết bài văn so sánh, đánh giá hai truyện.</div>
+      </div>
+
+      <div class="card">
+        <h3>Tóm tắt hệ thống lập luận của ngữ liệu tham khảo</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">Chặng lập luận</th>
+              <th style="width:38%;">Luận điểm / Trọng tâm triển khai</th>
+              <th style="width:40%;">Lí lẽ &amp; Dẫn chứng tiêu biểu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="reveal-item is-hidden allow-student">
+              <td style="text-align:center; font-weight:700;">Mở đầu (Cơ sở &amp; Mục đích)</td>
+              <td><span class="c-vd">Nêu cơ sở đề tài chiến tranh (1954–1975) và mục đích làm rõ sự thống nhất cảm hứng cùng phong cách cá nhân.</span></td>
+              <td><span class="c-pt">Vị trí <span class="c-tgtp">Nguyễn Minh Châu</span> &amp; <span class="c-tgtp">Nguyễn Thi</span>; bối cảnh văn học định hướng cao nhưng vẫn cần nét riêng.</span></td>
+            </tr>
+            <tr class="reveal-item is-hidden allow-student">
+              <td style="text-align:center; font-weight:700;">Nét chung &amp; Thông tin khái quát</td>
+              <td><span class="c-ld">Bối cảnh kháng chiến quyết liệt; tinh thần bình tĩnh, lạc quan; giới thiệu 2 truyện.</span></td>
+              <td><span class="c-dc"><span class="c-tgtp"><em>Mảnh trăng cuối rừng</em></span> (1970, ngôi 1/3, Lãm – Nguyệt); <span class="c-tgtp"><em>Những đứa con trong gia đình</em></span> (1969, ngôi 3, Chiến – Việt).</span></td>
+            </tr>
+            <tr class="reveal-item is-hidden allow-student">
+              <td style="text-align:center; font-weight:700;">Điểm tương đồng</td>
+              <td><span class="c-ld">Chủ nghĩa anh hùng, hành xử theo đạo lí cộng đồng; chất thơ – sử thi và cảm hứng lãng mạn.</span></td>
+              <td><span class="c-dc">Nguyệt, Chiến – Việt, sổ gia đình, bàn thờ má; chi tiết chiến tranh ác liệt hòa quyện vẻ đẹp trong sáng, tin yêu.</span></td>
+            </tr>
+            <tr class="reveal-item is-hidden allow-student">
+              <td style="text-align:center; font-weight:700;">Nét riêng cách viết</td>
+              <td><span class="c-ld">Mỗi nhà văn tạo cá tính nghệ thuật riêng trong “dàn đồng ca” thời chiến.</span></td>
+              <td><span class="c-pt"><span class="c-tgtp">Nguyễn Minh Châu</span>: kiểu luận đề, lời chính luận, tình huống &amp; tên gọi; <span class="c-tgtp">Nguyễn Thi</span>: chi tiết Nam Bộ, hồi ức đứt nối, dòng ý thức &amp; đồng hiện.</span></td>
+            </tr>
+            <tr class="reveal-item is-hidden allow-student">
+              <td style="text-align:center; font-weight:700;">Kết luận chung</td>
+              <td><span class="c-vd">Khẳng định vẻ đẹp riêng của văn học thời chiến và ý nghĩa đánh giá qua so sánh.</span></td>
+              <td><span class="c-pt">Sự đồng vọng sâu sắc vì phẩm giá dân tộc; trân trọng giá trị lịch sử – thẩm mĩ của tác phẩm.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card accent">
+        <h3>Rút kinh nghiệm khi viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-vd">• 1. Không biến bài so sánh thành hai bài phân tích rời rạc:</span> <span class="c-pt">Luôn đặt hai truyện trong cùng một mối tương quan đối chiếu theo từng phương diện (tương đồng trước/song hành, khác biệt sau, có từ ngữ chuyển ý rõ ràng).</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• 2. Đối chiếu đủ cả nội dung lẫn hình thức nghệ thuật:</span> <span class="c-pt">Không chỉ so sánh đề tài, nhân vật mà phải chỉ ra ngôi kể, mạch kể, tình huống, chi tiết, giọng điệu và cá tính sáng tạo của từng tác giả.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• 3. Gắn lí lẽ, dẫn chứng với lí giải nguyên nhân/điều kiện:</span> <span class="c-pt">Mỗi nhận xét đều cần dẫn chứng cụ thể từ tác phẩm và lí giải vì sao có sự giống/khác nhau (hoàn cảnh thời đại, quan niệm nghệ thuật, phong cách cá nhân).</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-vd">• 4. Nâng tầm nhận xét, đánh giá và ý nghĩa so sánh:</span> <span class="c-pt">Rút ra đánh giá công bằng, đặt tác phẩm trong bối cảnh lịch sử – văn học và làm nổi bật ý nghĩa của việc đánh giá thông qua so sánh.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: III. THỰC HÀNH VIẾT - QUY TRÌNH VIẾT & LẬP DÀN Ý CHUẨN -->
+    <section class="slide" data-title="7. III. Thực hành viết (Quy trình &amp; Dàn ý chuẩn)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện</span>
+        <span>Trang 7 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: QUY TRÌNH &amp; LẬP DÀN Ý CHUẨN</h2>
+        <span class="tag">4 bước • Dàn ý 3 phần</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Tiến trình thực hành</span> Nắm 4 bước viết và cấu trúc dàn ý chuẩn → bấm <strong>→</strong> để mở lần lượt gợi ý từng phần.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>4 bước viết bài văn nghị luận so sánh truyện</h3>
+          <p><span class="c-ld">• Bước 1 – Chuẩn bị viết:</span> <span class="c-pt">Chọn cặp truyện có điểm tương đồng và khác biệt đáng đối chiếu; xác định rõ cơ sở, mục đích và phạm vi so sánh.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Bước 2 – Tìm ý:</span> <span class="c-pt">Trả lời các câu hỏi về thông tin khái quát, điểm tương đồng, điểm khác biệt, nguyên nhân/điều kiện và ý nghĩa đánh giá.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Bước 3 – Lập dàn ý:</span> <span class="c-pt">Sắp xếp luận điểm mạch lạc theo 3 phần Mở bài – Thân bài – Kết bài, tránh tách rời thành hai bài phân tích riêng lẻ.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Bước 4 – Viết bài &amp; Chỉnh sửa:</span> <span class="c-pt">Triển khai</span> <span class="c-ll">lí lẽ</span> <span class="c-other">kết hợp</span> <span class="c-dc">dẫn chứng</span> <span class="c-pt">cùng phần phân tích sắc sảo, dùng từ ngữ liên kết rõ ràng và rà soát theo bảng kiểm.</span></p>
+        </div>
+
+        <div class="card accent">
+          <h3>Khung dàn ý bài văn nghị luận so sánh truyện</h3>
+          <p><span class="c-vd">• 1. Mở bài:</span> <span class="c-pt">Nêu cơ sở và mục đích so sánh, đánh giá hai tác phẩm truyện.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• 2. Thân bài:</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-left:14px;"><span class="c-pt">– Luận điểm khái quát về nét chung của hai tác phẩm.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-left:14px;"><span class="c-pt">– Thông tin khái quát từng tác phẩm (xuất xứ, bối cảnh, cốt truyện, nhân vật, ngôi kể).</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-left:14px;"><span class="c-pt">– Phân tích điểm tương đồng (nội dung, cảm hứng, chi tiết) và nét khác biệt trong cách viết/phong cách cá nhân, kèm lí giải nguyên nhân/điều kiện.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-vd">• 3. Kết bài:</span> <span class="c-pt">Kết luận chung về giá trị hai tác phẩm và ý nghĩa của việc đánh giá thông qua so sánh.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: III. THỰC HÀNH VIẾT - LÍ THUYẾT BỐ CỤC & LẬP DÀN Ý (ĐỀ BÀI SOẠN Ở NHÀ) -->
+    <section class="slide" data-title="8. III. Thực hành viết (Bố cục &amp; Lập dàn ý)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện</span>
+        <span>Trang 8 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: BỐ CỤC &amp; LẬP DÀN Ý ĐỀ THỰC HÀNH</h2>
+        <span class="tag">HS đã soạn trước ở nhà</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành (đã giao HS soạn bài trước ở nhà):</strong> Viết bài văn nghị luận (khoảng 600 chữ) <span class="c-vd">so sánh, đánh giá hai đoạn trích truyện ngắn</span> <span class="c-tgtp"><em>Cỏ lau</em> (Nguyễn Minh Châu)</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> (Võ Thị Hảo)</span>.
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="excerpt-card">
+          <div style="font-weight:800; color:var(--primary); margin-bottom:4px; text-align:left;">VĂN BẢN 1: <span class="c-tgtp">CỎ LAU - (Nguyễn Minh Châu)</span></div>
+          <p style="font-style:italic; font-size:0.9em; color:var(--muted);">(Giới thiệu sơ lược về tác phẩm: Truyện kể về nhân vật Lực – một người lính đi chiến đấu nhiều năm không có tin tức, gia đình đã nhận giấy báo tử. Khi hòa bình lập lại, Lực trở về quê hương thì phát hiện Thai – người vợ mà anh hết mực yêu thương – vì tưởng chồng đã hi sinh và vì muốn phụng dưỡng người cha chồng già yếu nên đã đi bước nữa với Quảng (người bạn, người đồng chí của Lực). Đoạn trích dưới đây tái hiện tâm trạng đau đớn, giằng xé của Lực khi trở về đối diện với nghịch cảnh trớ trêu nơi quê nhà.)</p>
+          <p><span class="c-dc">Tôi bước vào trong sân nhà mình mà cứ ngỡ bước vào nhà một người xa lạ. Dưới gốc cây hồng bì ở góc sân, bố tôi đang ngồi đục bia đá. Ông cụ đã già đi nhiều quá, lưng còng gập xuống, mái tóc bạc trắng xóa như bông cỏ lau ngoài bãi sông. Bố tôi ngước đôi mắt kèm nhèm nhìn tôi, cái đục sắt trên tay ông rơi xuống nền gạch kêu một tiếng “keng” khô khốc. Ông cụ đứng chết trân, môi mấp máy không ra tiếng: “Lực... Lực đấy ư con? Con còn sống thật ư con?”.</span></p>
+          <p><span class="c-dc">(Lược một đoạn: Lực ôm lấy người cha già nua. Nhưng ngay sau đó, anh bàng hoàng biết tin Thai đã lấy Quảng và có một đứa con nhỏ. Chiều hôm ấy, Lực lặng lẽ ra cánh đồng cỏ lau nơi có ngôi mộ gió của chính mình và bắt gặp Thai ở đó.)</span></p>
+          <p><span class="c-dc">Thai đang quỳ trước nấm đất đắp cao, hai vai cô ấy rung lên bần bật. Nghe tiếng bước chân tôi, Thai quay lại. Khuôn mặt cô ấy cắt không còn giọt máu. “Anh Lực! Em có tội với anh... Em tưởng anh đã...”. Thai òa khóc nức nở, vùi mặt vào hai bàn tay rám nắng. Tôi đứng lặng giữa ngàn cỏ lau trắng xóa đang vật vã trong gió chiều. Lòng tôi đau như có ai xát muối. Tôi giận ai bây giờ? Giận Thai ư? Suốt những năm tôi đi biền biệt, chính đôi vai gầy của cô ấy đã gánh vác cả gia đình, chăm sóc bố tôi qua những trận ốm thập tử nhất sinh. Giận Quảng ư? Quảng cũng là người lính, anh ấy đã thay tôi lo cho cái gia đình này khi ai cũng tin rằng tôi đã vùi xác nơi rừng sâu. Chiến tranh đã đi qua rồi, nhưng vết thương nó để lại trong lòng những người còn sống sao mà nhức nhối, chẳng biết lấy gì hàn gắn nổi. Tôi cúi xuống, nhẹ nhàng đỡ Thai đứng dậy, cố nén tiếng thở dài vào sâu trong lồng ngực: “Đừng khóc nữa Thai. Anh không trách em đâu. Về đi, kẻo con ở nhà nó khóc...”.</span></p>
+          <p style="font-size:0.88em; color:var(--muted); text-align:right;">(Lược trích truyện ngắn Cỏ lau – Nguyễn Minh Châu, Tuyển tập Nguyễn Minh Châu, NXB Văn học, 2009)</p>
+        </div>
+        <div class="excerpt-card" style="border-left-color:var(--purple);">
+          <div style="font-weight:800; color:var(--purple); margin-bottom:4px; text-align:left;">VĂN BẢN 2: <span class="c-tgtp">NGƯỜI SÓT LẠI CỦA RỪNG CƯỜI - (Võ Thị Hảo)</span></div>
+          <p style="font-style:italic; font-size:0.9em; color:var(--muted);">(Giới thiệu sơ lược về tác phẩm: Truyện kể về Thảo – cô gái duy nhất còn sống sót trong năm cô thanh niên xung phong coi giữ kho hậu cần giữa “rừng Cười” sau những năm tháng chiến tranh khốc liệt và căn bệnh sốt rét rừng quái ác. Hòa bình lập lại, Thảo trở về đời thường, được đi học đại học và đoàn tụ với Thành – người yêu đã kiên nhẫn chờ đợi cô. Thế nhưng, những chấn thương tâm lí và nỗi ám ảnh về cái chết của đồng đội khiến Thảo không thể tìm lại sự hồn nhiên ngày cũ). Đoạn trích dưới đây khắc họa bi kịch tinh thần của Thảo trong ngày trở về.</p>
+          <p><span class="c-dc">Thảo bước đi bên Thành trên con đường nhỏ rợp bóng cây của khuôn viên trường đại học. Thành vẫn dịu dàng, ân cần như thuở hai người mới yêu nhau. Anh nắm lấy bàn tay gầy guộc, xanh xao của Thảo, giọng ấm áp: “Chiến tranh qua rồi Thảo ạ. Mình đã có nhau, từ nay em đừng nghĩ ngợi gì về những chuyện đau buồn ở rừng Cười nữa”. Thảo khẽ mỉm cười, nhưng nụ cười trên môi cô cứng đờ, lạnh lẽo. Cô nhìn xuống mái tóc mình – mái tóc thời con gái từng dày và mượt như nhung, nay đã rụng gần hết sau những trận sốt rét rừng ác tính, phải đội một chiếc mũ len che đi.</span></p>
+          <p><span class="c-dc">Đêm nào cũng vậy, cứ chợp mắt là Thảo lại thấy bốn người chị em đồng đội hiện về, máu chảy đầm đìa, vừa khóc vừa cười điên dại giữa cánh rừng hoang vu... Giữa giảng đường đông vui rộn rã tiếng cười nói của đám sinh viên trẻ măng, Thảo thấy mình như một kẻ lạc loài từ thế giới khác bước ra. Một buổi chiều, khi Thành ôm cô vào lòng và trao cho cô nụ hôn nồng cháy của tuổi trẻ, Thảo bỗng hoảng loạn đẩy mạnh anh ra. Trong khoảnh khắc ấy, cô nghe văng vẳng bên tai tiếng gào thét của những người con gái đã chết nơi rừng Cười mà chưa một lần biết đến hạnh phúc làm vợ, làm mẹ. Nước mắt Thảo trào ra. Cô nhận ra mình không thể nhận lấy hạnh phúc riêng tư này khi tâm hồn cô đã bị chôn vùi một nửa nơi cánh rừng năm ấy. Đêm đó, Thảo ngồi viết bức thư chia tay gửi lại cho Thành, cầu chúc anh tìm được một người con gái bình thường, nguyên vẹn. Cô lặng lẽ bước ra hành lang kí túc xá, nhìn bóng tối mênh mông đang trùm xuống và nghe tiếng gió rít qua vòm lá như tiếng cười từ khu rừng năm xưa vọng về...</span></p>
+          <p style="font-size:0.88em; color:var(--muted); text-align:right;">(Lược trích truyện ngắn Người sót lại của rừng cười – Võ Thị Hảo, Truyện ngắn chọn lọc Võ Thị Hảo, NXB Phụ nữ, 2005)</p>
+        </div>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Lưu ý soạn bài</span> HS mang phần đã chuẩn bị ở nhà lên lớp đối chiếu, hoàn thiện dàn ý &amp; bấm <strong>→</strong> để mở lần lượt từng ý chốt.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="t1">10:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('t1')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('t1')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('t1', 600)">10'</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lí thuyết bố cục kiểu bài so sánh, đánh giá</h3>
+          <p><span class="c-vd">• Mở bài:</span> <span class="c-pt">Giới thiệu hai tác phẩm/đoạn trích, tác giả và nêu vấn đề, phạm vi so sánh, đánh giá.</span></p>
+          <p style="margin-top:6px;"><span class="c-ld">• Thân bài:</span> <span class="c-pt">(1) Điểm tương đồng (nội dung, nghệ thuật); (2) Điểm khác biệt (cốt truyện/tình huống, nhân vật, ngôi kể, giọng điệu); (3) Lí giải nguyên nhân &amp; đánh giá giá trị – mỗi ý gắn</span> <span class="c-ll">lí lẽ</span><span class="c-pt">,</span> <span class="c-dc">dẫn chứng</span> <span class="c-pt">và phân tích rõ ràng.</span></p>
+          <p style="margin-top:6px;"><span class="c-vd">• Kết bài:</span> <span class="c-pt">Khẳng định giá trị riêng, ý nghĩa bổ sung của hai tác phẩm và thông điệp.</span></p>
+        </div>
+
+        <div class="card accent">
+          <h3>Bài soạn chuẩn bị ở nhà của các nhóm</h3>
+          <div class="grp-tabs">
+            <button type="button" class="grp-tab active" onclick="switchGrp(this, 'dy', 1)">Nhóm 1: Mở bài</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 2)">Nhóm 2: Tương đồng</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 3)">Nhóm 3: Khác biệt</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 4)">Nhóm 4: Đánh giá &amp; Kết</button>
+          </div>
+          <div class="grp-pane active" data-grp="dy-1"><textarea id="g-dy-1" placeholder="Nhóm 1 đối chiếu phần Mở bài đã soạn ở nhà..." oninput="saveField('g-dy-1')"></textarea></div>
+          <div class="grp-pane" data-grp="dy-2"><textarea id="g-dy-2" placeholder="Nhóm 2 đối chiếu điểm tương đồng của 2 đoạn trích..." oninput="saveField('g-dy-2')"></textarea></div>
+          <div class="grp-pane" data-grp="dy-3"><textarea id="g-dy-3" placeholder="Nhóm 3 đối chiếu điểm khác biệt về nội dung &amp; nghệ thuật..." oninput="saveField('g-dy-3')"></textarea></div>
+          <div class="grp-pane" data-grp="dy-4"><textarea id="g-dy-4" placeholder="Nhóm 4 đối chiếu phần lí giải, đánh giá &amp; Kết bài..." oninput="saveField('g-dy-4')"></textarea></div>
+        </div>
+      </div>
+
+      <div class="card success">
+        <h3>Dàn ý định hướng của GV (bấm → để mở lần lượt từng phần)</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-vd">• Ý 1 – Mở bài:</span> <span class="c-pt">Giới thiệu hai đoạn trích</span> <span class="c-tgtp"><em>Cỏ lau</em> (Nguyễn Minh Châu)</span> <span class="c-pt">và</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em> (Võ Thị Hảo)</span>; <span class="c-vd">nêu vấn đề so sánh, đánh giá nỗi đau hậu chiến và dấu ấn nghệ thuật.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Ý 2 – Thân bài (Tương đồng &amp; Khác biệt):</span> <span class="c-ll">Tương đồng: đề tài hậu chiến, nỗi đau tinh thần, cảm hứng nhân đạo. Khác biệt:</span> <span class="c-dc">tình huống éo le của Lực – Thai (ngôi 1 trầm lắng, hóa giải bằng vị tha)</span> <span class="c-other">đối chiếu với</span> <span class="c-dc">sang chấn ám ảnh của Thảo (ngôi 3 hạn tri, tự khước từ hạnh phúc)</span>.</p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-vd">• Ý 3 – Đánh giá &amp; Kết bài:</span> <span class="c-pt">Lí giải theo phong cách tác giả; khẳng định giá trị bổ sung và thông điệp trân trọng hòa bình, nhân tính.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: III. THỰC HÀNH VIẾT - THỰC HÀNH TÌM Ý & ĐỐI CHIẾU -->
+    <section class="slide" data-title="9. III. Thực hành viết (Tìm ý &amp; Lập dàn ý)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết: Tìm ý và lập dàn ý đối chiếu hai đoạn trích truyện</span>
+        <span>Trang 9 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: TÌM Ý &amp; LẬP DÀN Ý</h2>
+        <span class="tag">4 Tổ • Nhóm nhỏ 4HS</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành (đã soạn trước ở nhà):</strong> <span class="c-vd">So sánh, đánh giá hai đoạn trích</span> <span class="c-tgtp"><em>Cỏ lau</em> (Nguyễn Minh Châu)</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> (Võ Thị Hảo)</span> (khoảng 600 chữ).
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">4 Tổ • Nhóm nhỏ 4HS</span> Lớp chia thành <strong>4 nhóm lớn (4 Tổ)</strong>, trong mỗi Tổ thảo luận theo <strong>nhóm nhỏ 4 HS</strong> để tìm ý và lập dàn ý đối chiếu hai đoạn trích → bấm <strong>→</strong> mở đáp án định hướng của GV.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tS9">08:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tS9')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tS9')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tS9', 480)">8'</button>
+          <button type="button" class="btn" onclick="resetTimer('tS9', 600)">10'</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Phiếu thảo luận 4 Tổ (mỗi Tổ gồm các nhóm nhỏ 4 HS)</h3>
+          <div class="grp-tabs">
+            <button type="button" class="grp-tab active" onclick="switchGrp(this, 's9', 1)">Tổ 1 (Nhóm 4HS)</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 2)">Tổ 2 (Nhóm 4HS)</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 3)">Tổ 3 (Nhóm 4HS)</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 4)">Tổ 4 (Nhóm 4HS)</button>
+          </div>
+          <div class="grp-pane active" data-grp="s9-1">
+            <label for="g-s9-t1-y" style="font-weight:700; display:block; text-align:left;">1. Tổ 1 – Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t1-y" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 1 ghi điểm giống nhau và khác nhau..." oninput="saveField('g-s9-t1-y')"></textarea>
+            <label for="g-s9-t1-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Tổ 1 – Lập dàn ý nhanh (Mở bài – Thân bài – Kết bài):</label>
+            <textarea id="g-s9-t1-dy" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 1 phác thảo khung dàn ý 3 phần..." oninput="saveField('g-s9-t1-dy')"></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-2">
+            <label for="g-s9-t2-y" style="font-weight:700; display:block; text-align:left;">1. Tổ 2 – Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t2-y" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 2 ghi điểm giống nhau và khác nhau..." oninput="saveField('g-s9-t2-y')"></textarea>
+            <label for="g-s9-t2-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Tổ 2 – Lập dàn ý nhanh (Mở bài – Thân bài – Kết bài):</label>
+            <textarea id="g-s9-t2-dy" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 2 phác thảo khung dàn ý 3 phần..." oninput="saveField('g-s9-t2-dy')"></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-3">
+            <label for="g-s9-t3-y" style="font-weight:700; display:block; text-align:left;">1. Tổ 3 – Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t3-y" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 3 ghi điểm giống nhau và khác nhau..." oninput="saveField('g-s9-t3-y')"></textarea>
+            <label for="g-s9-t3-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Tổ 3 – Lập dàn ý nhanh (Mở bài – Thân bài – Kết bài):</label>
+            <textarea id="g-s9-t3-dy" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 3 phác thảo khung dàn ý 3 phần..." oninput="saveField('g-s9-t3-dy')"></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-4">
+            <label for="g-s9-t4-y" style="font-weight:700; display:block; text-align:left;">1. Tổ 4 – Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t4-y" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 4 ghi điểm giống nhau và khác nhau..." oninput="saveField('g-s9-t4-y')"></textarea>
+            <label for="g-s9-t4-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Tổ 4 – Lập dàn ý nhanh (Mở bài – Thân bài – Kết bài):</label>
+            <textarea id="g-s9-t4-dy" style="min-height:84px;" placeholder="Nhóm nhỏ 4HS Tổ 4 phác thảo khung dàn ý 3 phần..." oninput="saveField('g-s9-t4-dy')"></textarea>
+          </div>
+        </div>
+
+        <div class="card accent">
+          <h3>Đáp án định hướng của GV (bấm → mở lần lượt)</h3>
+          <p class="reveal-item is-hidden allow-student"><span class="c-ld">• Đáp án 1 (Tương đồng):</span> <span class="c-ll">Cùng viết về đề tài hậu chiến; khắc họa vết thương tinh thần dai dẳng của con người sau chiến tranh; thấm đẫm tinh thần nhân đạo.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Đáp án 2 (Khác biệt nội dung &amp; nghệ thuật):</span> <span class="c-tgtp"><em>Cỏ lau</em></span> <span class="c-pt">xử lí bi kịch tình nghĩa vợ chồng – đồng đội bằng lòng vị tha (ngôi 1 trầm lắng);</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> <span class="c-pt">khắc họa sang chấn tâm lí khiến nhân vật khước từ hạnh phúc (ngôi 3 hạn tri, ám ảnh).</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-vd">• Đáp án 3 (Đánh giá &amp; Dàn ý chốt):</span> <span class="c-pt">Hai văn bản bổ sung cho nhau, làm sâu sắc thêm bức tranh hiện thực và nhân tính hậu chiến; triển khai theo 3 phần Mở bài – Thân bài (Tương đồng → Khác biệt → Lí giải, đánh giá) – Kết bài.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: III. THỰC HÀNH VIẾT - ĐỊNH HƯỚNG CÁCH LÀM TRƯỚC KHI VIẾT BÀI -->
+    <section class="slide" data-title="10. III. Thực hành viết (Định hướng 2 cách)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết: Định hướng lựa chọn cách viết trước khi tự viết bài</span>
+        <span>Trang 10 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: ĐỊNH HƯỚNG 2 CÁCH LÀM</h2>
+        <span class="tag">Gợi ý chọn Gián tiếp / Trực tiếp</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Lưu ý với học sinh:</strong> Các khung mẫu và cách viết dưới đây <strong>chỉ là gợi ý cách làm</strong>. Tùy theo năng lực, sở trường và cảm hứng của bản thân, các em có thể chọn <strong>cách Gián tiếp</strong> (dẫn dắt qua nhận định/quy luật văn học, mạch nối liền lạc, giàu chất văn) hoặc <strong>cách Trực tiếp</strong> (đi thẳng vào đề tài, vấn đề so sánh, mạch lạc, rõ ràng, dễ kiểm soát dung lượng ~600 chữ).
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Gợi ý cách làm GIÁN TIẾP</h3>
+          <p><span class="c-ld">• Mở bài &amp; Kết bài gián tiếp:</span> <span class="c-pt">Mở đầu bằng nhận định, quy luật nghệ thuật rồi dẫn vào hai tác phẩm; kết bài khép lại bằng dư âm, giá trị nhân sinh và quy luật “thống nhất trong đa dạng”.</span></p>
+          <p style="margin-top:6px;"><span class="c-pt">• Thân bài nối mạch liền lạc:</span> <span class="c-other">Dùng từ ngữ chuyển đoạn mạch lạc (<em>Trước hết,… Từ nền tảng chung ấy,… Tuy nhiên, bên cạnh những điểm gặp gỡ,… Từ sự đối sánh trên,…</em>).</span></p>
+        </div>
+
+        <div class="card accent">
+          <h3>Gợi ý cách làm TRỰC TIẾP</h3>
+          <p><span class="c-ld">• Mở bài &amp; Kết bài trực tiếp:</span> <span class="c-pt">Nêu thẳng đề tài, tên hai tác phẩm/đoạn trích và vấn đề so sánh ngay từ đầu; chốt lại gọn gàng, rõ ý ở kết bài.</span></p>
+          <p style="margin-top:6px;"><span class="c-pt">• Thân bài triển khai 2 trục:</span> <span class="c-other">Đối chiếu điểm tương đồng và khác biệt trên hai trục <em>Nội dung</em> và <em>Nghệ thuật</em>, kèm lí lẽ, dẫn chứng, phân tích, nguyên nhân và giá trị bổ sung.</span></p>
+        </div>
+      </div>
+
+      <div class="card success" style="margin-top:10px;">
+        <h3>Mẫu 2 cách cho đề bài thực hành (<span class="c-tgtp"><em>Cỏ lau</em></span> &amp; <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span>) – bấm → mở lần lượt</h3>
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="excerpt-card reveal-item is-hidden allow-student" style="border-left-color:var(--primary);">
+            <div style="font-weight:800; color:var(--primary); margin-bottom:6px; text-align:center;">CÁCH 1: MẪU GIÁN TIẾP</div>
+            <p>“Mỗi tác phẩm phải là một phát minh về hình thức và một khám phá về nội dung.” Đặt đoạn trích <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> cạnh <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span>, ta thấy rõ <span class="c-vd">sự gặp gỡ trong nỗi đau hậu chiến và nét riêng trong cách khắc họa nhân vật, giọng điệu.</span></p>
+            <p><span class="c-other">Trước hết,</span> <span class="c-ld">cả hai đều viết về hậu chiến và đề cao lòng nhân hậu, đức hi sinh</span> <span class="c-dc">(Lực không trách Thai và Quảng; Thảo tự gánh nỗi đau).</span> <span class="c-other">Tuy nhiên,</span> <span class="c-tgtp"><em>Cỏ lau</em></span> <span class="c-pt">mang nỗi đau éo le, ngôi thứ nhất trầm tư, giọng điềm đạm; còn</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> <span class="c-pt">xoáy vào sang chấn tâm lí, ngôi thứ ba linh hoạt, giọng ám ảnh, trắc ẩn – do hoàn cảnh và phong cách riêng tạo nên.</span></p>
+            <p><span class="c-vd">Khép lại đối chiếu, hai đoạn trích bổ sung cho nhau, giúp người đọc thêm trân trọng hòa bình và vẻ đẹp nhân tính.</span></p>
+          </div>
+
+          <div class="excerpt-card reveal-item is-hidden allow-student" style="border-left-color:var(--success);">
+            <div style="font-weight:800; color:var(--success); margin-bottom:6px; text-align:center;">CÁCH 2: MẪU TRỰC TIẾP</div>
+            <p>Đoạn trích <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> và đoạn trích <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span> <span class="c-vd">cùng khai thác đề tài hậu chiến nhưng mang dấu ấn riêng về nội dung và nghệ thuật.</span></p>
+            <p><span class="c-ld">Về điểm tương đồng, cả hai khắc họa vết thương tinh thần dai dẳng và phẩm chất giàu hi sinh</span> <span class="c-dc">qua các chi tiết gợi cảm (ngàn cỏ lau, mái tóc rụng sau sốt rét rừng hay tiếng gió rít qua vòm lá).</span> <span class="c-ld">Về điểm khác biệt,</span> <span class="c-tgtp"><em>Cỏ lau</em></span> <span class="c-pt">nhấn vào nghịch cảnh gia đình và tấm lòng bao dung của Lực qua ngôi thứ nhất trầm tư; trong khi</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> <span class="c-pt">đi sâu vào sang chấn tâm lí khiến Thảo khước từ hạnh phúc qua ngôi thứ ba và giọng điệu ám ảnh, do phong cách từng tác giả chi phối.</span></p>
+            <p><span class="c-vd">Tóm lại, so sánh hai đoạn trích giúp khẳng định giá trị bổ sung của từng tác phẩm và bồi đắp lòng trân trọng con người sau chiến tranh.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: III. THỰC HÀNH VIẾT - CÔNG THỨC TRIỂN KHAI (NỘI DUNG & NGHỆ THUẬT) -->
+    <section class="slide" data-title="11. III. Thực hành viết (Công thức triển khai)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết: Công thức triển khai điểm tương đồng &amp; khác biệt</span>
+        <span>Trang 11 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: CÔNG THỨC TRIỂN KHAI</h2>
+        <span class="tag">Bám sát dàn ý trước khi viết bài</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Công thức viết</span> Chuyển tab để xem <strong>Bảng 1 (Nội dung)</strong> và <strong>Bảng 2 (Nghệ thuật)</strong> giúp triển khai câu văn tương đồng – khác biệt mạch lạc trước khi tự viết bài hoàn chỉnh.</div>
+      </div>
+
+      <div class="card">
+        <h3>Công thức triển khai theo từng phương diện Nội dung và Nghệ thuật (tài liệu chuyên đề)</h3>
+        <div class="grp-tabs">
+          <button type="button" class="grp-tab active" onclick="switchGrp(this, 'ct', 1)">Bảng 1. Công thức về Nội dung (10 phương diện)</button>
+          <button type="button" class="grp-tab" onclick="switchGrp(this, 'ct', 2)">Bảng 2. Công thức về Nghệ thuật (12 phương diện)</button>
+        </div>
+        <div class="grp-pane active" data-grp="ct-1">
+          <table class="data-table">
+<thead><tr><th style="width:18%;">Phương diện</th><th style="width:41%;">Công thức triển khai điểm tương đồng</th><th style="width:41%;">Công thức triển khai điểm khác biệt</th></tr></thead><tbody>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">1. Đề tài</td><td>Cả hai tác phẩm [T1] và [T2] đều khai thác đề tài [đề tài chung]. Trong [T1], đề tài được thể hiện qua [nhân vật/sự kiện/hoàn cảnh]; trong [T2], được thể hiện qua [dẫn chứng tương ứng]. Qua đó, hai nhà văn cùng quan tâm đến [vấn đề chung].</td><td>Nếu [T1] tập trung khai thác [khía cạnh thứ nhất của đề tài], thì [T2] chú trọng [khía cạnh thứ hai]. Sự khác biệt ấy mở ra những góc nhìn riêng về cùng một đề tài.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">2. Bức tranh hiện thực đời sống</td><td>Cả hai tác phẩm đều phản ánh [bối cảnh/vấn đề hiện thực]. Trong [T1], hiện thực ấy thể hiện qua [dẫn chứng]; trong [T2], được tái hiện qua [dẫn chứng]. Qua đó, hai nhà văn cùng làm nổi bật [mâu thuẫn xã hội/tình cảnh con người].</td><td>Trong khi [T1] tập trung phản ánh [phương diện hiện thực thứ nhất], thì [T2] lại nhấn mạnh [phương diện hiện thực thứ hai]. Cách lựa chọn những lát cắt hiện thực khác nhau cho thấy góc nhìn riêng của mỗi tác giả.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">3. Chủ đề</td><td>Cả hai tác phẩm cùng tập trung thể hiện [chủ đề chung]. Chủ đề ấy được làm nổi bật qua [diễn biến câu chuyện/nhân vật/chi tiết ở T1] và [dẫn chứng tương ứng ở T2]. Qua đó, hai nhà văn cùng hướng người đọc đến nhận thức [ý nghĩa tư tưởng chung].</td><td>Nếu [T1] nhấn mạnh [nội dung chủ đề thứ nhất], thì [T2] lại làm nổi bật [nội dung chủ đề thứ hai]. Sự khác biệt thể hiện cách khám phá và lí giải riêng của từng nhà văn.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">4. Hoàn cảnh, số phận nhân vật</td><td>Nhân vật trung tâm trong hai tác phẩm đều phải đối diện với [hoàn cảnh/bi kịch chung]. Trong [T1], hoàn cảnh ấy thể hiện qua [dẫn chứng]; trong [T2], thể hiện qua [dẫn chứng]. Qua đó, hai tác phẩm cùng gợi lên [nỗi đau/sự bất công/tình cảnh con người].</td><td>Nhân vật [A] trong [T1] phải chịu [bi kịch thứ nhất], còn nhân vật [B] trong [T2] đối diện với [bi kịch thứ hai]. Sự khác biệt làm nổi bật những dạng số phận và hoàn cảnh riêng của con người.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">5. Phẩm chất, vẻ đẹp nhân vật</td><td>Dù sống trong hoàn cảnh [hoàn cảnh chung], nhân vật ở cả hai tác phẩm vẫn thể hiện [phẩm chất chung]. Nhân vật [A] bộc lộ điều đó qua [dẫn chứng], còn nhân vật [B] thể hiện qua [dẫn chứng]. Qua đó, hai nhà văn cùng khẳng định [vẻ đẹp/giá trị của con người].</td><td>Nếu nhân vật [A] nổi bật với [phẩm chất thứ nhất], thì nhân vật [B] gây ấn tượng bởi [phẩm chất thứ hai]. Sự khác biệt tạo nên diện mạo riêng cho từng nhân vật và thể hiện cách nhìn con người của mỗi nhà văn.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">6. Khát vọng, ước mơ</td><td>Cả hai tác phẩm đều thể hiện khát vọng [hạnh phúc/tự do/tình yêu/thay đổi số phận…]. Trong [T1], khát vọng ấy thể hiện qua [dẫn chứng]; trong [T2], được bộc lộ qua [dẫn chứng]. Qua đó, hai tác phẩm cùng khẳng định [khát vọng hoặc giá trị sống chung].</td><td>Nhân vật [A] hướng đến [khát vọng thứ nhất], còn nhân vật [B] mong muốn [khát vọng thứ hai]. Sự khác biệt trong khát vọng và lựa chọn phản ánh hoàn cảnh, tính cách và quan niệm sống riêng của mỗi nhân vật.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">7. Cảm hứng nhân đạo</td><td>Cả hai tác phẩm đều thể hiện cảm hứng nhân đạo qua việc [cảm thông với nỗi đau/trân trọng phẩm chất/bênh vực quyền sống/khẳng định khát vọng]. Trong [T1], điều đó thể hiện qua [dẫn chứng]; trong [T2], qua [dẫn chứng]. Qua đó, hai nhà văn bộc lộ sự trân trọng đối với con người.</td><td>[T1] thiên về [sắc thái nhân đạo thứ nhất], còn [T2] nhấn mạnh [sắc thái nhân đạo thứ hai]. Sự khác biệt cho thấy mỗi nhà văn có cách thể hiện lòng nhân ái và bảo vệ giá trị con người riêng.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">8. Thái độ, tình cảm của nhà văn</td><td>Qua việc xây dựng [nhân vật/hoàn cảnh/chi tiết], cả hai nhà văn đều bộc lộ thái độ [đồng cảm/xót thương/trân trọng/ngợi ca/phê phán] đối với [đối tượng]. Điều đó được thể hiện qua [dẫn chứng T1] và [dẫn chứng T2].</td><td>Trong [T1], nhà văn thể hiện thái độ chủ yếu là [thái độ thứ nhất]; trong [T2], thái độ nổi bật là [thái độ thứ hai]. Điều đó cho thấy sự khác biệt trong điểm nhìn và cách đánh giá hiện thực của hai tác giả.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">9. Tư tưởng, quan niệm về con người và cuộc sống</td><td>Cả hai tác phẩm đều gửi gắm quan niệm [quan niệm chung]. Trong [T1], quan niệm ấy thể hiện qua [hành động/số phận/lựa chọn của nhân vật]; trong [T2], thể hiện qua [dẫn chứng]. Qua đó, hai nhà văn cùng khẳng định [giá trị sống/quan niệm nhân sinh chung].</td><td>Nếu [T1] nhấn mạnh [tư tưởng/triết lí thứ nhất], thì [T2] lại gợi mở [tư tưởng/triết lí thứ hai]. Sự khác biệt thể hiện cách lí giải riêng của mỗi nhà văn về con người và cuộc sống.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">10. Thông điệp</td><td>Cả hai tác phẩm đều gợi nhắc người đọc về [thông điệp chung]. Thông điệp được thể hiện qua [chi tiết T1] và [chi tiết T2], từ đó khơi gợi [nhận thức/tình cảm/bài học].</td><td>[T1] gửi gắm thông điệp [thông điệp thứ nhất], trong khi [T2] nhấn mạnh [thông điệp thứ hai]. Sự khác biệt bắt nguồn từ cách nhìn và mục đích khám phá riêng của từng tác giả.</td></tr>
+</tbody>
+</table>
+        </div>
+        <div class="grp-pane" data-grp="ct-2">
+          <table class="data-table">
+<thead><tr><th style="width:18%;">Phương diện</th><th style="width:41%;">Công thức triển khai điểm tương đồng</th><th style="width:41%;">Công thức triển khai điểm khác biệt</th></tr></thead><tbody>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">1. Cốt truyện</td><td>Cả hai tác phẩm đều tổ chức cốt truyện theo hướng [tuyến tính/đơn tuyến/đa tuyến/tập trung vào một sự kiện…], góp phần làm nổi bật [xung đột/số phận/chủ đề]. Trong [T1], cách tổ chức ấy thể hiện qua [diễn biến sự kiện]; trong [T2], thể hiện qua [diễn biến tương ứng].</td><td>[T1] tổ chức cốt truyện theo hướng [đặc điểm thứ nhất], tập trung vào [sự kiện/tuyến truyện]; trong khi [T2] sử dụng kiểu cốt truyện [đặc điểm thứ hai], chú trọng [sự kiện/tuyến truyện]. Sự khác biệt tạo nên nhịp kể và cách phát triển chủ đề riêng.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">2. Tình huống truyện</td><td>Hai nhà văn cùng xây dựng tình huống [loại tình huống], đặt nhân vật vào hoàn cảnh [thử thách/éo le/bất ngờ], từ đó bộc lộ [tính cách/tâm trạng/phẩm chất/số phận]. Tình huống trong [T1] thể hiện qua [dẫn chứng], còn trong [T2] qua [dẫn chứng].</td><td>Tình huống truyện của [T1] là [đặc điểm], làm nổi bật [ý nghĩa]; còn [T2] xây dựng tình huống [đặc điểm khác], giúp nhân vật bộc lộ [ý nghĩa khác]. Qua đó, mỗi nhà văn thể hiện cách khám phá con người riêng.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">3. Xây dựng nhân vật</td><td>Nhân vật trong hai tác phẩm đều được khắc họa qua [hành động/lời nói/ngoại hình/tâm lí/mối quan hệ]. Trong [T1], nhà văn sử dụng [phương thức] để làm nổi bật [đặc điểm nhân vật]; trong [T2], có sự gặp gỡ ở [phương thức tương ứng].</td><td>Nhân vật [A] trong [T1] chủ yếu được khắc họa qua [phương thức thứ nhất], còn nhân vật [B] trong [T2] nổi bật qua [phương thức thứ hai]. Sự khác biệt tạo nên nét riêng về tính cách, số phận và sức hấp dẫn của từng nhân vật.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">4. Miêu tả tâm lí nhân vật</td><td>Cả hai tác phẩm đều chú ý thể hiện diễn biến tâm lí qua [suy nghĩ/cảm xúc/phản ứng/hành động/lời nói]. Trong [T1], tâm lí nhân vật được bộc lộ qua [dẫn chứng]; trong [T2], được thể hiện qua [dẫn chứng]. Qua đó, hai nhà văn làm rõ [nội tâm/sự chuyển biến/tính cách nhân vật].</td><td>[T1] chủ yếu miêu tả tâm lí qua [độc thoại nội tâm/diễn biến cảm xúc/hành động…], còn [T2] chú trọng [phương thức khác]. Cách thể hiện riêng giúp mỗi nhân vật có chiều sâu tâm lí và tạo nên hiệu quả nghệ thuật khác nhau.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">5. Ngôi kể</td><td>Hai tác phẩm sử dụng [ngôi thứ nhất/ngôi thứ ba] để kể lại câu chuyện, góp phần thể hiện [hiệu quả chung]. Trong [T1], ngôi kể giúp [tác dụng]; trong [T2], cũng góp phần [tác dụng tương ứng].</td><td>[T1] sử dụng ngôi kể [đặc điểm], tạo hiệu quả [tác dụng]; trong khi [T2] lựa chọn ngôi kể [đặc điểm khác], giúp câu chuyện được tiếp nhận theo cách [tác dụng khác].</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">6. Điểm nhìn trần thuật</td><td>Cả hai tác phẩm đều sử dụng điểm nhìn [bên trong/bên ngoài/linh hoạt] để thể hiện [sự kiện/tâm trạng/nhận thức]. Điểm nhìn trong [T1] giúp người đọc [tác dụng]; trong [T2], góp phần [tác dụng tương ứng].</td><td>Trong [T1], điểm nhìn chủ yếu đặt vào [người kể/nhân vật], làm nổi bật [hiệu quả]; còn [T2] sử dụng điểm nhìn [đặc điểm khác], nhấn mạnh [hiệu quả khác]. Điều đó cho thấy cách quan sát và khám phá hiện thực riêng của mỗi nhà văn.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">7. Chi tiết nghệ thuật</td><td>Cả hai tác phẩm đều sử dụng chi tiết có khả năng làm nổi bật [tính cách/số phận/chủ đề]. Chi tiết [X] trong [T1] góp phần thể hiện [ý nghĩa]; chi tiết [Y] trong [T2] cũng làm rõ [ý nghĩa tương ứng].</td><td>Chi tiết [X] trong [T1] có vai trò [ý nghĩa/tác dụng], còn chi tiết [Y] trong [T2] đảm nhận chức năng [ý nghĩa/tác dụng khác]. Sự lựa chọn chi tiết thể hiện dụng ý nghệ thuật và cách biểu đạt tư tưởng riêng của từng nhà văn.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">8. Không gian, thời gian nghệ thuật</td><td>Cả hai tác phẩm đều xây dựng không gian [đặc điểm] và thời gian [đặc điểm] phù hợp với hoàn cảnh nhân vật. Trong [T1], không gian/thời gian góp phần [tác dụng]; trong [T2], cũng tạo điều kiện thể hiện [tác dụng tương ứng].</td><td>Không gian/thời gian trong [T1] mang đặc điểm [thứ nhất], tạo nên [không khí/tâm trạng/ý nghĩa]; còn trong [T2], được tổ chức theo hướng [đặc điểm thứ hai], làm nổi bật [ý nghĩa].</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">9. Ngôn ngữ kể chuyện</td><td>Cả hai tác phẩm đều sử dụng ngôn ngữ [giản dị/đời thường/giàu sức gợi/giàu chất thơ…], góp phần thể hiện [chủ đề/tính cách/tâm trạng]. Ngôn ngữ trong [T1] thể hiện qua [dẫn chứng]; trong [T2], qua [dẫn chứng].</td><td>Ngôn ngữ trần thuật của [T1] nổi bật với [đặc điểm], tạo hiệu quả [tác dụng]; còn [T2] có ngôn ngữ [đặc điểm khác], góp phần làm nổi bật [tác dụng].</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">10. Ngôn ngữ đối thoại, độc thoại</td><td>Cả hai tác phẩm đều sử dụng lời thoại [tự nhiên/cô đọng/giàu sức biểu cảm/giàu hàm ý…] để bộc lộ [tính cách/mối quan hệ/xung đột]. Lời thoại ở [T1] qua [dẫn chứng] và ở [T2] qua [dẫn chứng] đều góp phần làm rõ [ý nghĩa chung].</td><td>Lời thoại trong [T1] có đặc điểm [thứ nhất], giúp thể hiện [tác dụng]; trong [T2], lời thoại nổi bật ở [đặc điểm thứ hai], làm rõ [tác dụng khác].</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">11. Giọng điệu trần thuật</td><td>Hai tác phẩm có điểm gặp gỡ ở giọng điệu [trầm lắng/xót xa/khách quan/châm biếm/trữ tình…]. Giọng điệu ấy trong [T1] thể hiện qua [dẫn chứng/cách kể], còn trong [T2] qua [dẫn chứng/cách kể], góp phần thể hiện thái độ của nhà văn trước [con người/hiện thực].</td><td>Giọng điệu chủ đạo của [T1] là [đặc điểm], tạo hiệu quả [tác dụng]; còn [T2] nổi bật với giọng điệu [đặc điểm khác], nhấn mạnh [tác dụng]. Sự khác biệt thể hiện cách cảm nhận và thái độ riêng của mỗi nhà văn.</td></tr>
+<tr><td style="font-weight:700; text-align:left; color:var(--primary);">12. Kết thúc truyện</td><td>Nếu hai tác phẩm có điểm chung về cách kết thúc, có thể chỉ ra rằng cả hai đều kết thúc theo hướng [mở/khép kín/gợi suy ngẫm/hướng đến hi vọng…], để lại [dư âm/ý nghĩa chung].</td><td>[T1] kết thúc theo hướng [đặc điểm], gợi ra [ý nghĩa]; trong khi [T2] có kết thúc [đặc điểm khác], để lại [dư âm/suy ngẫm]. Cách kết thúc góp phần thể hiện quan niệm nghệ thuật và thông điệp riêng của mỗi tác giả.</td></tr>
+</tbody>
+</table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: III. THỰC HÀNH VIẾT - HỌC SINH TỰ VIẾT BÀI -->
+    <section class="slide" data-title="12. III. Thực hành viết (Học sinh tự viết bài)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành cá nhân viết bài văn nghị luận so sánh truyện</span>
+        <span>Trang 12 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT: HỌC SINH TỰ VIẾT BÀI</h2>
+        <span class="tag">Thực hành cá nhân</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành (đã soạn trước ở nhà):</strong> Viết bài văn nghị luận (khoảng 600 chữ) <span class="c-vd">so sánh, đánh giá hai đoạn trích truyện ngắn</span> <span class="c-tgtp"><em>Cỏ lau</em> (Nguyễn Minh Châu)</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> (Võ Thị Hảo)</span>.
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Thực hành viết</span> Hoàn thiện bài viết (~600 chữ) theo bố cục 3 phần trước khi đối chiếu với bảng kiểm và bài viết mẫu ở phần <strong>IV. Luyện tập – Vận dụng</strong>.</div>
+        <span id="wc-badge" style="font-weight:800; color:var(--primary);">0 chữ</span>
+      </div>
+
+      <div class="card" style="margin-bottom:10px;">
+        <div class="grid-2" style="gap:14px;">
+          <div>
+            <label for="hs-name" style="font-weight:700; display:block; text-align:left;">Họ và tên học sinh:</label>
+            <input id="hs-name" type="text" placeholder="Nguyễn Văn A" oninput="saveField('hs-name')" />
+          </div>
+          <div>
+            <label for="hs-class" style="font-weight:700; display:block; text-align:left;">Lớp:</label>
+            <input id="hs-class" type="text" placeholder="12A1" oninput="saveField('hs-class')" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="margin-bottom:12px;">
+          <label for="hs-essay-mb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">1. Mở bài (Giới thiệu 2 đoạn trích &amp; vấn đề so sánh, đánh giá):</label>
+          <textarea id="hs-essay-mb" style="min-height:74px;" placeholder="Viết Mở bài của em..." oninput="saveField('hs-essay-mb'); updateWordCount();"></textarea>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label for="hs-essay-tb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">2. Thân bài (Tương đồng → Khác biệt → Lí giải &amp; đánh giá):</label>
+          <textarea id="hs-essay-tb" style="min-height:136px;" placeholder="Viết Thân bài của em..." oninput="saveField('hs-essay-tb'); updateWordCount();"></textarea>
+        </div>
+
+        <div>
+          <label for="hs-essay-kb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">3. Kết bài (Khẳng định giá trị &amp; ý nghĩa bổ sung):</label>
+          <textarea id="hs-essay-kb" style="min-height:74px;" placeholder="Viết Kết bài của em..." oninput="saveField('hs-essay-kb'); updateWordCount();"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: IV. LUYỆN TẬP - VẬN DỤNG: BẢNG KIỂM TỰ CHẤM BÀI -->
+    <section class="slide" data-title="13. IV. Luyện tập – Vận dụng (Bảng kiểm)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • IV. Luyện tập – Vận dụng: Tự kiểm tra và rút kinh nghiệm</span>
+        <span>Trang 13 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">IV. LUYỆN TẬP – VẬN DỤNG: BẢNG KIỂM TỰ CHẤM BÀI</h2>
+        <span class="tag">Tự đánh giá trước khi xem mẫu</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Hướng dẫn tự chấm bài của học sinh:</strong> Trước khi tham khảo <em>Bài viết mẫu</em> ở trang tiếp theo, em hãy rà soát lại bài viết của bản thân theo từng tiêu chí trong bảng kiểm dưới đây (tích <strong>Đạt</strong> và ghi chú phần cần chỉnh sửa; điểm số tính theo thang 10 với bước nhảy 0,25).
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Tự kiểm tra &amp; rút kinh nghiệm</span> Tích chọn từng tiêu chí sau khi hoàn thiện bài viết ~600 chữ trên đề bài <span class="c-tgtp"><em>Cỏ lau</em></span> &amp; <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span>.</div>
+        <button type="button" class="btn btn-success" onclick="calculateChecklistScore()">📊 Tổng hợp tự chấm</button>
+      </div>
+
+      <div class="card" style="padding:10px 14px;">
+        <table class="data-table" id="checklistTable">
+          <thead>
+            <tr>
+              <th style="width:7%;">STT</th>
+              <th style="width:43%;">Tiêu chí tự kiểm tra bài viết so sánh, đánh giá</th>
+              <th style="width:14%;">Mức đạt</th>
+              <th style="width:36%;">Ghi chú tự chỉnh sửa của học sinh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center; font-weight:700;">1</td>
+              <td><strong>Mở bài rõ ràng:</strong> Nêu đúng tên hai đoạn trích truyện ngắn (<span class="c-tgtp"><em>Cỏ lau</em> – Nguyễn Minh Châu</span>; <span class="c-tgtp"><em>Người sót lại của rừng cười</em> – Võ Thị Hảo</span>) và vấn đề so sánh, đánh giá.</td>
+              <td style="text-align:center;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; margin-right:6px;"><input type="checkbox" class="chk-item" data-pts="1.0" onchange="saveChecklist(); calculateChecklistScore();"> Đạt</label>
+              </td>
+              <td><textarea id="chk-note-1" style="min-height:54px;" placeholder="Ghi chú cách điều chỉnh Mở bài..." oninput="saveField('chk-note-1')"></textarea></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700;">2</td>
+              <td><strong>Chỉ ra điểm tương đồng:</strong> Làm rõ điểm gặp gỡ về đề tài hậu chiến, cảm hứng nhân đạo và nghệ thuật khắc họa tâm lí – chi tiết tiêu biểu, có lí lẽ, dẫn chứng và phân tích cụ thể.</td>
+              <td style="text-align:center;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; margin-right:6px;"><input type="checkbox" class="chk-item" data-pts="2.25" onchange="saveChecklist(); calculateChecklistScore();"> Đạt</label>
+              </td>
+              <td><textarea id="chk-note-2" style="min-height:54px;" placeholder="Bổ sung dẫn chứng / lí lẽ tương đồng..." oninput="saveField('chk-note-2')"></textarea></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700;">3</td>
+              <td><strong>Chỉ ra điểm khác biệt (nội dung &amp; nghệ thuật):</strong> Đối chiếu rõ nét khác biệt về tình huống/nhân vật/chủ đề và ngôi kể, điểm nhìn, giọng điệu trần thuật giữa hai đoạn trích.</td>
+              <td style="text-align:center;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; margin-right:6px;"><input type="checkbox" class="chk-item" data-pts="2.5" onchange="saveChecklist(); calculateChecklistScore();"> Đạt</label>
+              </td>
+              <td><textarea id="chk-note-3" style="min-height:54px;" placeholder="Đối chiếu lại điểm khác biệt..." oninput="saveField('chk-note-3')"></textarea></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700;">4</td>
+              <td><strong>Lí giải nguyên nhân &amp; đánh giá giá trị:</strong> Lí giải hợp lí nguyên nhân tương đồng/khác biệt (bối cảnh, phong cách tác giả) và đánh giá giá trị riêng, ý nghĩa bổ sung của hai đoạn trích.</td>
+              <td style="text-align:center;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; margin-right:6px;"><input type="checkbox" class="chk-item" data-pts="2.0" onchange="saveChecklist(); calculateChecklistScore();"> Đạt</label>
+              </td>
+              <td><textarea id="chk-note-4" style="min-height:54px;" placeholder="Ghi chú phần lí giải &amp; đánh giá..." oninput="saveField('chk-note-4')"></textarea></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700;">5</td>
+              <td><strong>Kết bài, liên kết &amp; chuẩn mực diễn đạt:</strong> Kết bài khái quát giá trị/thông điệp; sử dụng từ ngữ liên kết mạch lạc, đảm bảo dung lượng khoảng 600 chữ, đúng chính tả và trình bày.</td>
+              <td style="text-align:center;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; margin-right:6px;"><input type="checkbox" class="chk-item" data-pts="2.25" onchange="saveChecklist(); calculateChecklistScore();"> Đạt</label>
+              </td>
+              <td><textarea id="chk-note-5" style="min-height:54px;" placeholder="Rà soát từ nối, độ dài, chính tả..." oninput="saveField('chk-note-5')"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="checklistSummary" class="card success" style="margin-top:8px;">
+        <h3>Kết quả tự chấm của em</h3>
+        <p id="checklistScoreText" style="font-weight:700;">Đã đạt 0 / 5 tiêu chí (Điểm tự đánh giá: 0 / 10). Hãy bấm "Tổng hợp tự chấm" hoặc tích vào các ô đạt để xem nhận xét trước khi chuyển sang Bài viết mẫu.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: IV. LUYỆN TẬP - VẬN DỤNG: BÀI VIẾT MẪU THAM KHẢO -->
+    <section class="slide" data-title="14. IV. Luyện tập – Vận dụng (Bài viết mẫu)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • IV. Luyện tập – Vận dụng: Bài viết mẫu so sánh, đánh giá hai tác phẩm truyện</span>
+        <span>Trang 14 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">IV. LUYỆN TẬP – VẬN DỤNG: BÀI VIẾT MẪU THAM KHẢO</h2>
+        <button type="button" class="btn btn-outline" onclick="toggleColors()">Bật / Tắt màu</button>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> Viết bài văn nghị luận (khoảng 600 chữ) <span class="c-vd">so sánh, đánh giá hai đoạn trích truyện ngắn</span> <span class="c-tgtp"><em>Cỏ lau</em> (Nguyễn Minh Châu)</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> (Võ Thị Hảo)</span>.
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ ngữ liên kết</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Đối chiếu 2 cách viết</span> Chọn xem <strong>Cách 1: Trực tiếp</strong> hoặc <strong>Cách 2: Gián tiếp</strong> → bấm <strong>→</strong> để mở lần lượt từng đoạn.</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- CÁCH 1: TRỰC TIẾP -->
+        <div class="card">
+          <h3>CÁCH 1: BÀI VIẾT MẪU TRỰC TIẾP</h3>
+          <div id="sampleEssayDirect" class="essay-box">
+            <p class="reveal-item is-hidden allow-student"><span class="c-vd">Cùng viết về đề tài hậu chiến và bi kịch tinh thần của con người sau chiến tranh,</span> hai đoạn trích truyện ngắn <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span> là những sáng tác giàu giá trị nhân văn. <span class="c-vd">Việc so sánh, đánh giá sẽ giúp người đọc làm rõ điểm gặp gỡ, chỉ ra nét khác biệt về nội dung và nghệ thuật, đồng thời khẳng định dấu ấn riêng của từng nhà văn.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Trước hết,</span> <span class="c-ld">cả hai văn bản đều kết tinh từ trải nghiệm sống sâu sắc và bản lĩnh nghệ thuật riêng của mỗi nhà văn trong hành trình khám phá hiện thực hậu chiến.</span> <span class="c-ll">Đoạn trích</span> <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> <span class="c-ll">ra đời sau năm 1975 trong bối cảnh đất nước bước vào thời kì hậu chiến,</span> <span class="c-pt">xoay quanh tình huống Lực trở về sau nhiều năm đi chiến đấu và đối diện với nỗi đau khi vợ đã đi bước nữa với đồng đội, qua đó gửi gắm tư tưởng nhân đạo sâu sắc.</span> <span class="c-other">Trong khi đó,</span> <span class="c-ll">đoạn trích</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span> <span class="c-pt">lại khắc họa đậm nét bi kịch tinh thần và sang chấn tâm lí của Thảo – cô gái thanh niên xung phong sống sót sau chiến tranh ở rừng Cười – khi trở về đời thường nhưng không thể tìm lại sự hồn nhiên, làm nổi bật nỗi đau khó nguôi ngoai của người phụ nữ sau chiến tranh.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Từ nền tảng chung ấy,</span> <span class="c-ld">đặt hai văn bản cạnh nhau, ta nhận thấy sự gặp gỡ sâu sắc ở đề tài, tư tưởng nhân đạo về nội dung và nghệ thuật xây dựng nhân vật, chi tiết nghệ thuật về nghệ thuật.</span> <span class="c-ll">Về phương diện nội dung, cả hai tác phẩm đều hướng ngòi bút tới bi kịch hậu chiến và nỗi đau tinh thần của con người sau chiến tranh với tấm lòng nhân đạo, cảm thông sâu sắc.</span> <span class="c-dc">Trong <span class="c-tgtp"><em>Cỏ lau</em></span>, Lực nén nỗi đau khi bắt gặp Thai quỳ khóc trước ngôi mộ gió, nhẹ nhàng đỡ Thai đứng dậy và nói “Đừng khóc nữa Thai. Anh không trách em đâu”; còn trong <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span>, Thảo luôn dằn vặt khi thấy bốn chị em đồng đội hiện về giữa đêm, đau đớn viết thư chia tay Thành.</span> <span class="c-pt">Qua những biểu hiện ấy, ta thấy cả hai nhà văn đều không chỉ dừng lại ở việc phản ánh nỗi mất mát vật chất mà đi sâu khám phá vết thương tâm hồn âm ỉ trong lòng người còn sống, đề cao lòng vị tha và sự thủy chung với quá khứ.</span> <span class="c-ll">Về phương diện nghệ thuật, cả hai nhà văn đều tập trung miêu tả diễn biến tâm lí tinh tế gắn với những chi tiết đời thường giàu sức gợi.</span> <span class="c-dc">Đó là hình ảnh ngàn cỏ lau trắng xóa vật vã trong gió chiều, tiếng đục sắt rơi xuống nền gạch kêu “keng” khô khốc hay mái tóc rụng sau sốt rét rừng, tiếng gió rít qua vòm lá như tiếng cười vọng về.</span> <span class="c-pt">Những chi tiết giàu tính biểu tượng này đã ngoại hiện hóa nội tâm giằng xé của nhân vật, tạo nên sức ám ảnh thẩm mĩ bền lâu cho người đọc.</span> <span class="c-other">Sở dĩ có sự tương đồng ấy là bởi</span> <span class="c-pt">hai nhà văn cùng gắn bó mật thiết với đời sống nhân dân, kế thừa truyền thống nhân đạo của văn học dân tộc và mang tấm lòng đồng cảm sâu nặng trước những kiếp người.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Tuy nhiên, bên cạnh những điểm gặp gỡ,</span> <span class="c-ld">hai văn bản khác biệt rõ rệt ở chủ đề, tình huống truyện và điểm nhìn, ngôi kể, giọng điệu trần thuật.</span> <span class="c-ll">Thứ nhất, về chủ đề và tình huống truyện, mỗi tác giả chọn một lát cắt bi kịch riêng để khám phá chiều sâu nhân tính.</span> <span class="c-dc"><span class="c-tgtp">Nguyễn Minh Châu</span> kiến tạo tình huống éo le, trớ trêu khi Lực trở về đối diện với thực tế vợ đã lấy Quảng và có con nhỏ; còn <span class="c-tgtp">Võ Thị Hảo</span> xây dựng tình huống tâm lí đầy ám ảnh khi Thảo đứng giữa tình yêu bình yên bên Thành nhưng bị tiếng gào thét của đồng đội nơi rừng Cười chi phối.</span> <span class="c-pt">Từ hai tình huống ấy, <span class="c-tgtp"><em>Cỏ lau</em></span> làm sáng tỏ sức mạnh của lòng bao dung, vị tha giúp con người vượt lên nghịch cảnh; trái lại, <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> đào sâu sang chấn tâm lí dai dẳng khiến nhân vật tự khước từ hạnh phúc riêng tư vì mặc cảm sống sót.</span> <span class="c-ll">Thứ hai, về điểm nhìn, ngôi kể và giọng điệu trần thuật, hai nhà văn lựa chọn phương thức biểu đạt phù hợp với thế giới nội tâm nhân vật.</span> <span class="c-dc"><span class="c-tgtp"><em>Cỏ lau</em></span> sử dụng ngôi kể thứ nhất xưng “tôi” từ điểm nhìn bên trong nhân vật Lực; còn <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> dùng ngôi kể thứ ba gắn với điểm nhìn tâm trạng Thảo.</span> <span class="c-pt">Ngôi kể thứ nhất giúp <span class="c-tgtp"><em>Cỏ lau</em></span> cất lên giọng điệu trầm tư, xót xa nhưng điềm đạm, bao dung; trong khi ngôi thứ ba linh hoạt giúp <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> tạo giọng điệu ám ảnh, trắc ẩn, khắc sâu cảm giác lạc loài của nhân vật giữa đời thường.</span> <span class="c-other">Chính những nét khác biệt ấy được quy định bởi</span> <span class="c-pt">hoàn cảnh sáng tác, quan niệm nghệ thuật về con người và phong cách văn xuôi độc đáo của <span class="c-tgtp">Nguyễn Minh Châu</span> và <span class="c-tgtp">Võ Thị Hảo</span>.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Từ sự đối sánh trên,</span> <span class="c-ld">cuộc đối thoại giữa hai văn bản đã kết tinh trọn vẹn giá trị nhận thức, giáo dục và thẩm mỹ.</span> <span class="c-pt">Nếu <span class="c-tgtp"><em>Cỏ lau</em></span> neo đậu trong lòng độc giả nhờ chiều sâu đạo đức và sự vị tha lặng lẽ của người lính, thì <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> lại tạo nên sức ám ảnh riêng qua những chấn thương tâm lí tinh tế của người phụ nữ sau chiến tranh. Hai sáng tác bổ sung, cộng hưởng lẫn nhau để làm phong phú diện mạo văn xuôi hậu chiến và bồi đắp lòng nhân ái cho người đọc.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Tóm lại,</span> <span class="c-vd">việc so sánh, đánh giá hai đoạn trích <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> và <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span> đã làm sáng tỏ cả những điểm gặp gỡ lẫn nét độc đáo riêng của từng sáng tác, qua đó giúp ta trân trọng hơn giá trị của hòa bình và vẻ đẹp nhân tính con người.</span></p>
+          </div>
+        </div>
+
+        <!-- CÁCH 2: GIÁN TIẾP -->
+        <div class="card accent">
+          <h3>CÁCH 2: BÀI VIẾT MẪU GIÁN TIẾP</h3>
+          <div id="sampleEssayIndirect" class="essay-box">
+            <p class="reveal-item is-hidden allow-student"><span class="c-pt">Nhà văn Nga Leonid Leonov từng khẳng định: “Mỗi tác phẩm phải là một phát minh về hình thức và một khám phá về nội dung.” Quả thật, văn xuôi không chấp nhận sự lặp lại đơn điệu, nhưng trong dòng chảy văn học vẫn luôn tồn tại những điểm hội tụ kỳ diệu trước số phận con người. Tiêu biểu cho sự đồng điệu trong khác biệt ấy là đoạn trích</span> <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> và đoạn trích <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span>. <span class="c-vd">Đặt hai sáng tác lên bàn cân đối sánh không chỉ làm nổi bật sự tương đồng và khác biệt trong khắc họa bi kịch hậu chiến, vẻ đẹp nhân cách và bút pháp nghệ thuật của hai nhà văn mà còn khẳng định quy luật bất biến của nghệ thuật: thống nhất trong đa dạng.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Trước hết,</span> <span class="c-ld">cả hai văn bản đều kết tinh từ trải nghiệm sống sâu sắc và bản lĩnh nghệ thuật riêng của mỗi nhà văn trong hành trình khám phá hiện thực hậu chiến.</span> <span class="c-ll">Đoạn trích</span> <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> <span class="c-ll">ra đời sau năm 1975 trong bối cảnh đất nước bước vào thời kì hậu chiến,</span> <span class="c-pt">xoay quanh tình huống Lực trở về sau nhiều năm đi chiến đấu và đối diện với nỗi đau khi vợ đã đi bước nữa với đồng đội, qua đó gửi gắm tư tưởng nhân đạo sâu sắc.</span> <span class="c-other">Trong khi đó,</span> <span class="c-ll">đoạn trích</span> <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span> <span class="c-pt">lại khắc họa đậm nét bi kịch tinh thần và sang chấn tâm lí của Thảo – cô gái thanh niên xung phong sống sót sau chiến tranh ở rừng Cười – khi trở về đời thường nhưng không thể tìm lại sự hồn nhiên, làm nổi bật nỗi đau khó nguôi ngoai của người phụ nữ sau chiến tranh.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Từ nền tảng chung ấy,</span> <span class="c-ld">đặt hai văn bản cạnh nhau, ta nhận thấy sự gặp gỡ sâu sắc ở đề tài, tư tưởng nhân đạo về nội dung và nghệ thuật xây dựng nhân vật, chi tiết nghệ thuật về nghệ thuật.</span> <span class="c-ll">Về phương diện nội dung, cả hai tác phẩm đều hướng ngòi bút tới bi kịch hậu chiến và nỗi đau tinh thần của con người sau chiến tranh với tấm lòng nhân đạo, cảm thông sâu sắc.</span> <span class="c-dc">Trong <span class="c-tgtp"><em>Cỏ lau</em></span>, Lực nén nỗi đau khi bắt gặp Thai quỳ khóc trước ngôi mộ gió, nhẹ nhàng đỡ Thai đứng dậy và nói “Đừng khóc nữa Thai. Anh không trách em đâu”; còn trong <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span>, Thảo luôn dằn vặt khi thấy bốn chị em đồng đội hiện về giữa đêm, đau đớn viết thư chia tay Thành.</span> <span class="c-pt">Qua những biểu hiện ấy, ta thấy cả hai nhà văn đều đi sâu khám phá vết thương tâm hồn âm ỉ trong lòng người còn sống, đề cao lòng vị tha và sự thủy chung với quá khứ.</span> <span class="c-ll">Về phương diện nghệ thuật, cả hai nhà văn đều tập trung miêu tả diễn biến tâm lí tinh tế gắn với những chi tiết đời thường giàu sức gợi.</span> <span class="c-dc">Đó là hình ảnh ngàn cỏ lau trắng xóa vật vã trong gió chiều, tiếng đục sắt rơi xuống nền gạch kêu “keng” khô khốc hay mái tóc rụng sau sốt rét rừng, tiếng gió rít qua vòm lá như tiếng cười vọng về.</span> <span class="c-pt">Những chi tiết giàu tính biểu tượng này đã ngoại hiện hóa nội tâm giằng xé của nhân vật, tạo nên sức ám ảnh thẩm mĩ bền lâu cho người đọc.</span> <span class="c-other">Sở dĩ có sự tương đồng ấy là bởi</span> <span class="c-pt">hai nhà văn cùng gắn bó mật thiết với đời sống nhân dân, kế thừa truyền thống nhân đạo của văn học dân tộc và mang tấm lòng đồng cảm sâu nặng trước những kiếp người.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Tuy nhiên, bên cạnh những điểm gặp gỡ,</span> <span class="c-ld">hai văn bản khác biệt rõ rệt ở chủ đề, tình huống truyện và điểm nhìn, ngôi kể, giọng điệu trần thuật.</span> <span class="c-ll">Thứ nhất, về chủ đề và tình huống truyện, mỗi tác giả chọn một lát cắt bi kịch riêng để khám phá chiều sâu nhân tính.</span> <span class="c-dc"><span class="c-tgtp">Nguyễn Minh Châu</span> kiến tạo tình huống éo le, trớ trêu khi Lực trở về đối diện với thực tế vợ đã lấy Quảng và có con nhỏ; còn <span class="c-tgtp">Võ Thị Hảo</span> xây dựng tình huống tâm lí đầy ám ảnh khi Thảo đứng giữa tình yêu bình yên bên Thành nhưng bị tiếng gào thét của đồng đội nơi rừng Cười chi phối.</span> <span class="c-pt">Từ hai tình huống ấy, <span class="c-tgtp"><em>Cỏ lau</em></span> làm sáng tỏ sức mạnh của lòng bao dung, vị tha giúp con người vượt lên nghịch cảnh; trái lại, <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> đào sâu sang chấn tâm lí dai dẳng khiến nhân vật tự khước từ hạnh phúc riêng tư vì mặc cảm sống sót.</span> <span class="c-ll">Thứ hai, về điểm nhìn, ngôi kể và giọng điệu trần thuật, hai nhà văn lựa chọn phương thức biểu đạt phù hợp với thế giới nội tâm nhân vật.</span> <span class="c-dc"><span class="c-tgtp"><em>Cỏ lau</em></span> sử dụng ngôi kể thứ nhất xưng “tôi” từ điểm nhìn bên trong nhân vật Lực; còn <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> dùng ngôi kể thứ ba gắn với điểm nhìn tâm trạng Thảo.</span> <span class="c-pt">Ngôi kể thứ nhất giúp <span class="c-tgtp"><em>Cỏ lau</em></span> cất lên giọng điệu trầm tư, xót xa nhưng điềm đạm, bao dung; trong khi ngôi thứ ba linh hoạt giúp <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> tạo giọng điệu ám ảnh, trắc ẩn, khắc sâu cảm giác lạc loài của nhân vật giữa đời thường.</span> <span class="c-other">Chính những nét khác biệt ấy được quy định bởi</span> <span class="c-pt">hoàn cảnh sáng tác, quan niệm nghệ thuật về con người và phong cách văn xuôi độc đáo của <span class="c-tgtp">Nguyễn Minh Châu</span> và <span class="c-tgtp">Võ Thị Hảo</span>.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Từ sự đối sánh trên,</span> <span class="c-ld">cuộc đối thoại giữa hai văn bản đã kết tinh trọn vẹn giá trị nhận thức, giáo dục và thẩm mỹ.</span> <span class="c-pt">Nếu <span class="c-tgtp"><em>Cỏ lau</em></span> neo đậu trong lòng độc giả nhờ chiều sâu đạo đức và sự vị tha lặng lẽ của người lính, thì <span class="c-tgtp"><em>Người sót lại của rừng cười</em></span> lại tạo nên sức ám ảnh riêng qua những chấn thương tâm lí tinh tế của người phụ nữ sau chiến tranh. Hai sáng tác bổ sung, cộng hưởng lẫn nhau để làm phong phú diện mạo văn xuôi hậu chiến và bồi đắp lòng nhân ái cho người đọc.</span></p>
+
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">Đúng như</span> <span class="c-pt">nhà văn Lỗ Tấn từng chiêm nghiệm: “Văn chương chân chính không lặp lại, mà luôn tìm ra con đường riêng để chạm đến trái tim con người.”</span> <span class="c-vd">Đặt đoạn trích <span class="c-tgtp"><em>Cỏ lau</em> của Nguyễn Minh Châu</span> cạnh đoạn trích <span class="c-tgtp"><em>Người sót lại của rừng cười</em> của Võ Thị Hảo</span>, ta càng thấm thía sức khám phá đa chiều của văn xuôi trước hiện thực đời sống; dẫu đi theo hai lối rẽ nghệ thuật khác nhau, cả hai sáng tác đều hội tụ ở chiều sâu nhân văn và để lại dư âm thẩm mỹ bền lâu.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOMBAR -->
+  <div class="bottombar">
+    <div id="stepIndicator">Nhấn → để mở lần lượt từng nội dung</div>
+    <div id="slideCounter">Trang 1 / 14</div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideSelect = document.getElementById('slideSelect');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const stepIndicator = document.getElementById('stepIndicator');
+    let currentIdx = 0, fontScale = 1, studentModeOn = false;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.dataset.title || `Trang ${i + 1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    function toggleStudentMode(force) {
+      studentModeOn = typeof force === 'boolean' ? force : !studentModeOn;
+      document.body.classList.toggle('student-mode', studentModeOn);
+      const btn = document.getElementById('btnStudentMode');
+      if (btn) {
+        btn.style.background = studentModeOn ? '#059669' : '#334155';
+        btn.textContent = studentModeOn ? '✓ Chế độ HS' : 'Chế độ HS';
+      }
+      updateStepStatus();
+    }
+
+    function updateStepStatus() {
+      const items = slides[currentIdx].querySelectorAll('.reveal-item');
+      if (!items.length) { stepIndicator.textContent = `Trang ${currentIdx + 1}`; return; }
+      const total = items.length;
+      const shown = total - slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').length;
+      stepIndicator.textContent = `Đã mở ${shown}/${total} mục • Nhấn →`;
+    }
+
+    function updateSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+      slideSelect.value = currentIdx;
+      slideCounter.textContent = `Trang ${currentIdx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      updateStepStatus();
+    }
+
+    function goToSlide(idx) { currentIdx = Math.max(0, Math.min(slides.length - 1, idx)); updateSlide(); }
+    function nextSlide() { goToSlide(currentIdx + 1); }
+    function prevSlide() { goToSlide(currentIdx - 1); }
+
+    function revealNext() {
+      const nextHidden = slides[currentIdx].querySelector('.reveal-item.is-hidden');
+      if (nextHidden) { nextHidden.classList.remove('is-hidden'); updateStepStatus(); }
+      else if (currentIdx < slides.length - 1) nextSlide();
+    }
+    function revealAll() { slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').forEach(el => el.classList.remove('is-hidden')); updateStepStatus(); }
+    function changeFont(d) { fontScale = Math.min(1.25, Math.max(0.85, +(fontScale + d).toFixed(2))); document.documentElement.style.setProperty('--body-fs', Math.round(22 * fontScale) + 'px'); }
+    function downloadHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'giao-an-dien-tu-html5-kntt-so-sanh-truyen_7.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
+    function toggleColors() { slides[currentIdx].classList.toggle('no-color'); }
+
+    function checkWarmup(btn, ok) {
+      const fb = document.getElementById('warmupFb');
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      fb.style.display = 'block';
+      if (ok) {
+        btn.classList.add('correct');
+        fb.style.color = '#047857';
+        fb.textContent = '✓ Chính xác! So sánh, đánh giá hai truyện cần nêu cơ sở – mục đích, thông tin khái quát, tương đồng – khác biệt, nhận xét đánh giá và ý nghĩa.';
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '✕ Chưa chính xác, em hãy chọn lại đáp án đầy đủ nhất.';
+      }
+    }
+
+    const timers = { tNlP1: { sec: 360, iv: null }, tNlP2: { sec: 360, iv: null }, t1: { sec: 600, iv: null }, tS9: { sec: 480, iv: null } };
+    function renderTimer(k) { const el = document.getElementById(k); if (el) el.textContent = `${String(Math.floor(timers[k].sec/60)).padStart(2,'0')}:${String(timers[k].sec%60).padStart(2,'0')}`; }
+    function startTimer(k) { if (timers[k].iv) return; timers[k].iv = setInterval(() => { if (timers[k].sec > 0) { timers[k].sec--; renderTimer(k); } else { clearInterval(timers[k].iv); timers[k].iv = null; showToast('Hết thời gian thảo luận!'); } }, 1000); }
+    function pauseTimer(k) { clearInterval(timers[k].iv); timers[k].iv = null; }
+    function resetTimer(k, s) { pauseTimer(k); timers[k].sec = s; renderTimer(k); }
+
+    function switchGrp(btn, prefix, n) {
+      const card = btn.closest('.card');
+      card.querySelectorAll('.grp-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      card.querySelectorAll('.grp-pane').forEach(p => p.classList.toggle('active', p.dataset.grp === `${prefix}-${n}`));
+    }
+
+    function saveChecklist() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      const state = boxes.map(b => b.checked);
+      try { localStorage.setItem('nv12_kntt_story_chk_state', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function restoreChecklist() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      if (!boxes.length) return;
+      try {
+        const raw = localStorage.getItem('nv12_kntt_story_chk_state');
+        if (raw) {
+          const state = JSON.parse(raw);
+          boxes.forEach((b, i) => { if (typeof state[i] === 'boolean') b.checked = state[i]; });
+        }
+      } catch (e) {}
+      calculateChecklistScore();
+    }
+
+    function calculateChecklistScore() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      const out = document.getElementById('checklistScoreText');
+      if (!boxes.length || !out) return;
+      let achieved = 0;
+      boxes.forEach(b => {
+        if (b.checked) achieved += parseFloat(b.dataset.pts || '0');
+      });
+      const rounded = (Math.round(achieved * 4) / 4).toFixed(2).replace('.', ',').replace(/,00$/, '');
+      const doneCount = boxes.filter(b => b.checked).length;
+      out.textContent = `Đã đạt ${doneCount} / ${boxes.length} tiêu chí (Điểm tự đánh giá: ${rounded} / 10).`;
+    }
+
+    const FIELDS = ['nl-p1-mb','nl-p1-tt','nl-p2-lp','nl-p2-tt','nl-p3-lp','nl-p3-tt','nl-p4-kb','g-dy-1','g-dy-2','g-dy-3','g-dy-4','g-s9-t1-y','g-s9-t1-dy','g-s9-t2-y','g-s9-t2-dy','g-s9-t3-y','g-s9-t3-dy','g-s9-t4-y','g-s9-t4-dy','hs-name','hs-class','hs-essay-mb','hs-essay-tb','hs-essay-kb','chk-note-1','chk-note-2','chk-note-3','chk-note-4','chk-note-5'];
+    function saveField(id) { const el = document.getElementById(id); if (el) try { localStorage.setItem('nv12_kntt_story_' + id, el.value); } catch (e) {} }
+    function restoreFields() { FIELDS.forEach(id => { const el = document.getElementById(id); if (el) try { const v = localStorage.getItem('nv12_kntt_story_' + id); if (v !== null) el.value = v; } catch (e) {} }); }
+    function updateWordCount() {
+      const txt = ['hs-essay-mb', 'hs-essay-tb', 'hs-essay-kb'].map(id => document.getElementById(id)?.value || '').join(' ').trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      const b = document.getElementById('wc-badge');
+      if (b) b.textContent = `${count} chữ`;
+    }
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' && !e.shiftKey) { e.preventDefault(); revealNext(); }
+      if ((e.key === 'ArrowRight' && e.shiftKey) || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+
+    if (window.innerWidth <= 900) toggleStudentMode(true);
+    restoreFields();
+    restoreChecklist();
+    updateWordCount();
+    updateSlide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ngữ văn 12 (KNTT) – Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --success: #047857;
+      --purple: #6d28d9;
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --body-fs: 22px;
+      --ui-fs: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      font-size: var(--ui-fs);
+    }
+    button, select, input, textarea, label { touch-action: manipulation; }
+    .slide button, .slide select, .slide input, .slide textarea, .slide label { font-size: var(--body-fs); }
+
+    .student-quickbar {
+      display: none;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 5px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+    body.student-mode .student-quickbar { display: flex; }
+    .sq-btn {
+      white-space: nowrap;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+      z-index: 20;
+      font-size: 13.5px;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topbar .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .topbar .btn:hover { background: #475569; }
+    .topbar .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .topbar .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    select.slide-select {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      max-width: 360px;
+    }
+    .progress-wrap { height: 3px; background: #334155; width: 100%; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-warn { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .stage {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1360px;
+      height: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      padding: 16px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: var(--body-fs);
+      line-height: 1.48;
+      text-align: justify;
+      animation: fadeIn 0.2s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-mini-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: calc(var(--body-fs) * 1.15);
+      color: var(--primary);
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .method-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .method-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .timer-inline { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; }
+    .timer-inline .btn { padding: 4px 10px; font-size: 16px; }
+    .timer-val { font-family: monospace; font-weight: 800; color: #b91c1c; min-width: 72px; text-align: center; }
+
+    .prompt-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .reveal-item { transition: opacity 0.25s ease; }
+    .reveal-item.is-hidden { display: none; }
+    body.student-mode .reveal-item.is-hidden.allow-student { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .card.accent { border-left-color: var(--accent); background: #fffbeb; }
+    .card.success { border-left-color: var(--success); background: #ecfdf5; }
+    .card.purple { border-left-color: var(--purple); background: #f5f3ff; }
+    .card h3 { margin: 0 0 8px 0; font-size: calc(var(--body-fs) * 1.02); font-weight: 800; color: var(--primary); text-align: left; }
+    .card.accent h3 { color: var(--accent); }
+    .card.success h3 { color: var(--success); }
+    .card.purple h3 { color: var(--purple); }
+    .card p, .card li { text-align: justify; }
+
+    /* Quy ước màu hệ thống lập luận theo yêu cầu GV:
+       - Vấn đề nghị luận: Màu đỏ
+       - Tên tác giả, tác phẩm: In đậm
+       - Luận điểm: Màu xanh dương
+       - Lí lẽ: Màu xanh lá
+       - Dẫn chứng: Màu tím
+       - Phân tích rõ lí lẽ và bằng chứng: Màu đen
+       - Từ nối / Thao tác: Màu nâu cam */
+    .c-vd, .c-red-bold { color: #dc2626; font-weight: 700; }
+    .c-tgtp { font-weight: 800; color: #0f172a; }
+    .c-ld { color: #1d4ed8; font-weight: 700; }
+    .c-ll { color: #047857; font-weight: 600; }
+    .c-dc { color: #6d28d9; font-weight: 600; }
+    .c-pt { color: #000000; font-weight: 400; }
+    .c-other { color: #b45309; font-weight: 600; }
+
+    .no-color .c-vd,
+    .no-color .c-red-bold,
+    .no-color .c-ld,
+    .no-color .c-ll,
+    .no-color .c-dc,
+    .no-color .c-pt,
+    .no-color .c-other {
+      color: inherit;
+      font-weight: inherit;
+    }
+    .no-color .c-tgtp {
+      color: inherit;
+      font-weight: 800;
+    }
+
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .legend-chip { font-size: 15.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; }
+
+    /* Cover */
+    .cover-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .cover-org { font-weight: 800; color: var(--primary); text-align: center; }
+    .cover-main h1 { font-family: 'Merriweather', Georgia, serif; font-size: calc(var(--body-fs) * 1.28); color: var(--primary); margin: 12px 0; line-height: 1.3; text-align: center; }
+    .cover-sub { color: var(--accent); font-weight: 700; text-align: center; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: calc(var(--body-fs) * 0.88);
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      text-align: center;
+      border: 1px solid #94a3b8;
+    }
+    table.data-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      text-align: justify;
+    }
+
+    /* Pair layout cho ngữ liệu tham khảo song song với Thảo luận & Phân tích, nhận xét */
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .pair-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .excerpt-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: justify;
+      line-height: 1.5;
+    }
+    .excerpt-card p { margin-bottom: 8px; text-indent: 1.4em; text-align: justify; }
+    .excerpt-card p:last-child { margin-bottom: 0; }
+
+    .comment-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+      line-height: 1.48;
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comment-card p { text-align: justify; margin-bottom: 6px; }
+
+    .q4-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+    .q4-box-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .q4-box textarea {
+      min-height: 64px;
+      font-size: 17px;
+      padding: 6px 9px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .q4-box label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      display: block;
+      text-align: left;
+    }
+
+    .grp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .grp-tab { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 11px; font-size: 17px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .grp-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grp-pane { display: none; }
+    .grp-pane.active { display: block; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      margin-top: 4px;
+      background: #fff;
+      color: var(--text);
+      text-align: justify;
+    }
+    textarea { min-height: 108px; resize: vertical; line-height: 1.48; }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: justify;
+      padding: 9px 13px;
+      margin: 6px 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .essay-box {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: justify;
+      line-height: 1.56;
+    }
+    .essay-box p { text-indent: 1.5em; margin-bottom: 10px; text-align: justify; }
+
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f766e; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 15px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 999; display: none; max-width: 92vw; text-align: center; }
+
+    .bottombar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom, 0px)) 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .pair-row { grid-template-columns: 1fr !important; }
+      .slide { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      .hide-mobile { display: none !important; }
+    }
+  </style>
+
+  <style>
+    :root { --body-fs: 25px; }
+    .slide { font-size: var(--body-fs); line-height: 1.56; }
+    .slide-title { font-size: 1.32em; }
+    .card h3 { font-size: 1.06em; }
+    table { font-size: 0.9em; }
+    .excerpt-card, .comment-card { font-size: 0.94em; }
+
+    /* Trang bìa lung linh */
+    .cover-box.luminous-cover {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(251, 191, 36, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 36%, #0f4c81 72%, #065f46 100%);
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.45), inset 0 0 40px rgba(255,255,255,0.08);
+      color: #f8fafc;
+    }
+    .luminous-cover .cover-org { color: #e0f2fe; letter-spacing: 0.04em; }
+    .luminous-cover .cover-org span { color: #fde047 !important; text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35); }
+    .luminous-cover .tag {
+      background: linear-gradient(90deg, rgba(253,224,71,0.22), rgba(56,189,248,0.25));
+      color: #fef08a; border: 1px solid rgba(253, 224, 71, 0.55);
+    }
+    .luminous-cover .cover-main h1 { color: #ffffff; text-shadow: 0 4px 20px rgba(15, 23, 42, 0.55); font-size: 1.82em; }
+    .luminous-cover .cover-sub { color: #bae6fd; font-weight: 600; }
+    .luminous-cover .cover-meta {
+      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(253, 224, 71, 0.48); color: #f8fafc;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+    }
+    .luminous-cover .cover-meta strong { color: #fde047; }
+
+    /* Slide I. Yêu cầu: tách bạch rõ ràng, không dính nhau, bỏ khung viền ngoài */
+    .req-block { margin-bottom: 22px; padding: 2px 4px; }
+    .req-block h3 { margin: 0 0 12px 0; color: var(--primary); font-size: 1.08em; font-weight: 800; }
+    .req-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .req-list li {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px;
+      background: #f8fafc; border-radius: 10px; border-left: 5px solid #2563eb;
+    }
+    .req-num {
+      flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+      background: #1e3a8a; color: #fff; font-weight: 800; font-size: 0.82em;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    .criteria-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+    @media (max-width: 900px) { .criteria-split { grid-template-columns: 1fr; } }
+    .framed-table { width: 100%; border-collapse: collapse; border: 2px solid #64748b; background: #fff; }
+    .framed-table th, .framed-table td { border: 1.5px solid #94a3b8; padding: 9px 12px; vertical-align: top; }
+    .framed-table.th-blue th { background: #1e3a8a; color: #fff; text-align: center; font-weight: 800; }
+    .framed-table.th-green th { background: #047857; color: #fff; text-align: center; font-weight: 800; }
+
+    /* Slide 11: 2 bảng công thức song song có kẻ khung rõ + nút tắt mở */
+    .formula-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .formula-grid.single-col { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-panel {
+      border: 2.5px solid #475569; border-radius: 12px; background: #fff; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .formula-panel.is-collapsed .formula-body { display: none; }
+    .formula-panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 14px; font-weight: 800; color: #fff; cursor: pointer;
+    }
+    .formula-panel-head.head-blue { background: #1e3a8a; }
+    .formula-panel-head.head-green { background: #047857; }
+    .formula-body { padding: 10px; overflow-x: auto; }
+    .formula-table { width: 100%; border-collapse: collapse; font-size: 0.78em; border: 2px solid #475569; }
+    .formula-table th, .formula-table td { border: 1.5px solid #64748b; padding: 7px 9px; vertical-align: top; text-align: left; }
+    .formula-table thead th { background: #f1f5f9; color: #0f172a; font-weight: 800; text-align: center; }
+
+    /* Game Lật mảnh ghép kiểu giaoviendoimoi */
+    .game-board { display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; align-items:start; }
+    @media (max-width:980px){ .game-board{ grid-template-columns:1fr; } }
+    .puzzle-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .puzzle-tile {
+      position:relative; min-height:136px; border-radius:14px; border:2px solid #93c5fd;
+      background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 55%,#0ea5e9 100%);
+      color:#fff; padding:14px; cursor:pointer; display:flex; flex-direction:column;
+      justify-content:center; align-items:center; text-align:center; font-weight:700;
+      box-shadow:0 8px 18px rgba(37,99,235,0.22); transition:transform .18s, box-shadow .18s;
+    }
+    .puzzle-tile:hover { transform:translateY(-2px); box-shadow:0 12px 22px rgba(37,99,235,0.3); }
+    .puzzle-tile.opened {
+      background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);
+      color:#065f46; border-color:#10b981; box-shadow:none;
+    }
+    .puzzle-tile.active-tile { outline:3px solid #f59e0b; outline-offset:2px; }
+    .tile-num { font-size:1.25em; font-weight:900; margin-bottom:4px; }
+    .score-strip { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+    .team-chip {
+      background:#f8fafc; border:1.5px solid var(--border); border-radius:10px;
+      padding:6px 10px; display:flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700;
+    }
+    .team-chip button { padding:2px 7px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:800; }
+    .secret-reveal {
+      margin-top:10px; padding:12px 14px; border-radius:12px; background:#fffbeb;
+      border:2px dashed #f59e0b; color:#92400e; font-weight:700; text-align:center; display:none;
+    }
+    .poem-box {
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid #1d4ed8;
+      border-radius:10px; padding:12px 16px; font-size:0.92em; line-height:1.56;
+    }
+    .poem-stanza { font-style:italic; margin:8px 0 8px 14px; }
+  </style>
+
+</head>
+
+<body>
+  <div id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="student-quickbar" aria-label="Đi nhanh tới trang">
+    <button type="button" class="sq-btn" onclick="goToSlide(0)">1. Bìa</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(1)">2. Khởi động</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(2)">3. I. Yêu cầu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(3)">4. II. Ngữ liệu (1)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(4)">5. II. Ngữ liệu (2)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(5)">6. II. Tóm tắt &amp; KN</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(6)">7. III. Thực hành viết</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(7)">8. III. Đề bài &amp; Ngữ liệu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(8)">9. III. Thảo luận 4 Tổ</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(9)">10. III. Định hướng 2 cách</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(10)">11. III. Công thức triển khai</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(11)">12. III. Tự viết bài</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(12)">13. IV. Bảng kiểm</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(13)">14. IV. Bài viết mẫu</button>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-group">
+      <button class="btn" onclick="prevSlide()">◀ Trước</button>
+      <select id="slideSelect" class="slide-select" onchange="goToSlide(Number(this.value))" aria-label="Chọn trang"></select>
+      <button class="btn" onclick="nextSlide()">Sau ▶</button>
+      <button class="btn btn-primary" onclick="revealNext()">→</button>
+      <button id="btnStudentMode" class="btn" onclick="toggleStudentMode()">Chế độ HS</button>
+      <button class="btn btn-success hide-mobile" onclick="revealAll()">👁 Hiện tất cả</button>
+    </div>
+    <div class="topbar-group hide-mobile">
+      <button class="btn" onclick="changeFont(-0.08)">A-</button>
+      <button class="btn" onclick="changeFont(0.08)">A+</button>
+      <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+      <button class="btn btn-primary" onclick="downloadHtml()">⬇ Tải về</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <!-- SLIDE 1: TRANG BÌA LUNG LINH -->
+    <section class="slide active" data-title="1. Trang bìa bài giảng">
+      <div class="cover-box luminous-cover">
+        <div class="cover-org">
+          SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG • TRƯỜNG THPT THẠNH MỸ TÂY<br>
+          <span>NGỮ VĂN 12 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+        </div>
+        <div class="cover-main">
+          <span class="tag">✨ Kĩ năng Viết • So sánh, đánh giá hai tác phẩm thơ ✨</span>
+          <h1>VIẾT BÀI VĂN NGHỊ LUẬN SO SÁNH, ĐÁNH GIÁ HAI TÁC PHẨM THƠ</h1>
+          <div class="cover-sub">Ngữ văn 12 • Kết nối tri thức với cuộc sống</div>
+        </div>
+        <div class="cover-meta">
+          <div><strong>Giáo viên:</strong> Nguyễn Phượng Hằng</div>
+          <div><strong>Đơn vị:</strong> Trường THPT Thạnh Mỹ Tây</div>
+          <div><strong>Môn học:</strong> Ngữ văn 12</div>
+          <div><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: KHỞI ĐỘNG (CÂU HỎI CHỈ XUẤT HIỆN SAU KHI HS CHỌN MẢNH GHÉP) -->
+    <section class="slide" data-title="2. Khởi động (Trò chơi Lật mảnh ghép)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • Khởi động: Trò chơi Lật mảnh ghép bí mật</span>
+        <span>Trang 2 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">KHỞI ĐỘNG: TRÒ CHƠI "LẬT MẢNH GHÉP BÍ MẬT"</h2>
+        <span class="tag">Thi đua 4 Tổ • Chọn mảnh ghép mở câu hỏi</span>
+      </div>
+
+      <div class="score-strip">
+        <div class="team-chip">Tổ 1: <span id="sc1">0</span>đ <button type="button" onclick="addScore(1,10)">+10</button><button type="button" onclick="addScore(1,-5)">-5</button></div>
+        <div class="team-chip">Tổ 2: <span id="sc2">0</span>đ <button type="button" onclick="addScore(2,10)">+10</button><button type="button" onclick="addScore(2,-5)">-5</button></div>
+        <div class="team-chip">Tổ 3: <span id="sc3">0</span>đ <button type="button" onclick="addScore(3,10)">+10</button><button type="button" onclick="addScore(3,-5)">-5</button></div>
+        <div class="team-chip">Tổ 4: <span id="sc4">0</span>đ <button type="button" onclick="addScore(4,10)">+10</button><button type="button" onclick="addScore(4,-5)">-5</button></div>
+        <button type="button" class="btn" onclick="resetPuzzleGame()">↺ Chơi lại</button>
+      </div>
+
+      <div class="game-board">
+        <div class="card">
+          <h3>Chọn mảnh ghép (1–4) để mở câu hỏi</h3>
+          <div class="puzzle-grid">
+            <button type="button" id="tile-1" class="puzzle-tile" onclick="selectTile(1)">
+              <div class="tile-num">Mảnh ghép 1</div>
+              <div>Cơ sở so sánh thơ</div>
+            </button>
+            <button type="button" id="tile-2" class="puzzle-tile" onclick="selectTile(2)">
+              <div class="tile-num">Mảnh ghép 2</div>
+              <div>Nhận diện cặp thi phẩm</div>
+            </button>
+            <button type="button" id="tile-3" class="puzzle-tile" onclick="selectTile(3)">
+              <div class="tile-num">Mảnh ghép 3</div>
+              <div>Phương diện đối chiếu</div>
+            </button>
+            <button type="button" id="tile-4" class="puzzle-tile" onclick="selectTile(4)">
+              <div class="tile-num">Mảnh ghép 4</div>
+              <div>Mục tiêu đánh giá</div>
+            </button>
+          </div>
+          <div id="secretBanner" class="secret-reveal">
+            🎉 ĐÃ MỞ HẾT 4 MẢNH GHÉP! Từ khóa bài học: <strong>ĐỐI CHIẾU TƯƠNG ĐỒNG – KHÁC BIỆT ĐỂ TÔN VINH VẺ ĐẸP RIÊNG CỦA MỖI THI PHẨM</strong>
+          </div>
+        </div>
+
+        <div class="card" id="gameWaitBox" style="display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:240px; text-align:center;">
+          <h3>Mời các Tổ chọn mảnh ghép</h3>
+          <p style="color:var(--muted);">Nhấp vào một trong 4 mảnh ghép bên trái để hiển thị câu hỏi.</p>
+        </div>
+
+        <div class="card" id="gameQuestionBox" style="display:none;">
+          <h3 id="gqTitle"></h3>
+          <p id="gqPrompt" style="font-weight:700; color:#0f172a; margin-bottom:10px;"></p>
+          <div id="gqOptions" class="quiz-grid"></div>
+          <div id="gqFeedback" style="display:none; margin-top:10px; font-weight:700; padding:9px 12px; border-radius:10px; background:#f8fafc; border:1px solid var(--border);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: I. YÊU CẦU -->
+    <section class="slide" data-title="3. I. Yêu cầu">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • I. Yêu cầu</span>
+        <span>Trang 3 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">I. YÊU CẦU</h2>
+        <span class="tag">Liệt kê từng ý &amp; Bảng tiêu chí tách bạch</span>
+      </div>
+
+      <div class="req-block">
+        <h3>1. Yêu cầu đối với bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ (SGK KNTT tr. 52)</h3>
+        <ul class="req-list">
+          <li class="reveal-item is-hidden"><span class="req-num">1</span><div><strong>Giới thiệu &amp; cơ sở:</strong> Giới thiệu ngắn gọn hai bài thơ và nêu được cơ sở lựa chọn để so sánh, đánh giá.</div></li>
+          <li class="reveal-item is-hidden"><span class="req-num">2</span><div><strong>Tương đồng &amp; khác biệt:</strong> Làm sáng tỏ điểm giống và khác nhau giữa hai bài thơ với bằng chứng cụ thể, đa dạng.</div></li>
+          <li class="reveal-item is-hidden"><span class="req-num">3</span><div><strong>Nhận xét, đánh giá:</strong> Đưa ra đánh giá thuyết phục về ý nghĩa và đóng góp riêng, đặc sắc của mỗi tác phẩm.</div></li>
+          <li class="reveal-item is-hidden"><span class="req-num">4</span><div><strong>Kết quả &amp; ý nghĩa:</strong> Nêu khái quát kết quả và ý nghĩa của việc so sánh, đánh giá.</div></li>
+        </ul>
+      </div>
+
+      <div class="req-block reveal-item is-hidden">
+        <h3>2. Bảng tiêu chí so sánh (Phân tách rõ Nội dung &amp; Nghệ thuật)</h3>
+        <div class="criteria-split">
+          <div>
+            <table class="framed-table th-blue">
+              <thead><tr><th>PHẦN A. TIÊU CHÍ NỘI DUNG (8 phương diện)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Đề tài</strong></td></tr>
+                <tr><td><strong>2. Chủ đề</strong></td></tr>
+                <tr><td><strong>3. Tình cảm, cảm xúc</strong></td></tr>
+                <tr><td><strong>4. Mạch cảm xúc</strong></td></tr>
+                <tr><td><strong>5. Cảm hứng chủ đạo</strong></td></tr>
+                <tr><td><strong>6. Tư tưởng</strong></td></tr>
+                <tr><td><strong>7. Thông điệp</strong></td></tr>
+                <tr><td><strong>8. Hình tượng thơ</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table class="framed-table th-green">
+              <thead><tr><th>PHẦN B. TIÊU CHÍ NGHỆ THUẬT (10 phương diện)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Thể thơ</strong></td></tr>
+                <tr><td><strong>2. Chủ thể trữ tình</strong></td></tr>
+                <tr><td><strong>3. Cấu tứ</strong></td></tr>
+                <tr><td><strong>4. Tứ thơ</strong></td></tr>
+                <tr><td><strong>5. Từ ngữ thơ</strong></td></tr>
+                <tr><td><strong>6. Hình ảnh thơ</strong></td></tr>
+                <tr><td><strong>7. Tượng trưng, biểu tượng hoặc siêu thực</strong></td></tr>
+                <tr><td><strong>8. Biện pháp tu từ</strong></td></tr>
+                <tr><td><strong>9. Vần và nhịp</strong></td></tr>
+                <tr><td><strong>10. Giọng điệu</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: II. NGỮ LIỆU THAM KHẢO (TIÊU ĐỀ CHỈ ĐỂ II. NGỮ LIỆU THAM KHẢO, THẢO LUẬN CHỈ GHI YÊU CẦU NỘI DUNG) -->
+    <section class="slide" data-title="4. II. Ngữ liệu tham khảo (1)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • II. Ngữ liệu tham khảo</span>
+        <span>Trang 4 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhóm 4HS</span> Đọc ngữ liệu (SGK tr. 52–53) và thảo luận: <strong>1. Nhận xét Mở bài</strong>; <strong>2. Chỉ ra điểm tương đồng và nguyên nhân khác biệt</strong>.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tNlP1">06:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tNlP1')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tNlP1')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tNlP1', 360)">6'</button>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="toggleColors()">Bật / Tắt màu</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ nối / Thao tác</span>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <div style="text-align:center; font-weight:800; color:var(--primary); margin-bottom:6px;">Cảm hứng mùa thu trong <span class="c-tgtp">Thu vịnh</span> và <span class="c-tgtp">Đây mùa thu tới</span> (SGK tr. 52)</div>
+          <p><span class="c-ll">Ở xứ Bắc, mùa thu vẫn được coi là mùa đẹp nhất trong năm và đã trở thành cảm hứng bất tận của các nhà thơ từ xưa đến nay. Đọc các bài thơ viết về mùa thu, người đọc cảm nhận được vừa vẻ đẹp của bức tranh thu, vừa những sắc điệu riêng của tâm hồn thi nhân thể hiện trong cảnh thu, tình thu.</span> <span class="c-vd">Nói đến những thi phẩm về mùa thu phải kể đến hai bài thơ nổi tiếng của hai nhà thơ lớn là <span class="c-tgtp"><em>Thu vịnh</em> (Nguyễn Khuyến)</span> và <span class="c-tgtp"><em>Đây mùa thu tới</em> (Xuân Diệu)</span>. Ở đó, những cảm nhận và nỗi niềm được từng nhà thơ gửi gắm vừa có sự gặp gỡ vừa có điểm đặc sắc, hấp dẫn riêng.</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Thảo luận nhóm 4HS</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Nội dung thảo luận</div>
+              <label for="nl-p1-mb">• Xác định cơ sở lựa chọn và vấn đề nghị luận ở Mở bài:</label>
+              <textarea id="nl-p1-mb" placeholder="Nhập nội dung thảo luận của nhóm..." oninput="saveField('nl-p1-mb')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-vd">• Nhận xét Mở bài:</span> <span class="c-pt">Mở bài dẫn dắt từ đặc trưng mùa thu xứ Bắc, giới thiệu <span class="c-tgtp"><em>Thu vịnh</em> (Nguyễn Khuyến)</span> và <span class="c-tgtp"><em>Đây mùa thu tới</em> (Xuân Diệu)</span>,</span> <span class="c-vd">xác lập vấn đề so sánh: sự gặp gỡ và nét đặc sắc, hấp dẫn riêng trong cảnh thu, tình thu.</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ll">Một trong những nét đặc trưng của cảnh sắc thiên nhiên mùa thu xứ Bắc là độ hanh hao của trời đất, cái se lạnh của gió thu, độ trong trẻo của không gian, khiến cho lòng người luôn thấy nao nao và dễ đắm mình trong hoài niệm.</span> <span class="c-ld">Có phải thế chăng mà hai bài thơ mùa thu của <span class="c-tgtp">Nguyễn Khuyến</span> và <span class="c-tgtp">Xuân Diệu</span> đều có nét gặp gỡ là cảnh thu, tình thu đẹp nhưng buồn.</span> <span class="c-pt">Nỗi buồn của các thi nhân thấm đẫm trong cảnh vật và biểu hiện trong những hình thức nghệ thuật tinh tế, đặc sắc.</span></p>
+          <p><span class="c-dc">Với <span class="c-tgtp"><em>Thu vịnh</em></span>: <em>"Trời thu xanh ngắt mấy tầng cao, / Cần trúc lơ phơ gió hắt hiu. / Nước biếc trông như tầng khói phủ, / Song thưa để mặc bóng trăng vào."</em><br>Ở <span class="c-tgtp"><em>Đây mùa thu tới</em></span>: <em>"– Đây mùa thu tới – mùa thu tới / Với áo mơ phai dệt lá vàng. / – Thỉnh thoảng nàng trăng tự ngẩn ngơ... / Non xa khởi sự nhạt sương mờ..."</em></span></p>
+          <p><span class="c-pt">Mặc dù mỗi bài thơ miêu tả hình ảnh mùa thu ở những không gian khác nhau, nhưng ta đều gặp trong bức tranh thu cái sắc thu thanh nhẹ, trong sáng, se sắt thấm vào từng đường nét của không gian, cảnh vật. Cả hai bức tranh đều là những nét chấm phá tinh tế, gợi cảm giác mơ màng, một nỗi buồn man mác trong tâm hồn các thi nhân.</span></p>
+          <p><span class="c-other">Song</span> <span class="c-ld">cảnh thu, tình thu trong hai bài thơ lại có nhiều nét khác biệt vì đó là sản phẩm nghệ thuật của hai nhà thơ, sống ở hai thời đại, với những quan điểm thẩm mĩ khác nhau.</span> <span class="c-pt"><span class="c-tgtp">Nguyễn Khuyến</span> là nhà Nho uyên bác nhưng bất đắc chí, cáo quan trở về sống giản dị nơi thôn quê; còn <span class="c-tgtp">Xuân Diệu</span> là trí thức Tây học, sống trong thời đại nhu cầu giải phóng cái tôi cá nhân trỗi dậy mạnh mẽ, sớm mở lòng cảm nhận biến chuyển mới mẻ của thế giới.</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Thảo luận nhóm 4HS</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Nội dung thảo luận</div>
+              <label for="nl-p1-tt">• Chỉ ra điểm tương đồng, dẫn chứng song song và nguyên nhân khác biệt:</label>
+              <textarea id="nl-p1-tt" placeholder="Nhập nội dung thảo luận của nhóm..." oninput="saveField('nl-p1-tt')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-ld">• Phân tích Tương đồng:</span> <span class="c-pt">Khẳng định điểm gặp gỡ (<em>cảnh thu, tình thu đẹp nhưng buồn</em>),</span> <span class="c-dc">trích dẫn song song 4 câu thơ của mỗi bài</span> <span class="c-pt">và khái quát sắc thu thanh nhẹ, mơ màng, man mác.</span></p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-ll">• Nguyên nhân khác biệt:</span> <span class="c-other">Từ nối "Song"</span> <span class="c-pt">mở ra lí giải từ thời đại và quan điểm thẩm mĩ (nhà Nho ẩn dật vs. trí thức Tây học, cái tôi cá nhân).</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: II. NGỮ LIỆU THAM KHẢO (TIÊU ĐỀ CHỈ ĐỂ II. NGỮ LIỆU THAM KHẢO) -->
+    <section class="slide" data-title="5. II. Ngữ liệu tham khảo (2)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • II. Ngữ liệu tham khảo</span>
+        <span>Trang 5 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhóm 4HS</span> Đọc ngữ liệu (SGK tr. 54–55) và thảo luận: <strong>1. Nét riêng của <em>Thu vịnh</em></strong>; <strong>2. Nét riêng của <em>Đây mùa thu tới</em>, phần đánh giá và kết bài</strong>.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tNlP2">06:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tNlP2')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tNlP2')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tNlP2', 360)">6'</button>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="toggleColors()">Bật / Tắt màu</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ nối / Thao tác</span>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ld">Cảnh thu trong bài <span class="c-tgtp"><em>Thu vịnh</em></span> là cảnh thu của làng quê Việt Nam, dưới cái nhìn của một bậc đại trí đã lui về ẩn dật nơi thôn dã.</span> <span class="c-ll">Bức tranh thu hiện lên trong không gian thu hẹp về chiều rộng, mở ra bằng chiều cao với sắc trời <span class="c-dc"><em>"xanh ngắt mấy tầng cao"</em></span> đặc trưng của mùa thu xứ Bắc, với đường nét đơn sơ, màu sắc thanh đạm, không khí hiu hắt, ao thu nước biếc với sương khói phủ nhạt nhoà. Trăng thân mật và lặng lẽ đến với thi nhân như một tri kỉ: <span class="c-dc"><em>"Song thưa để mặc bóng trăng vào."</em></span></span></p>
+          <p><span class="c-ll">Hoa mùa thu đang nở nhưng lại gợi về <em>"hoa năm ngoái"</em> và âm thanh thì lạc lõng với tiếng ngỗng trời không biết từ đâu bay tới:</span> <span class="c-dc"><em>"Mấy chùm trước giậu hoa năm ngoái, / Một tiếng trên không ngỗng nước nào."</em></span> <span class="c-pt">Cảnh thu vừa thực, vừa ảo và ngưng đọng trong một nỗi hoài niệm bàng bạc cả không gian và thời gian. Thế nhưng thi hứng dạt dào trước cảnh thu lại đến cùng một nỗi "thẹn":</span> <span class="c-dc"><em>"Nhân hứng cũng vừa toan cất bút, / Nghĩ ra lại thẹn với ông Đào."</em></span> <span class="c-pt">"Thẹn với ông Đào" (Đào Tiềm – Đào Uyên Minh, người từ quan dứt khoát) là nỗi thẹn về nhân cách, khí tiết khi tâm cụ Nguyễn vẫn còn chút chưa an. Cảm xúc thu vì thế mà đượm buồn trong không gian thu, da diết trong sắc thu, bàng bạc trong âm thanh và đầy day dứt trong nỗi niềm thi nhân.</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Thảo luận nhóm 4HS</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Nội dung thảo luận</div>
+              <label for="nl-p2-lp">• Nét riêng về không gian, hình ảnh, âm thanh và nỗi "thẹn" trong <em>Thu vịnh</em>:</label>
+              <textarea id="nl-p2-lp" placeholder="Nhập nội dung thảo luận của nhóm..." oninput="saveField('nl-p2-lp')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-ld">• Nhận xét:</span> <span class="c-pt">Phân tích đi từ không gian – sắc màu – âm thanh đến chiều sâu tâm sự nhân thế (điển tích "ông Đào"), làm rõ vẻ đẹp cổ điển, thanh đạm và khí tiết nhà Nho ẩn dật.</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ld">Cảnh thu trong <span class="c-tgtp"><em>Đây mùa thu tới</em></span> của <span class="c-tgtp">Xuân Diệu</span> mang nhiều dấu ấn nơi phố phường và phảng phất hình ảnh mùa thu Hà Nội. Nếu hồn thu trong <em>Thu vịnh</em> là cây trúc thì hồn thu trong <em>Đây mùa thu tới</em> là cây liễu:</span> <span class="c-dc"><em>"Rặng liễu đìu hiu đứng chịu tang, / Tóc buồn buông xuống lệ ngàn hàng;"</em></span>. <span class="c-ll">Nỗi buồn mùa thu được miêu tả đầy trực cảm, cảnh buồn nhưng vẫn khiến lòng thi nhân náo nức <em>"Đây mùa thu tới, mùa thu tới"</em>. Sự vận động của thời gian, sự tàn phai của cái đẹp in đậm trong những hình ảnh:</span> <span class="c-dc"><em>"sắc đỏ rủa màu xanh"</em>, <em>"rét mướt luồn trong gió"</em>, <em>"đôi nhánh khô gầy xương mỏng manh"</em></span>. <span class="c-pt">Cảnh thu hiện lên qua cảm nhận của một hồn thơ hiện đại, giàu tính cảm giác, thấm đẫm tinh thần cô đơn của cái tôi cá nhân; giữa cảnh vắng vẻ đìu hiu vẫn có bóng dáng thiếu nữ:</span> <span class="c-dc"><em>"Ít nhiều thiếu nữ buồn không nói / Tựa cửa nhìn xa, nghĩ ngợi gì."</em></span></p>
+          <p><span class="c-ld">Khẳng định giá trị &amp; Kết bài (tr. 55):</span> <span class="c-pt">Tình thu của cụ Nguyễn buồn, xót xa, day dứt mang đậm sắc màu cổ điển và phong vị ẩn dật; tình thu của <span class="c-tgtp">Xuân Diệu</span> có buồn, cô đơn nhưng tràn đầy khao khát sự sống trần thế, ưa thể hiện bằng những vần thơ lay thức các giác quan và rạo rực lòng người.</span> <span class="c-vd">Hai bài thơ đều là những thi phẩm đặc sắc về mùa thu của quê hương, đất nước Việt Nam; dù điệu tâm hồn và quan điểm thẩm mĩ khác nhau nhưng đều bồi đắp cho mỗi chúng ta tình yêu quê hương xứ sở nồng nàn, sâu sắc.</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Thảo luận nhóm 4HS</strong>
+            <div class="q4-box">
+              <div class="q4-box-title">Nội dung thảo luận</div>
+              <label for="nl-p3-lp">• Nét riêng của <em>Đây mùa thu tới</em> và ý nghĩa đánh giá ở Kết bài:</label>
+              <textarea id="nl-p3-lp" placeholder="Nhập nội dung thảo luận của nhóm..." oninput="saveField('nl-p3-lp')"></textarea>
+            </div>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:8px;"><span class="c-ld">• Nhận xét:</span> <span class="c-pt">Đối sánh liên tục (cây trúc vs. cây liễu; ngưng đọng vs. vận động thời gian; vắng lặng vs. bóng dáng thiếu nữ), đánh giá công bằng cổ điển và hiện đại, kết lại bằng ý nghĩa bồi đắp tình yêu quê hương.</span></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: II. NGỮ LIỆU THAM KHẢO (TÓM TẮT & KINH NGHIỆM) -->
+    <section class="slide" data-title="6. II. Ngữ liệu tham khảo (Tóm tắt &amp; Kinh nghiệm)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • II. Ngữ liệu tham khảo</span>
+        <span>Trang 6 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sơ đồ hệ thống lập luận bài tham khảo</h3>
+          <ul class="clean">
+            <li class="reveal-item is-hidden"><span class="c-vd">Mở bài (tr. 52):</span> Dẫn dắt từ mùa thu xứ Bắc → giới thiệu <strong>Thu vịnh</strong> (Nguyễn Khuyến) &amp; <strong>Đây mùa thu tới</strong> (Xuân Diệu) → nêu định hướng so sánh (gặp gỡ &amp; nét riêng).</li>
+            <li class="reveal-item is-hidden"><span class="c-ld">Thân bài 1 – Tương đồng (tr. 53):</span> Cảnh thu, tình thu đẹp nhưng buồn; trích thơ song song và chỉ ra sắc thu thanh nhẹ, mơ màng, man mác.</li>
+            <li class="reveal-item is-hidden"><span class="c-ld">Thân bài 2 – Nguyên nhân &amp; Khác biệt (tr. 53–55):</span> Lí giải từ bối cảnh thời đại &amp; quan điểm thẩm mĩ → phân tích nét riêng <strong>Thu vịnh</strong> (làng quê, không gian cao, nỗi "thẹn") và <strong>Đây mùa thu tới</strong> (phố phường, dòng thời gian, cái tôi cá nhân, thiếu nữ).</li>
+            <li class="reveal-item is-hidden"><span class="c-ld">Đánh giá &amp; Kết bài (tr. 55):</span> Khẳng định vị trí cổ điển ẩn dật vs. lãng mạn hiện đại; nêu ý nghĩa bồi đắp tình yêu quê hương xứ sở.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4 kinh nghiệm cốt lõi khi so sánh hai bài thơ</h3>
+          <ul class="clean">
+            <li class="reveal-item is-hidden"><strong>1. Xác định đúng cơ sở so sánh:</strong> Chọn hai bài thơ có điểm gặp gỡ rõ ràng (cùng đề tài, chủ đề, cảm hứng hoặc giai đoạn) để đối chiếu có trọng tâm.</li>
+            <li class="reveal-item is-hidden"><strong>2. Trích thơ chọn lọc, đúng ngữ cảnh:</strong> Không chép tràn lan cả bài; chỉ trích những câu thơ, hình ảnh, từ ngữ đắt giá nhất gắn với luận điểm đang phân tích.</li>
+            <li class="reveal-item is-hidden"><strong>3. Lí giải nguyên nhân sâu xa:</strong> Luôn gắn sự khác biệt về hình ảnh, giọng điệu với thời đại, phong cách nghệ thuật và quan điểm thẩm mĩ của từng thi nhân.</li>
+            <li class="reveal-item is-hidden"><strong>4. Đánh giá công bằng, tránh thiên lệch:</strong> Tôn trọng giá trị độc đáo của cả hai tác phẩm; tránh hạ thấp bài này để đề cao bài kia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: III. THỰC HÀNH VIẾT (TIÊU ĐỀ CHỈ ĐỂ III. THỰC HÀNH VIẾT) -->
+    <section class="slide" data-title="7. III. Thực hành viết (Quy trình &amp; Dàn ý)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 7 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quy trình viết 4 bước</h3>
+          <ul class="clean">
+            <li class="reveal-item is-hidden"><strong>Bước 1 – Chuẩn bị viết:</strong> Xác định đề tài, đọc kĩ hai văn bản thơ và chú thích tác giả – hoàn cảnh sáng tác; xác định thể thơ, mạch cảm xúc, hình ảnh, từ ngữ, giọng điệu.</li>
+            <li class="reveal-item is-hidden"><strong>Bước 2 – Tìm ý, lập dàn ý:</strong> Đối chiếu tìm điểm tương đồng và khác biệt về nội dung và nghệ thuật; lí giải nguyên nhân và sắp xếp thành dàn ý 3 phần.</li>
+            <li class="reveal-item is-hidden"><strong>Bước 3 – Viết bài:</strong> Triển khai mạch lạc theo bố cục; kết hợp linh hoạt so sánh, phân tích, bình giá; sử dụng từ ngữ liên kết chuyển ý rõ ràng.</li>
+            <li class="reveal-item is-hidden"><strong>Bước 4 – Kiểm tra, chỉnh sửa:</strong> Rà soát theo bảng kiểm (đủ ý, trích thơ chính xác, cân đối hai tác phẩm, chuẩn chính tả và diễn đạt).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Khung dàn ý chuẩn (3 phần)</h3>
+          <ul class="clean">
+            <li class="reveal-item is-hidden"><strong>Mở bài:</strong> Dẫn dắt ngắn gọn → giới thiệu tên hai tác phẩm thơ, hai tác giả → nêu cơ sở và vấn đề cần so sánh, đánh giá.</li>
+            <li class="reveal-item is-hidden"><strong>Thân bài:</strong>
+              <br>• <em>Ý 1:</em> Giới thiệu khái quát hoàn cảnh sáng tác, vị trí, điểm chung của hai bài thơ.
+              <br>• <em>Ý 2:</em> Phân tích điểm tương đồng (nội dung &amp; nghệ thuật) kèm dẫn chứng thơ cụ thể.
+              <br>• <em>Ý 3:</em> Phân tích điểm khác biệt (nội dung &amp; nghệ thuật) và lí giải nguyên nhân (thời đại, cá tính sáng tạo, khuynh hướng thẩm mĩ).
+              <br>• <em>Ý 4:</em> Đánh giá giá trị đặc sắc, đóng góp riêng của mỗi bài thơ.
+            </li>
+            <li class="reveal-item is-hidden"><strong>Kết bài:</strong> Khẳng định kết quả, ý nghĩa của việc so sánh và sức sống của hai thi phẩm.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: III. THỰC HÀNH VIẾT (ĐỀ BÀI & NGỮ LIỆU THƠ CỤ THỂ) -->
+    <section class="slide" data-title="8. III. Thực hành viết (Đề bài &amp; Ngữ liệu)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 8 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> <span class="c-vd">Anh/Chị hãy viết bài văn nghị luận (khoảng 600 chữ) so sánh, đánh giá hai đoạn thơ viết về mùa xuân dưới đây:</span> <span class="c-tgtp"><em>Mùa xuân nho nhỏ</em> (Thanh Hải)</span> và <span class="c-tgtp"><em>Mùa xuân chín</em> (Hàn Mặc Tử)</span>.
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="poem-box">
+          <strong>VĂN BẢN 1: <em>MÙA XUÂN NHO NHỎ</em> (Trích – Thanh Hải)</strong>
+          <div class="poem-stanza">
+            Mọc giữa dòng sông xanh<br>
+            Một bông hoa tím biếc<br>
+            Ơi con chim chiền chiện<br>
+            Hót chi mà vang trời<br>
+            Từng giọt long lanh rơi<br>
+            Tôi đưa tay tôi hứng.<br><br>
+            Mùa xuân người cầm súng<br>
+            Lộc giắt đầy trên lưng<br>
+            Mùa xuân người ra đồng<br>
+            Lộc trải dài nương mạ<br>
+            Tất cả như hối hả<br>
+            Tất cả như xôn xao...
+          </div>
+          <div style="font-size:0.84em; color:var(--muted);">(Trích <em>Mùa xuân nho nhỏ</em> – Thanh Hải, <em>Thơ Việt Nam 1945 – 1985</em>, NXB Giáo dục, 1985)</div>
+        </div>
+
+        <div class="poem-box" style="border-left-color:#047857;">
+          <strong>VĂN BẢN 2: <em>MÙA XUÂN CHÍN</em> (Trích – Hàn Mặc Tử)</strong>
+          <div class="poem-stanza">
+            Trong làn nắng ửng: khói mơ tan,<br>
+            Đôi mái nhà tranh lấm tấm vàng.<br>
+            Sột soạt gió trêu tà áo biếc,<br>
+            Trên giàn thiên lý. Bóng xuân sang.<br><br>
+            Sóng cỏ xanh tươi gợn tới trời<br>
+            Bao cô thôn nữ hát trên đồi;<br>
+            - Ngày mai trong đám xuân xanh ấy,<br>
+            Có kẻ theo chồng bỏ cuộc chơi...
+          </div>
+          <div style="font-size:0.84em; color:var(--muted);">(Trích <em>Mùa xuân chín</em> – Hàn Mặc Tử, <em>Thơ mới 1932 – 1945, Tác giả và tác phẩm</em>, NXB Hội Nhà văn, 2001)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chú thích tác giả – tác phẩm</h3>
+        <ul class="clean">
+          <li><strong>Thanh Hải (1930–1980):</strong> Nhà thơ trưởng thành trong hai cuộc kháng chiến; bài thơ <em>Mùa xuân nho nhỏ</em> sáng tác tháng 11/1980 trên giường bệnh, thể hiện tình yêu đất nước và khát vọng cống hiến.</li>
+          <li><strong>Hàn Mặc Tử (1912–1940):</strong> Gương mặt độc đáo của Thơ mới (1932–1945); bài thơ <em>Mùa xuân chín</em> (tập <em>Đau thương</em>) vẽ bức tranh xuân thôn quê tươi sáng kèm nỗi bâng khuâng trước sự trôi chảy của thời gian, tuổi trẻ.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: III. THỰC HÀNH VIẾT (THẢO LUẬN 4 TỔ – CHỈ GHI YÊU CẦU NỘI DUNG THẢO LUẬN) -->
+    <section class="slide" data-title="9. III. Thực hành viết (Thảo luận 4 Tổ)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 9 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> <span class="c-vd">So sánh, đánh giá hai đoạn thơ viết về mùa xuân</span> <span class="c-tgtp"><em>Mùa xuân nho nhỏ</em> (Thanh Hải)</span> và <span class="c-tgtp"><em>Mùa xuân chín</em> (Hàn Mặc Tử)</span> (khoảng 600 chữ).
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">4 Tổ • Nhóm nhỏ 4HS</span> Thảo luận tìm ý và lập dàn ý đối chiếu hai đoạn thơ <em>Mùa xuân nho nhỏ</em> và <em>Mùa xuân chín</em> (điểm tương đồng, điểm khác biệt về nội dung – nghệ thuật, nguyên nhân và đánh giá).</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="tS9">08:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('tS9')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('tS9')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('tS9', 480)">8'</button>
+          <button type="button" class="btn" onclick="resetTimer('tS9', 600)">10'</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Phiếu thảo luận 4 Tổ</h3>
+          <div class="grp-tabs">
+            <button type="button" class="grp-tab active" onclick="switchGrp(this, 's9', 1)">Tổ 1</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 2)">Tổ 2</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 3)">Tổ 3</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 's9', 4)">Tổ 4</button>
+          </div>
+          <div class="grp-pane active" data-grp="s9-1">
+            <label for="g-s9-t1-y" style="font-weight:700; display:block; text-align:left;">1. Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t1-y" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập kết quả thảo luận Tổ 1..."></textarea>
+            <label for="g-s9-t1-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Lập dàn ý (Mở – Thân – Kết):</label>
+            <textarea id="g-s9-t1-dy" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập dàn ý Tổ 1..."></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-2">
+            <label for="g-s9-t2-y" style="font-weight:700; display:block; text-align:left;">1. Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t2-y" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập kết quả thảo luận Tổ 2..."></textarea>
+            <label for="g-s9-t2-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Lập dàn ý (Mở – Thân – Kết):</label>
+            <textarea id="g-s9-t2-dy" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập dàn ý Tổ 2..."></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-3">
+            <label for="g-s9-t3-y" style="font-weight:700; display:block; text-align:left;">1. Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t3-y" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập kết quả thảo luận Tổ 3..."></textarea>
+            <label for="g-s9-t3-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Lập dàn ý (Mở – Thân – Kết):</label>
+            <textarea id="g-s9-t3-dy" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập dàn ý Tổ 3..."></textarea>
+          </div>
+          <div class="grp-pane" data-grp="s9-4">
+            <label for="g-s9-t4-y" style="font-weight:700; display:block; text-align:left;">1. Tìm ý (Tương đồng &amp; Khác biệt nội dung, nghệ thuật):</label>
+            <textarea id="g-s9-t4-y" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập kết quả thảo luận Tổ 4..."></textarea>
+            <label for="g-s9-t4-dy" style="font-weight:700; display:block; text-align:left; margin-top:8px;">2. Lập dàn ý (Mở – Thân – Kết):</label>
+            <textarea id="g-s9-t4-dy" style="min-height:80px;" oninput="saveField(this.id)" placeholder="Nhập dàn ý Tổ 4..."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Gợi ý đáp án</h3>
+          <ul class="clean">
+            <li class="reveal-item is-hidden"><strong>1. Mở bài:</strong> Giới thiệu <em>Mùa xuân nho nhỏ</em> (Thanh Hải) &amp; <em>Mùa xuân chín</em> (Hàn Mặc Tử), nêu cơ sở so sánh (cùng cảm hứng mùa xuân tươi đẹp).</li>
+            <li class="reveal-item is-hidden"><strong>2. Điểm tương đồng:</strong> Đều vẽ bức tranh xuân rực rỡ màu sắc hài hòa (<em>xanh, tím biếc, nắng ửng, lấm tấm vàng</em>) và âm thanh rộn rã (tiếng chim chiền chiện / tiếng hát cô thôn nữ), hòa quyện thiên nhiên với con người.</li>
+            <li class="reveal-item is-hidden"><strong>3. Điểm khác biệt &amp; nguyên nhân:</strong> <em>Mùa xuân nho nhỏ</em> (1980) gắn mùa xuân thiên nhiên với mùa xuân đất nước (<em>người cầm súng, người ra đồng</em>), thể 5 chữ, điệp từ phấn chấn; <em>Mùa xuân chín</em> (Thơ mới) gợi xuân thôn quê viên mãn xen nỗi bâng khuâng trước thời gian (<em>"Có kẻ theo chồng bỏ cuộc chơi..."</em>), thể 7 chữ, nhân hóa tinh tế.</li>
+            <li class="reveal-item is-hidden"><strong>4. Đánh giá &amp; Kết bài:</strong> Hai đoạn thơ bổ sung cho nhau (trách nhiệm cống hiến vs. rung cảm tinh tế trước tuổi trẻ, thời gian), làm phong phú thi ca dân tộc.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: III. THỰC HÀNH VIẾT (ĐỊNH HƯỚNG 2 CÁCH LÀM) -->
+    <section class="slide" data-title="10. III. Thực hành viết (Định hướng 2 cách)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 10 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+        <button type="button" class="btn" onclick="toggleColors()">Ẩn/hiện màu hệ thống lập luận</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ nối / Thao tác</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cách 1: So sánh gián tiếp (nối tiếp)</h3>
+          <p style="font-size:0.88em; color:var(--muted); margin-bottom:8px;">Phân tích trọn vẹn đoạn thơ 1 → phân tích đoạn thơ 2 (có liên hệ) → đối chiếu tương đồng, khác biệt và đánh giá.</p>
+          <div class="reveal-item is-hidden" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border);">
+            <p>
+              <span class="c-ld">Trước hết, trong <span class="c-tgtp">Mùa xuân nho nhỏ</span>, Thanh Hải mở ra bức tranh xuân thanh khiết, tràn đầy sức sống rồi hòa nhịp vào mùa xuân đất nước.</span>
+              <span class="c-dc"><em>"Mọc giữa dòng sông xanh / Một bông hoa tím biếc"</em> và <em>"Lộc giắt đầy trên lưng... Lộc trải dài nương mạ"</em></span>
+              <span class="c-pt">cho thấy tình yêu thiết tha với thiên nhiên, con người lao động và chiến đấu.</span>
+              <span class="c-other">Trong khi đó,</span> <span class="c-ld">ở <span class="c-tgtp">Mùa xuân chín</span>, Hàn Mặc Tử lại cảm nhận mùa xuân thôn quê đang độ viên mãn nhưng phảng phất nỗi bâng khuâng.</span>
+              <span class="c-dc"><em>"Trong làn nắng ửng: khói mơ tan / Đôi mái nhà tranh lấm tấm vàng"</em> và <em>"Có kẻ theo chồng bỏ cuộc chơi..."</em></span>
+              <span class="c-pt">gợi lên vẻ đẹp rạo rực đi liền với niềm khắc khoải trước thời gian.</span>
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Cách 2: So sánh trực tiếp (song hành theo phương diện)</h3>
+          <p style="font-size:0.88em; color:var(--muted); margin-bottom:8px;">Đặt hai đoạn thơ cạnh nhau theo từng phương diện (bức tranh thiên nhiên, hình ảnh con người, giọng điệu, thể thơ) để đối chiếu.</p>
+          <div class="reveal-item is-hidden" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border);">
+            <p>
+              <span class="c-ld">Cùng khắc họa hình ảnh con người giữa mùa xuân, nhưng hai nhà thơ lại đặt nhân vật trữ tình vào những tâm thế khác nhau.</span>
+              <span class="c-ll">Nếu <span class="c-tgtp">Thanh Hải</span> nhìn con người trong tư thế chủ động dựng xây và bảo vệ Tổ quốc, thì <span class="c-tgtp">Hàn Mặc Tử</span> lại lắng nghe tiếng hát thanh xuân trong nỗi âu lo trước sự phôi pha.</span>
+              <span class="c-dc">Ở <strong>Mùa xuân nho nhỏ</strong> là <em>"Mùa xuân người cầm súng... Mùa xuân người ra đồng... Tất cả như hối hả / Tất cả như xôn xao"</em>; còn ở <strong>Mùa xuân chín</strong> là <em>"Bao cô thôn nữ hát trên đồi; / - Ngày mai trong đám xuân xanh ấy, / Có kẻ theo chồng bỏ cuộc chơi..."</em></span>
+              <span class="c-pt">Sự đối sánh ấy phản ánh rõ dấu ấn thời đại: hào khí trách nhiệm của thơ ca 1980 và cái tôi nhạy cảm trước thời gian của Thơ mới.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: III. THỰC HÀNH VIẾT (2 BẢNG CÔNG THỨC SONG SONG CÓ KẺ KHUNG + TẮT/MỞ PHÙ HỢP) -->
+    <section class="slide" data-title="11. III. Thực hành viết (Công thức triển khai)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 11 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+        <span class="tag">2 Bảng song song • Tắt/Mở linh hoạt</span>
+      </div>
+
+      <div class="formula-controls">
+        <button type="button" class="btn btn-primary" onclick="toggleFormulaPanel('fp-nd')">👁 Bật/Tắt Công thức Nội dung</button>
+        <button type="button" class="btn btn-success" onclick="toggleFormulaPanel('fp-nt')">👁 Bật/Tắt Công thức Nghệ thuật</button>
+        <button type="button" class="btn" onclick="setFormulaLayout('two')">◫ Xem 2 bảng song song</button>
+        <button type="button" class="btn" onclick="setFormulaLayout('one')">▭ Phóng to từng bảng</button>
+      </div>
+
+      <div id="formulaGrid" class="formula-grid">
+        <div id="fp-nd" class="formula-panel">
+          <div class="formula-panel-head head-blue" onclick="toggleFormulaPanel('fp-nd')">
+            <span>1. CÔNG THỨC TRIỂN KHAI NỘI DUNG (8 tiêu chí)</span>
+            <span id="fp-nd-state">▼ Đang mở</span>
+          </div>
+          <div class="formula-body">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">Phương diện</th>
+                  <th style="width:41%;">Công thức điểm tương đồng</th>
+                  <th style="width:41%;">Công thức điểm khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Đề tài</strong></td><td>Trước hết, về phương diện nội dung, [T1] và [T2] có sự gặp gỡ ở đề tài [đề tài chung]. Trong [T1], nhà thơ [A] thể hiện đề tài ấy qua [hình ảnh/đối tượng/câu thơ], qua đó làm nổi bật [ý nghĩa]. Tương tự, trong [T2], nhà thơ [B] cũng khai thác đề tài này qua [dẫn chứng], thể hiện [ý nghĩa]. Sự gặp gỡ ấy cho thấy mối quan tâm chung của hai nhà thơ đối với [vấn đề đời sống].</td><td>Bên cạnh những điểm gặp gỡ, [T1] và [T2] còn khác biệt ở cách khai thác [đề tài]. Nếu [T1] tập trung vào [khía cạnh thứ nhất], thể hiện qua [dẫn chứng], thì [T2] lại chú trọng [khía cạnh thứ hai], qua [dẫn chứng]. Sự khác biệt ấy mở ra những góc nhìn riêng về cùng một đối tượng.</td></tr>
+                <tr><td><strong>2. Chủ đề</strong></td><td>Hai bài thơ cùng gặp gỡ ở chủ đề [chủ đề chung]. Trong [T1], chủ đề được thể hiện qua [hình ảnh/câu thơ], làm nổi bật [ý nghĩa]; còn trong [T2], chủ đề được khắc họa qua [dẫn chứng], nhấn mạnh [ý nghĩa tương ứng]. Qua đó, cả hai tác phẩm đều hướng người đọc đến nhận thức [nội dung tư tưởng chung].</td><td>Nếu [T1] làm nổi bật [chủ đề/phương diện tư tưởng thứ nhất] qua [dẫn chứng], thì [T2] lại nhấn mạnh [chủ đề/phương diện tư tưởng thứ hai] qua [dẫn chứng]. Điều đó cho thấy mỗi nhà thơ lựa chọn một trọng tâm riêng để khám phá [đề tài chung].</td></tr>
+                <tr><td><strong>3. Tình cảm, cảm xúc</strong></td><td>Cả [T1] và [T2] đều thể hiện tình cảm [tình yêu/nỗi nhớ/sự cô đơn/lòng tự hào…]. Trong [T1], tình cảm ấy bộc lộ qua [từ ngữ/hình ảnh/câu thơ]; trong [T2], được thể hiện qua [dẫn chứng]. Dù sắc thái biểu đạt có thể khác nhau, hai bài thơ đều cho thấy sự rung động sâu sắc của chủ thể trữ tình trước [đối tượng].</td><td>Tình cảm trong [T1] mang sắc thái [tha thiết/trầm buồn/đau xót/hào hùng…], thể hiện qua [dẫn chứng]; trong khi [T2] nổi bật với cảm xúc [sắc thái khác], được thể hiện qua [dẫn chứng]. Sự khác biệt cho thấy cách rung động và biểu đạt thế giới nội tâm riêng của từng nhà thơ.</td></tr>
+                <tr><td><strong>4. Mạch cảm xúc</strong></td><td>Hai bài thơ có sự tương đồng ở sự vận động của cảm xúc từ [trạng thái ban đầu] đến [trạng thái tiếp theo], hướng đến [trạng thái cuối]. Trong [T1], mạch cảm xúc ấy thể hiện qua [các hình ảnh/câu thơ]; tương tự, trong [T2], được triển khai qua [dẫn chứng]. Cách vận động ấy góp phần kết nối các hình ảnh và làm sáng tỏ chủ đề của hai tác phẩm.</td><td>Mạch cảm xúc của [T1] vận động từ [trạng thái đầu] đến [trạng thái cuối], qua những bước chuyển [các bước chuyển]. Trong khi đó, [T2] triển khai cảm xúc từ [trạng thái đầu] đến [trạng thái cuối khác]. Sự khác biệt ấy tạo nên hành trình tâm trạng và cách triển khai chủ đề riêng cho mỗi bài thơ.</td></tr>
+                <tr><td><strong>5. Cảm hứng chủ đạo</strong></td><td>Cả hai bài thơ đều được bao trùm bởi cảm hứng [ngợi ca/xót xa/tự hào/bi thương/lãng mạn…]. Trong [T1], cảm hứng ấy thể hiện qua [dẫn chứng]; trong [T2], được bộc lộ qua [dẫn chứng]. Sự gặp gỡ về cảm hứng chủ đạo cho thấy nét tương đồng trong cách hai nhà thơ cảm nhận và đánh giá [đối tượng/vấn đề].</td><td>Nếu [T1] được bao trùm bởi cảm hứng [cảm hứng thứ nhất], thể hiện qua [dẫn chứng], thì [T2] lại nổi bật với cảm hứng [cảm hứng thứ hai], thể hiện qua [dẫn chứng]. Sự khác biệt tạo nên sắc thái cảm xúc và tư tưởng riêng cho từng tác phẩm.</td></tr>
+                <tr><td><strong>6. Tư tưởng</strong></td><td>Về tư tưởng, hai bài thơ cùng thể hiện [quan niệm/nhận thức chung]. Trong [T1], tư tưởng ấy bộc lộ qua [dẫn chứng], cho thấy [ý nghĩa]; trong [T2], được thể hiện qua [dẫn chứng], khẳng định [ý nghĩa tương ứng]. Qua đó, hai nhà thơ cùng hướng đến [quan niệm về con người/cuộc sống].</td><td>[T1] nhấn mạnh quan niệm [tư tưởng thứ nhất], thể hiện qua [dẫn chứng]; còn [T2] gợi mở quan niệm [tư tưởng thứ hai], qua [dẫn chứng]. Qua đó, mỗi nhà thơ thể hiện cách lí giải riêng về [con người/cuộc sống/vấn đề nhân sinh].</td></tr>
+                <tr><td><strong>7. Thông điệp</strong></td><td>Hai bài thơ đều gửi gắm thông điệp [thông điệp chung]. Trong [T1], thông điệp được gợi ra qua [hình ảnh/câu thơ]; trong [T2], được thể hiện qua [dẫn chứng]. Sự gặp gỡ ấy giúp người đọc nhận ra [bài học/nhận thức/tình cảm] có ý nghĩa đối với cuộc sống.</td><td>Nếu [T1] gửi gắm thông điệp [thông điệp thứ nhất], thì [T2] lại hướng đến [thông điệp thứ hai]. Các thông điệp được thể hiện qua [dẫn chứng ở T1] và [dẫn chứng ở T2], cho thấy sự khác biệt trong cách mỗi nhà thơ nhìn nhận và lí giải cuộc sống.</td></tr>
+                <tr><td><strong>8. Hình tượng thơ</strong></td><td>Cả hai tác phẩm đều xây dựng hình tượng [thiên nhiên/con người/đất nước/tình yêu…] để thể hiện [chủ đề]. Trong [T1], hình tượng hiện lên qua [dẫn chứng], gợi vẻ đẹp [đặc điểm]; trong [T2], hình tượng được khắc họa qua [dẫn chứng], cùng gợi ra [ý nghĩa tương đồng]. Qua đó, hai nhà thơ gặp gỡ trong cách khám phá [đối tượng].</td><td>Hình tượng [đối tượng chung] trong [T1] mang vẻ đẹp [đặc điểm thứ nhất], thể hiện qua [dẫn chứng]; còn trong [T2], hình tượng ấy nổi bật ở [đặc điểm thứ hai], qua [dẫn chứng]. Sự khác biệt cho thấy cách cảm nhận, tưởng tượng và xây dựng hình tượng riêng của mỗi tác giả.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="fp-nt" class="formula-panel">
+          <div class="formula-panel-head head-green" onclick="toggleFormulaPanel('fp-nt')">
+            <span>2. CÔNG THỨC TRIỂN KHAI NGHỆ THUẬT (10 tiêu chí)</span>
+            <span id="fp-nt-state">▼ Đang mở</span>
+          </div>
+          <div class="formula-body">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">Phương diện</th>
+                  <th style="width:41%;">Công thức điểm tương đồng</th>
+                  <th style="width:41%;">Công thức điểm khác biệt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Thể thơ</strong></td><td>Không chỉ gặp gỡ về nội dung, [T1] và [T2] còn có điểm tương đồng ở việc sử dụng thể thơ [thể thơ]. Trong [T1], thể thơ ấy tạo điều kiện diễn tả [tác dụng]; tương tự, trong [T2], thể thơ góp phần thể hiện [tác dụng tương ứng]. Qua đó, hình thức thơ hỗ trợ việc chuyển tải cảm xúc và tư tưởng của hai tác giả.</td><td>Bên cạnh những điểm gặp gỡ, hai bài thơ còn khác biệt trong cách lựa chọn thể thơ. Nếu [T1] sử dụng thể thơ [thể thơ], tạo nhịp điệu [đặc điểm/tác dụng], thì [T2] lựa chọn thể thơ [thể thơ khác], phù hợp với việc diễn tả [cảm xúc/tư tưởng]. Sự khác biệt về hình thức góp phần tạo nên âm hưởng riêng cho từng tác phẩm.</td></tr>
+                <tr><td><strong>2. Chủ thể trữ tình</strong></td><td>Hai bài thơ có sự gặp gỡ ở cách xây dựng chủ thể trữ tình [xuất hiện trực tiếp/ẩn mình/nhập vai…]. Trong [T1], chủ thể trữ tình bộc lộ cảm xúc qua [dẫn chứng]; trong [T2], cũng thể hiện qua [dẫn chứng]. Cách tổ chức chủ thể trữ tình góp phần dẫn dắt thế giới tâm trạng và kết nối người đọc với cảm xúc của bài thơ.</td><td>Chủ thể trữ tình trong [T1] xuất hiện theo cách [trực tiếp/ẩn mình/nhập vai…], thể hiện [cảm xúc/tư tưởng]; trong khi đó, [T2] xây dựng chủ thể trữ tình theo cách [khác biệt], làm nổi bật [cảm xúc/tư tưởng riêng]. Sự khác biệt ấy chi phối cách người đọc tiếp nhận tiếng nói nội tâm trong mỗi bài thơ.</td></tr>
+                <tr><td><strong>3. Cấu tứ</strong></td><td>Cả hai bài thơ đều được tổ chức theo cấu tứ [tương đồng/tương phản/tăng cấp/chuyển hóa/cảnh – tình…]. Trong [T1], cấu tứ thể hiện qua [cách sắp xếp hình ảnh/mạch cảm xúc]; trong [T2], được thể hiện qua [dẫn chứng tương ứng]. Cách tổ chức ấy giúp tạo sự thống nhất cho bài thơ và làm nổi bật [chủ đề/tư tưởng].</td><td>Nếu [T1] được tổ chức theo cấu tứ [đặc điểm thứ nhất], triển khai từ [điểm xuất phát] đến [điểm kết thúc], thì [T2] lại có cấu tứ [đặc điểm thứ hai], nhấn mạnh [ý nghĩa]. Sự khác biệt trong cách tổ chức hình ảnh và cảm xúc tạo nên đường dây nghệ thuật riêng của từng bài thơ.</td></tr>
+                <tr><td><strong>4. Tứ thơ</strong></td><td>Hai nhà thơ có sự gặp gỡ ở cách khơi mở tứ thơ từ [hình ảnh/phát hiện/cảm xúc]. Trong [T1], tứ thơ được hình thành từ [dẫn chứng], gợi ra [ý nghĩa]; trong [T2], tứ thơ cũng được khơi mở từ [dẫn chứng], thể hiện [ý nghĩa tương ứng]. Sự gặp gỡ ấy cho thấy cách khám phá đối tượng từ một phát hiện giàu sức gợi.</td><td>Tứ thơ của [T1] được khơi mở từ [hình ảnh/phát hiện], tạo nên ý nghĩa [ý nghĩa]; còn [T2] phát triển từ [hình ảnh/phát hiện khác], gợi ra [ý nghĩa riêng]. Nếu tứ thơ của [T1] nổi bật ở [đặc điểm], thì tứ thơ của [T2] gây ấn tượng bởi [đặc điểm khác].</td></tr>
+                <tr><td><strong>5. Từ ngữ thơ</strong></td><td>Cả hai bài thơ đều sử dụng từ ngữ [giàu sức gợi/hàm súc/giản dị/tinh tế…]. Trong [T1], từ ngữ [trích dẫn] gợi lên [hình ảnh/cảm giác/tâm trạng]; trong [T2], từ ngữ [trích dẫn] cũng tạo hiệu quả [tác dụng tương ứng]. Cách lựa chọn từ ngữ giúp cảm xúc được biểu đạt cô đọng, giàu sức truyền cảm.</td><td>Ngôn từ trong [T1] nổi bật với [từ ngữ giản dị/cổ kính/tinh tế/mới lạ…], thể hiện qua [dẫn chứng], góp phần tạo nên [hiệu quả]. Trong khi đó, [T2] sử dụng [đặc điểm từ ngữ khác], qua đó bộc lộ [hiệu quả riêng]. Cách lựa chọn ngôn từ cho thấy dấu ấn sáng tạo của từng nhà thơ.</td></tr>
+                <tr><td><strong>6. Hình ảnh thơ</strong></td><td>Hai bài thơ cùng sử dụng [loại hình ảnh/hình tượng chung] để biểu đạt [cảm xúc/tư tưởng]. Trong [T1], hình ảnh [X] gợi lên [ý nghĩa]; trong [T2], hình ảnh [Y] cũng gợi ra [ý nghĩa tương đồng]. Nhờ sức gợi của hình ảnh, thế giới nội tâm và những ý niệm trừu tượng được thể hiện sinh động.</td><td>Nếu hình ảnh trong [T1] thiên về [tả thực/ước lệ/tượng trưng/gần gũi đời thường…], thể hiện qua [dẫn chứng], thì [T2] lại nổi bật với [kiểu hình ảnh khác], qua [dẫn chứng]. Sự khác biệt tạo ra những thế giới hình tượng và cách cảm nhận hiện thực riêng.</td></tr>
+                <tr><td><strong>7. Tượng trưng, biểu tượng hoặc siêu thực</strong></td><td>Cả hai bài thơ có thể gặp gỡ ở việc sử dụng [hình ảnh tượng trưng/biểu tượng/yếu tố siêu thực] để thể hiện những ý nghĩa vượt ra ngoài lớp nghĩa trực tiếp. Trong [T1], hình ảnh [X] gợi [ý nghĩa]; trong [T2], hình ảnh [Y] gợi [ý nghĩa tương đồng]. Cách biểu đạt ấy mở rộng liên tưởng và tạo chiều sâu cho nội dung thơ.</td><td>Trong [T1], nhà thơ sử dụng hình ảnh [X] mang ý nghĩa tượng trưng/biểu tượng [ý nghĩa]; còn [T2] nổi bật với hình ảnh [Y] gợi ra [ý nghĩa khác]. Nếu hình ảnh ở [T1] thiên về [đặc điểm], thì hình ảnh ở [T2] lại mở ra liên tưởng [đặc điểm khác]. Qua đó, mỗi tác phẩm tạo nên chiều sâu liên tưởng riêng.</td></tr>
+                <tr><td><strong>8. Biện pháp tu từ</strong></td><td>Hai nhà thơ cùng vận dụng [biện pháp tu từ] để tăng sức gợi hình, gợi cảm. Trong [T1], biện pháp ấy thể hiện qua [dẫn chứng], nhấn mạnh [tác dụng]; trong [T2], thể hiện qua [dẫn chứng], góp phần [tác dụng tương ứng]. Sự vận dụng ấy giúp làm nổi bật hình ảnh, cảm xúc và tư tưởng trong mỗi bài thơ.</td><td>Nếu [T1] nổi bật với biện pháp [biện pháp tu từ] qua [dẫn chứng], có tác dụng [tác dụng], thì [T2] lại sử dụng [biện pháp khác/cách vận dụng khác] qua [dẫn chứng], góp phần [tác dụng]. Sự khác biệt không chỉ nằm ở tên gọi biện pháp mà còn ở cách vận dụng và hiệu quả biểu đạt.</td></tr>
+                <tr><td><strong>9. Vần và nhịp</strong></td><td>Cả hai bài thơ đều sử dụng cách phối hợp vần [đặc điểm] và nhịp [đặc điểm] để tạo âm hưởng [êm dịu/dồn dập/khoan thai/trầm lắng…]. Trong [T1], vần và nhịp góp phần thể hiện [tác dụng]; trong [T2], cũng góp phần diễn tả [tác dụng tương ứng]. Nhờ đó, nhạc điệu hỗ trợ sự vận động của cảm xúc.</td><td>Nhịp thơ trong [T1] chủ yếu [nhanh/chậm/khoan thai/dồn dập/ngắt quãng…], kết hợp với cách gieo vần [đặc điểm], tạo âm hưởng [tác dụng]. Trái lại, [T2] có nhịp [đặc điểm khác] và cách gieo vần [đặc điểm], phù hợp với việc diễn tả [cảm xúc]. Sự khác biệt về nhạc điệu góp phần thể hiện mạch cảm xúc riêng của mỗi bài.</td></tr>
+                <tr><td><strong>10. Giọng điệu</strong></td><td>Hai bài thơ có điểm gặp gỡ ở giọng điệu [tha thiết/trầm lắng/hào hùng/xót xa/suy tư…]. Giọng điệu ấy trong [T1] thể hiện qua [dẫn chứng/cách diễn đạt]; trong [T2], thể hiện qua [dẫn chứng/cách diễn đạt]. Sự tương đồng góp phần tạo sắc thái cảm xúc chung và thể hiện thái độ của hai nhà thơ trước [đối tượng/vấn đề].</td><td>Giọng điệu của [T1] mang sắc thái [đặc điểm thứ nhất], thể hiện qua [dẫn chứng]; trong khi đó, [T2] nổi bật với giọng điệu [đặc điểm thứ hai], qua [dẫn chứng]. Nếu [T1] tạo ấn tượng bằng [hiệu quả], thì [T2] lại gợi lên [hiệu quả khác]. Qua đó, mỗi nhà thơ thể hiện cách cảm nhận và giọng nói nghệ thuật riêng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: III. THỰC HÀNH VIẾT (HỌC SINH TỰ VIẾT BÀI) -->
+    <section class="slide" data-title="12. III. Thực hành viết (Học sinh tự viết bài)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • III. Thực hành viết</span>
+        <span>Trang 12 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+        <span id="wc-badge" class="tag">0 chữ</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài:</strong> <span class="c-vd">Viết bài văn nghị luận (khoảng 600 chữ) so sánh, đánh giá hai đoạn thơ viết về mùa xuân:</span> <span class="c-tgtp"><em>Mùa xuân nho nhỏ</em> (Thanh Hải)</span> và <span class="c-tgtp"><em>Mùa xuân chín</em> (Hàn Mặc Tử)</span>.
+      </div>
+
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="hs-name" style="font-weight:700; display:block;">Họ và tên học sinh:</label>
+            <input id="hs-name" type="text" style="width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-family:inherit;" oninput="saveField(this.id)" placeholder="Nhập họ tên...">
+          </div>
+          <div>
+            <label for="hs-class" style="font-weight:700; display:block;">Lớp:</label>
+            <input id="hs-class" type="text" style="width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-family:inherit;" oninput="saveField(this.id)" placeholder="Ví dụ: 12A1">
+          </div>
+        </div>
+        <label for="hs-essay-mb" style="font-weight:700; display:block;">1. Mở bài (Giới thiệu hai đoạn thơ &amp; cơ sở so sánh):</label>
+        <textarea id="hs-essay-mb" style="min-height:70px; margin-bottom:8px;" oninput="saveField(this.id); updateWordCount();" placeholder="Viết Mở bài tại đây..."></textarea>
+
+        <label for="hs-essay-tb" style="font-weight:700; display:block;">2. Thân bài (Khái quát – Tương đồng – Khác biệt &amp; Nguyên nhân – Đánh giá):</label>
+        <textarea id="hs-essay-tb" style="min-height:170px; margin-bottom:8px;" oninput="saveField(this.id); updateWordCount();" placeholder="Viết Thân bài tại đây (vận dụng công thức triển khai ở Slide 11)..."></textarea>
+
+        <label for="hs-essay-kb" style="font-weight:700; display:block;">3. Kết bài (Khẳng định kết quả, ý nghĩa của việc so sánh):</label>
+        <textarea id="hs-essay-kb" style="min-height:70px;" oninput="saveField(this.id); updateWordCount();" placeholder="Viết Kết bài tại đây..."></textarea>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: IV. LUYỆN TẬP – VẬN DỤNG (BẢNG KIỂM TỰ CHẤM) -->
+    <section class="slide" data-title="13. IV. Luyện tập – Vận dụng (Bảng kiểm)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • IV. Luyện tập – Vận dụng</span>
+        <span>Trang 13 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">IV. LUYỆN TẬP – VẬN DỤNG</h2>
+        <span class="tag">Thang điểm 10 (lẻ 0,25)</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span id="checklistScoreText" style="font-weight:800; color:#1d4ed8;">Đã đạt 0 / 8 tiêu chí (Điểm tự đánh giá: 0 / 10).</span>
+          <span style="font-size:0.85em; color:var(--muted);">Tích chọn các tiêu chí bài viết đã đạt để tự động tính điểm.</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:6%;">Đạt</th>
+              <th style="width:54%;">Tiêu chí đánh giá bài so sánh, đánh giá hai tác phẩm thơ</th>
+              <th style="width:12%;">Điểm</th>
+              <th style="width:28%;">Ghi chú sửa chữa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="1.0" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>1. Mở bài:</strong> Giới thiệu ngắn gọn hai bài thơ, hai tác giả và nêu rõ cơ sở, định hướng so sánh.</td>
+              <td>1,00</td>
+              <td><input id="chk-note-1" type="text" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:4px 6px;" oninput="saveField(this.id)" placeholder="Ghi chú..."></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="2.0" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>2. Điểm tương đồng:</strong> Làm sáng tỏ sự gặp gỡ về nội dung và nghệ thuật, có dẫn chứng thơ cụ thể.</td>
+              <td>2,00</td>
+              <td rowspan="2"><input id="chk-note-2" type="text" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:4px 6px;" oninput="saveField(this.id)" placeholder="Ghi chú Thân bài..."></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="2.5" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>3. Điểm khác biệt &amp; nguyên nhân:</strong> Chỉ rõ nét riêng về hình ảnh, giọng điệu, cái tôi trữ tình và lí giải từ thời đại, phong cách.</td>
+              <td>2,50</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="1.5" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>4. Nhận xét, đánh giá:</strong> Đánh giá thuyết phục về ý nghĩa và đóng góp riêng của mỗi bài thơ.</td>
+              <td>1,50</td>
+              <td><input id="chk-note-3" type="text" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:4px 6px;" oninput="saveField(this.id)" placeholder="Ghi chú đánh giá..."></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="1.0" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>5. Kết bài:</strong> Nêu khái quát kết quả và ý nghĩa của việc so sánh, đánh giá.</td>
+              <td>1,00</td>
+              <td><input id="chk-note-4" type="text" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:4px 6px;" oninput="saveField(this.id)" placeholder="Ghi chú Kết bài..."></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="0.75" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>6. Dẫn chứng thơ chính xác:</strong> Trích dẫn đúng câu thơ, từ ngữ, không nhầm lẫn giữa hai bài.</td>
+              <td>0,75</td>
+              <td rowspan="3"><input id="chk-note-5" type="text" style="width:100%; border:1px solid var(--border); border-radius:6px; padding:4px 6px;" oninput="saveField(this.id)" placeholder="Ghi chú diễn đạt..."></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="0.75" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>7. Bố cục &amp; liên kết:</strong> Mạch lạc, có từ ngữ chuyển ý rõ ràng giữa các luận điểm.</td>
+              <td>0,75</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-item" data-pts="0.5" onchange="saveChecklist(); calculateChecklistScore();"></td>
+              <td><strong>8. Chính tả &amp; diễn đạt:</strong> Chuẩn ngữ pháp, giàu cảm xúc, dung lượng khoảng 600 chữ.</td>
+              <td>0,50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: IV. LUYỆN TẬP – VẬN DỤNG (BÀI VIẾT MẪU THEO MẪU FILE WORD & CTST) -->
+    <section class="slide" data-title="14. IV. Luyện tập – Vận dụng (Bài viết mẫu)">
+      <div class="lesson-mini-header">
+        <span>Ngữ văn 12 (KNTT) • IV. Luyện tập – Vận dụng</span>
+        <span>Trang 14 / 14</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">IV. LUYỆN TẬP – VẬN DỤNG</h2>
+        <button type="button" class="btn" onclick="toggleColors()">Ẩn/hiện màu hệ thống lập luận</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-vd">Đỏ: Vấn đề nghị luận</span>
+        <span class="legend-chip c-tgtp">In đậm: Tên tác giả, tác phẩm</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-pt">Đen: Phân tích rõ lí lẽ &amp; bằng chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Từ nối / Thao tác</span>
+      </div>
+
+      <div class="card">
+        <div class="grp-tabs">
+          <button type="button" class="grp-tab active" onclick="switchGrp(this, 'mau', 1)">Cách 1: So sánh song hành (Trực tiếp)</button>
+          <button type="button" class="grp-tab" onclick="switchGrp(this, 'mau', 2)">Cách 2: So sánh nối tiếp (Gián tiếp)</button>
+        </div>
+
+        <div class="grp-pane active" data-grp="mau-1">
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">1. Mở bài</span>
+            <p>
+              <span class="c-ll">“Mỗi công dân đều có một dạng vân tay. Mỗi nhà thơ thứ thiệt có một dạng vân chữ. Không trộn lẫn” – Lê Đạt. Quả thật, mỗi bài thơ chân chính phải là một thế giới nghệ thuật độc lập, in đậm “vân chữ” riêng; dẫu vậy, trong mạch nguồn thi ca vẫn tồn tại những điểm giao thoa kì diệu trước vẻ đẹp tạo vật.</span>
+              <span class="c-vd">Tiêu biểu cho sự đồng điệu nhưng khác biệt ấy là hai đoạn thơ trích từ <span class="c-tgtp"><em>Mùa xuân nho nhỏ</em></span> của <span class="c-tgtp">Thanh Hải</span> và <span class="c-tgtp"><em>Mùa xuân chín</em></span> của <span class="c-tgtp">Hàn Mặc Tử</span>. Đặt hai đoạn thơ trong mối tương quan đối sánh không chỉ làm nổi bật cảm hứng mùa xuân và dấu ấn nghệ thuật của mỗi tác giả mà còn khẳng định quy luật: thống nhất trong đa dạng, tương đồng trong khác biệt.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">2. Thông tin chung &amp; Điểm tương đồng Nội dung – Nghệ thuật</span>
+            <p>
+              <span class="c-ll">Trước hết, nhìn từ mạch nguồn sáng tạo, <span class="c-tgtp">Thanh Hải</span> (nhà thơ trưởng thành trong hai cuộc kháng chiến) viết <em>Mùa xuân nho nhỏ</em> tháng 11/1980 trên giường bệnh, còn <span class="c-tgtp">Hàn Mặc Tử</span> (gương mặt độc đáo của Thơ mới 1932–1945) sáng tác <em>Mùa xuân chín</em> trong tập <em>Đau thương</em>.</span>
+              <span class="c-ld">Thứ nhất, về nội dung, hai đoạn thơ có sự gặp gỡ ở đề tài mùa xuân tươi sáng và tình yêu thiên nhiên, cuộc sống tha thiết.</span>
+              <span class="c-dc">Trong <strong>Mùa xuân nho nhỏ</strong> là <em>“dòng sông xanh / Một bông hoa tím biếc”</em> và tiếng <em>“chim chiền chiện / Hót chi mà vang trời”</em>; tương tự, trong <strong>Mùa xuân chín</strong> là <em>“làn nắng ửng: khói mơ tan / Đôi mái nhà tranh lấm tấm vàng”</em> cùng <em>“Sóng cỏ xanh tươi gợn tới trời / Bao cô thôn nữ hát trên đồi”</em>.</span>
+              <span class="c-ld">Không chỉ gặp gỡ về nội dung, hai đoạn thơ còn tương đồng về nghệ thuật sử dụng gam màu hài hòa, giàu tính tạo hình và âm thanh rộn rã</span>
+              <span class="c-pt">nhằm gợi bức tranh xuân căng tràn nhựa sống, bắt nguồn từ tình yêu tha thiết với quê hương xứ sở của hai hồn thơ lớn.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">3. Điểm khác biệt Nội dung – Nghệ thuật &amp; Lí giải nguyên nhân</span>
+            <p>
+              <span class="c-other">Bên cạnh những điểm gặp gỡ,</span> <span class="c-ld">hai đoạn thơ vẫn có những nét riêng sâu sắc về cảm hứng chủ đạo và hình thức nghệ thuật.</span>
+              <span class="c-ll">Về nội dung, <span class="c-tgtp">Thanh Hải</span> gắn mùa xuân thiên nhiên với mùa xuân đất nước đang lao động, chiến đấu khẩn trương; trong khi <span class="c-tgtp">Hàn Mặc Tử</span> lại khắc họa mùa xuân thôn quê đang độ “chín” rạo rực nhưng xen lẫn nỗi bâng khuâng trước sự phai tàn của tuổi trẻ.</span>
+              <span class="c-dc">Nếu <strong>Mùa xuân nho nhỏ</strong> ngân vang điệp từ <em>“Mùa xuân”, “Lộc”</em> cùng nhịp thơ năm chữ <em>“Tất cả như hối hả / Tất cả như xôn xao...”</em> và ẩn dụ <em>“Từng giọt long lanh rơi”</em>, thì <strong>Mùa xuân chín</strong> dùng thể bảy chữ với nhân hóa <em>“Sột soạt gió trêu tà áo biếc”</em> và câu thơ lắng buồn <em>“- Ngày mai trong đám xuân xanh ấy, / Có kẻ theo chồng bỏ cuộc chơi...”</em>.</span>
+              <span class="c-pt">Sự khác biệt ấy bắt nguồn từ hoàn cảnh sáng tác và quan niệm thẩm mĩ: tâm thế công dân giàu khát vọng dâng hiến năm 1980 đối diện với cái tôi lãng mạn nhạy cảm trước thời gian của Thơ mới.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden">
+            <span class="pill-step">4. Đánh giá &amp; Kết bài</span>
+            <p>
+              <span class="c-ld">Qua đối chiếu, hai đoạn thơ không chỉ soi sáng cho nhau ở tình yêu mùa xuân mà còn bổ sung những góc nhìn khác nhau, khẳng định giá trị độc đáo của mỗi thi phẩm.</span>
+              <span class="c-pt">Đúng như Lỗ Tấn từng viết: “Văn chương chân chính không lặp lại, mà luôn tìm ra con đường riêng để chạm đến trái tim con người.” Nếu <span class="c-tgtp">Thanh Hải</span> đem đến khúc ca cống hiến trong sáng, rạo rực, thì <span class="c-tgtp">Hàn Mặc Tử</span> lại gửi gắm rung động tinh tế, man mác buồn trước dòng chảy thời gian, qua đó khẳng định quy luật: thống nhất trong đa dạng, tương đồng trong khác biệt.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="grp-pane" data-grp="mau-2">
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">1. Mở bài</span>
+            <p>
+              <span class="c-vd">Bài viết này so sánh, đánh giá hai đoạn thơ <span class="c-tgtp">Mùa xuân nho nhỏ</span> của <span class="c-tgtp">Thanh Hải</span> và <span class="c-tgtp">Mùa xuân chín</span> của <span class="c-tgtp">Hàn Mặc Tử</span> nhằm chỉ ra điểm tương đồng, khác biệt và giá trị bổ sung giữa hai sáng tác viết về mùa xuân.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">2. Thân bài – Điểm tương đồng</span>
+            <p>
+              <span class="c-ld">Thứ nhất, hai đoạn thơ có điểm tương đồng ở đề tài mùa xuân, bức tranh thiên nhiên tươi sáng và sự hòa quyện với hình ảnh con người.</span>
+              <span class="c-ll">Cụ thể là, cả hai tác phẩm đều mở ra không gian xuân giàu màu sắc, âm thanh rộn rã để bộc lộ tình yêu cuộc sống tha thiết.</span>
+              <span class="c-dc">Chẳng hạn, <em>Mùa xuân nho nhỏ</em> có <em>“dòng sông xanh”, “bông hoa tím biếc”, “chim chiền chiện / Hót chi mà vang trời”</em>; còn <em>Mùa xuân chín</em> có <em>“làn nắng ửng”, “đôi mái nhà tranh lấm tấm vàng”</em> và <em>“Bao cô thôn nữ hát trên đồi”</em>.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden" style="margin-bottom:8px;">
+            <span class="pill-step">3. Thân bài – Điểm khác biệt</span>
+            <p>
+              <span class="c-ld">Thứ hai, bên cạnh nét tương đồng, hai đoạn thơ khác biệt rõ rệt về cảm hứng chủ đạo, thể thơ và giọng điệu.</span>
+              <span class="c-ll">Trong khi <em>Mùa xuân nho nhỏ</em> viết theo thể năm chữ, giọng điệu phấn chấn, gắn thiên nhiên với nhịp sống lao động – chiến đấu và khát vọng cống hiến, thì <em>Mùa xuân chín</em> viết theo thể bảy chữ, giọng điệu vừa rạo rực vừa bâng khuâng trước sự trôi chảy của thời gian, tuổi trẻ.</span>
+              <span class="c-dc">Ví dụ, <em>Mùa xuân nho nhỏ</em> viết <em>“Mùa xuân người cầm súng... Mùa xuân người ra đồng... Tất cả như hối hả / Tất cả như xôn xao”</em>, còn <em>Mùa xuân chín</em> khép lại bằng <em>“- Ngày mai trong đám xuân xanh ấy, / Có kẻ theo chồng bỏ cuộc chơi...”</em>.</span>
+            </p>
+          </div>
+          <div class="reveal-item is-hidden">
+            <span class="pill-step">4. Lí giải, đánh giá &amp; Kết bài</span>
+            <p>
+              <span class="c-ld">Thứ ba, sự khác biệt ấy bắt nguồn từ hoàn cảnh sáng tác, phong cách thời đại và tạo nên giá trị bổ sung cho nhau.</span>
+              <span class="c-ll">Vì vậy, tiếng lòng hướng ngoại năm 1980 của <span class="c-tgtp">Thanh Hải</span> và nỗi niềm lãng mạn của <span class="c-tgtp">Hàn Mặc Tử</span> thời Thơ mới bổ sung cho nhau, làm phong phú bức tranh mùa xuân thi ca Việt Nam.</span>
+              <span class="c-vd">Tóm lại, hai đoạn thơ vừa gặp gỡ ở tình yêu thiên nhiên, cuộc sống, vừa mang sắc thái thẩm mĩ riêng biệt, khẳng định sức sống bền vững của thơ ca dân tộc.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.stage -->
+
+  <div class="bottom-nav">
+    <div id="slideCounter" class="meta-pill">Trang 1 / 14</div>
+    <div id="stepIndicator" class="meta-pill">Trang 1</div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideSelect = document.getElementById('slideSelect');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const stepIndicator = document.getElementById('stepIndicator');
+    let currentIdx = 0, fontScale = 1, studentModeOn = false;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.dataset.title || `Trang ${i + 1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    function toggleStudentMode(force) {
+      studentModeOn = typeof force === 'boolean' ? force : !studentModeOn;
+      document.body.classList.toggle('student-mode', studentModeOn);
+      const btn = document.getElementById('btnStudentMode');
+      if (btn) {
+        btn.style.background = studentModeOn ? '#059669' : '#334155';
+        btn.textContent = studentModeOn ? '✓ Chế độ HS' : 'Chế độ HS';
+      }
+      updateStepStatus();
+    }
+
+    function updateStepStatus() {
+      const items = slides[currentIdx].querySelectorAll('.reveal-item');
+      if (!items.length) { stepIndicator.textContent = `Trang ${currentIdx + 1}`; return; }
+      const total = items.length;
+      const shown = total - slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').length;
+      stepIndicator.textContent = `Đã mở ${shown}/${total} mục • Nhấn →`;
+    }
+
+    function updateSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+      slideSelect.value = currentIdx;
+      slideCounter.textContent = `Trang ${currentIdx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      updateStepStatus();
+    }
+
+    function goToSlide(idx) { currentIdx = Math.max(0, Math.min(slides.length - 1, idx)); updateSlide(); }
+    function nextSlide() { goToSlide(currentIdx + 1); }
+    function prevSlide() { goToSlide(currentIdx - 1); }
+
+    function revealNext() {
+      const nextHidden = slides[currentIdx].querySelector('.reveal-item.is-hidden');
+      if (nextHidden) { nextHidden.classList.remove('is-hidden'); updateStepStatus(); }
+      else if (currentIdx < slides.length - 1) nextSlide();
+    }
+    function revealAll() { slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').forEach(el => el.classList.remove('is-hidden')); updateStepStatus(); }
+    function changeFont(d) { fontScale = Math.min(1.28, Math.max(0.85, +(fontScale + d).toFixed(2))); document.documentElement.style.setProperty('--body-fs', Math.round(25 * fontScale) + 'px'); }
+    function downloadHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'giao-an-dien-tu-html5-kntt-so-sanh-tho.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
+    function toggleColors() { slides[currentIdx].classList.toggle('no-color'); }
+
+    // --- SLIDE 11: TẮT/MỞ BẢNG CÔNG THỨC SONG SONG ---
+    function toggleFormulaPanel(id) {
+      const p = document.getElementById(id);
+      if (!p) return;
+      p.classList.toggle('is-collapsed');
+      const st = document.getElementById(id + '-state');
+      if (st) st.textContent = p.classList.contains('is-collapsed') ? '▶ Đang thu gọn' : '▼ Đang mở';
+    }
+    function setFormulaLayout(mode) {
+      const g = document.getElementById('formulaGrid');
+      if (!g) return;
+      g.classList.toggle('single-col', mode === 'one');
+    }
+
+    // --- KHỞI ĐỘNG GAME (CÂU HỎI CHỈ HIỆN KHI CHỌN MẢNH GHÉP) ---
+    const GAME_DATA = {
+      1: {
+        title: 'Câu hỏi Mảnh ghép 1: Cơ sở so sánh thơ',
+        prompt: 'Điều kiện tiên quyết để chọn hai bài thơ đưa vào bài nghị luận so sánh, đánh giá là gì?',
+        options: [
+          { t: 'A. Hai bài thơ phải được sáng tác cùng một năm và cùng một tác giả.', ok: false },
+          { t: 'B. Hai bài thơ có điểm gặp gỡ (đề tài, chủ đề, cảm hứng hoặc thể loại) để đối chiếu có cơ sở.', ok: true },
+          { t: 'C. Hai bài thơ càng khác biệt hoàn toàn, không có điểm chung nào càng tốt.', ok: false },
+          { t: 'D. Chỉ cần chọn hai bài thơ có số lượng câu chữ bằng nhau.', ok: false }
+        ],
+        win: '✓ Chính xác! Mảnh ghép 1 đã mở: Cần xác lập cơ sở so sánh rõ ràng giữa hai bài thơ.'
+      },
+      2: {
+        title: 'Câu hỏi Mảnh ghép 2: Nhận diện cặp thi phẩm',
+        prompt: 'Trong bài viết tham khảo SGK KNTT tr. 52–55, tác giả so sánh hai bài thơ nào về cảm hứng mùa thu?',
+        options: [
+          { t: 'A. Thu điếu (Nguyễn Khuyến) và Vội vàng (Xuân Diệu).', ok: false },
+          { t: 'B. Sang thu (Hữu Thỉnh) và Mùa xuân chín (Hàn Mặc Tử).', ok: false },
+          { t: 'C. Thu vịnh (Nguyễn Khuyến) và Đây mùa thu tới (Xuân Diệu).', ok: true },
+          { t: 'D. Tràng giang (Huy Cận) và Nhớ đồng (Tố Hữu).', ok: false }
+        ],
+        win: '✓ Chính xác! Mảnh ghép 2 đã mở: Thu vịnh (Nguyễn Khuyến) & Đây mùa thu tới (Xuân Diệu).'
+      },
+      3: {
+        title: 'Câu hỏi Mảnh ghép 3: Phương diện đối chiếu',
+        prompt: 'Khi đối chiếu hai bài thơ, người viết cần phân tích tương đồng và khác biệt trên những phương diện nào?',
+        options: [
+          { t: 'A. Chỉ cần kể lại tiểu sử tác giả và hoàn cảnh lịch sử.', ok: false },
+          { t: 'B. Cả hai trục Nội dung (đề tài, cảm hứng, tư tưởng...) và Nghệ thuật (thể thơ, hình ảnh, từ ngữ, giọng điệu...).', ok: true },
+          { t: 'C. Chỉ đếm số lần xuất hiện của các từ láy trong hai bài thơ.', ok: false },
+          { t: 'D. Chỉ phân tích riêng từng bài mà không cần câu liên kết đối chiếu.', ok: false }
+        ],
+        win: '✓ Chính xác! Mảnh ghép 3 đã mở: Đối chiếu đồng bộ cả trục Nội dung và trục Nghệ thuật.'
+      },
+      4: {
+        title: 'Câu hỏi Mảnh ghép 4: Mục tiêu đánh giá',
+        prompt: 'Thái độ đánh giá đúng đắn nhất sau khi chỉ ra điểm tương đồng và khác biệt giữa hai tác phẩm thơ là gì?',
+        options: [
+          { t: 'A. Khẳng định bài thơ hiện đại luôn hay hơn bài thơ cổ điển.', ok: false },
+          { t: 'B. Hạ thấp giá trị một bài để làm nổi bật bài còn lại.', ok: false },
+          { t: 'C. Lí giải nguyên nhân từ thời đại, phong cách và tôn trọng đóng góp, vẻ đẹp riêng của mỗi bài.', ok: true },
+          { t: 'D. Kết luận hai bài thơ giống nhau hoàn toàn nên không cần phân biệt.', ok: false }
+        ],
+        win: '✓ Chính xác! Mảnh ghép 4 đã mở: Đánh giá khách quan, tôn vinh đóng góp riêng của từng thi nhân.'
+      }
+    };
+    const openedTiles = new Set();
+    const scores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    function addScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      const el = document.getElementById('sc' + team);
+      if (el) el.textContent = scores[team];
+    }
+
+    function selectTile(n) {
+      document.querySelectorAll('.puzzle-tile').forEach((el, i) => el.classList.toggle('active-tile', i + 1 === n));
+      const waitBox = document.getElementById('gameWaitBox');
+      const qBox = document.getElementById('gameQuestionBox');
+      if (waitBox) waitBox.style.display = 'none';
+      if (qBox) qBox.style.display = 'block';
+      const d = GAME_DATA[n];
+      document.getElementById('gqTitle').textContent = d.title;
+      document.getElementById('gqPrompt').textContent = d.prompt;
+      const box = document.getElementById('gqOptions');
+      box.innerHTML = '';
+      d.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt.t;
+        b.onclick = () => answerTile(n, b, opt.ok);
+        box.appendChild(b);
+      });
+      const fb = document.getElementById('gqFeedback');
+      fb.style.display = 'none';
+    }
+
+    function answerTile(n, btn, ok) {
+      const fb = document.getElementById('gqFeedback');
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      fb.style.display = 'block';
+      if (ok) {
+        btn.classList.add('correct');
+        fb.style.color = '#047857';
+        fb.textContent = GAME_DATA[n].win;
+        openedTiles.add(n);
+        const tile = document.getElementById('tile-' + n);
+        if (tile) tile.classList.add('opened');
+        if (openedTiles.size === 4) {
+          document.getElementById('secretBanner').style.display = 'block';
+          showToast('Chúc mừng! Lớp đã mở khóa toàn bộ 4 mảnh ghép!');
+        }
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '✕ Chưa chính xác, các Tổ hãy suy nghĩ và chọn lại nhé!';
+      }
+    }
+
+    function resetPuzzleGame() {
+      openedTiles.clear();
+      document.querySelectorAll('.puzzle-tile').forEach(el => el.classList.remove('opened', 'active-tile'));
+      document.getElementById('secretBanner').style.display = 'none';
+      const waitBox = document.getElementById('gameWaitBox');
+      const qBox = document.getElementById('gameQuestionBox');
+      if (waitBox) waitBox.style.display = 'flex';
+      if (qBox) qBox.style.display = 'none';
+    }
+
+    const timers = { tNlP1: { sec: 360, iv: null }, tNlP2: { sec: 360, iv: null }, tS9: { sec: 480, iv: null } };
+    function renderTimer(k) { const el = document.getElementById(k); if (el) el.textContent = `${String(Math.floor(timers[k].sec/60)).padStart(2,'0')}:${String(timers[k].sec%60).padStart(2,'0')}`; }
+    function startTimer(k) { if (timers[k].iv) return; timers[k].iv = setInterval(() => { if (timers[k].sec > 0) { timers[k].sec--; renderTimer(k); } else { clearInterval(timers[k].iv); timers[k].iv = null; showToast('Hết thời gian thảo luận!'); } }, 1000); }
+    function pauseTimer(k) { clearInterval(timers[k].iv); timers[k].iv = null; }
+    function resetTimer(k, s) { pauseTimer(k); timers[k].sec = s; renderTimer(k); }
+
+    function switchGrp(btn, prefix, n) {
+      const card = btn.closest('.card');
+      card.querySelectorAll('.grp-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      card.querySelectorAll('.grp-pane').forEach(p => p.classList.toggle('active', p.dataset.grp === `${prefix}-${n}`));
+    }
+
+    function saveChecklist() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      const state = boxes.map(b => b.checked);
+      try { localStorage.setItem('nv12_kntt_tho_chk_state', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function restoreChecklist() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      if (!boxes.length) return;
+      try {
+        const raw = localStorage.getItem('nv12_kntt_tho_chk_state');
+        if (raw) {
+          const state = JSON.parse(raw);
+          boxes.forEach((b, i) => { if (typeof state[i] === 'boolean') b.checked = state[i]; });
+        }
+      } catch (e) {}
+      calculateChecklistScore();
+    }
+
+    function calculateChecklistScore() {
+      const boxes = Array.from(document.querySelectorAll('.chk-item'));
+      const out = document.getElementById('checklistScoreText');
+      if (!boxes.length || !out) return;
+      let achieved = 0;
+      boxes.forEach(b => {
+        if (b.checked) achieved += parseFloat(b.dataset.pts || '0');
+      });
+      const rounded = (Math.round(achieved * 4) / 4).toFixed(2).replace('.', ',').replace(/,00$/, '');
+      const doneCount = boxes.filter(b => b.checked).length;
+      out.textContent = `Đã đạt ${doneCount} / ${boxes.length} tiêu chí (Điểm tự đánh giá: ${rounded} / 10).`;
+    }
+
+    const FIELDS = ['nl-p1-mb','nl-p1-tt','nl-p2-lp','nl-p3-lp','g-s9-t1-y','g-s9-t1-dy','g-s9-t2-y','g-s9-t2-dy','g-s9-t3-y','g-s9-t3-dy','g-s9-t4-y','g-s9-t4-dy','hs-name','hs-class','hs-essay-mb','hs-essay-tb','hs-essay-kb','chk-note-1','chk-note-2','chk-note-3','chk-note-4','chk-note-5'];
+    function saveField(id) { const el = document.getElementById(id); if (el) try { localStorage.setItem('nv12_kntt_tho_' + id, el.value); } catch (e) {} }
+    function restoreFields() { FIELDS.forEach(id => { const el = document.getElementById(id); if (el) try { const v = localStorage.getItem('nv12_kntt_tho_' + id); if (v !== null) el.value = v; } catch (e) {} }); }
+    function updateWordCount() {
+      const txt = ['hs-essay-mb', 'hs-essay-tb', 'hs-essay-kb'].map(id => document.getElementById(id)?.value || '').join(' ').trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      const b = document.getElementById('wc-badge');
+      if (b) b.textContent = `${count} chữ`;
+    }
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' && !e.shiftKey) { e.preventDefault(); revealNext(); }
+      if ((e.key === 'ArrowRight' && e.shiftKey) || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+
+    if (window.innerWidth <= 900) toggleStudentMode(true);
+    restoreFields();
+    restoreChecklist();
+    updateWordCount();
+    updateSlide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngữ văn 12: Viết bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #b45309;
+    --accent-light: #fffbeb;
+    --success: #047857;
+    --success-light: #ecfdf5;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --rose: #9f1239;
+    --rose-light: #fff1f2;
+    --bg: #0f172a;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --border: #cbd5e1;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Times New Roman", Georgia, serif;
+    height: 100dvh;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    border-bottom: 1px solid #334155;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .topbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { background: #475569; }
+  .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+  .btn-warn { background: #d97706; border-color: #f59e0b; color: #fff; }
+  .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+
+  select.slide-select {
+    background: #334155;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    max-width: 500px;
+  }
+
+  .progress-wrap { height: 4px; background: #334155; width: 100%; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+
+  .stage {
+    flex: 1;
+    overflow: hidden;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1420px;
+    height: 100%;
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    padding: 24px 36px;
+    overflow-y: auto;
+    font-size: calc(32px * var(--font-scale));
+    line-height: 1.5;
+    animation: fadeIn 0.22s ease;
+  }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0.35; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal-item.is-hidden { display: none; }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .slide-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: calc(32px * var(--font-scale));
+    font-weight: bold;
+    text-align: left;
+  }
+  .tag {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .text-center { text-align: center; }
+  .text-justify { text-align: justify; }
+
+  .cover-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 34px;
+    text-align: center;
+  }
+  .cover-school {
+    font-family: system-ui, sans-serif;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: calc(25px * var(--font-scale));
+  }
+  .cover-main h1 {
+    font-size: calc(40px * var(--font-scale));
+    color: var(--primary);
+    margin: 12px 0;
+    line-height: 1.28;
+    text-align: center;
+  }
+  .cover-meta {
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: calc(28px * var(--font-scale));
+    font-weight: bold;
+    color: var(--primary);
+    line-height: 1.5;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 6px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .card.accent { border-left-color: var(--accent); background: #fffbeb; }
+  .card.success { border-left-color: var(--success); background: #ecfdf5; }
+  .card.purple { border-left-color: var(--purple); background: #f5f3ff; }
+  .card.rose { border-left-color: var(--rose); background: #fff1f2; }
+  .card h3 { margin: 0 0 8px 0; font-size: calc(27px * var(--font-scale)); }
+  .card.accent h3 { color: var(--accent); }
+  .card.success h3 { color: var(--success); }
+  .card.purple h3 { color: var(--purple); }
+  .card.rose h3 { color: var(--rose); }
+  .card:not(.accent):not(.success):not(.purple):not(.rose) h3 { color: var(--primary); }
+
+  .review-note {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #fffbeb;
+    border: 1.5px dashed #d97706;
+    border-radius: 8px;
+    font-size: calc(25px * var(--font-scale));
+    color: #78350f;
+  }
+  .review-note strong { color: #92400e; }
+
+  .c-tp-bold { font-weight: bold; }
+  .arg-text .c-tp-bold,
+  .arg-text .c-red,
+  .arg-text .c-blue,
+  .arg-text .c-green,
+  .arg-text .c-purple,
+  .arg-text .c-yellow {
+    color: #1e293b;
+  }
+  .arg-text .c-tp-bold { font-weight: bold; }
+
+  .arg-text.color-active .c-tp-bold { font-weight: bold; }
+  .arg-text.color-active .c-red { color: #dc2626; font-weight: bold; }
+  .arg-text.color-active .c-blue { color: #1d4ed8; font-weight: bold; }
+  .arg-text.color-active .c-green { color: #047857; }
+  .arg-text.color-active .c-purple { color: #7c3aed; }
+  .arg-text.color-active .c-yellow { color: #a16207; font-weight: bold; background: #fef08a; padding: 0 4px; border-radius: 3px; }
+
+  .legend-bar {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: #f1f5f9;
+    padding: 7px 10px;
+    border-radius: 9px;
+  }
+  .badge-bold { color: #0f172a; background: #e2e8f0; padding: 3px 8px; border-radius: 5px; font-weight: 800; }
+  .badge-red { color: #dc2626; background: #fee2e2; padding: 3px 8px; border-radius: 5px; }
+  .badge-blue { color: #1d4ed8; background: #dbeafe; padding: 3px 8px; border-radius: 5px; }
+  .badge-green { color: #047857; background: #d1fae5; padding: 3px 8px; border-radius: 5px; }
+  .badge-purple { color: #7c3aed; background: #ede9fe; padding: 3px 8px; border-radius: 5px; }
+  .badge-yellow { color: #a16207; background: #fef08a; padding: 3px 8px; border-radius: 5px; }
+
+  .diagram-flow {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .diagram-node {
+    flex: 1;
+    min-width: 210px;
+    border-radius: 9px;
+    padding: 11px 13px;
+    border: 2px solid #94a3b8;
+    background: #fff;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .diagram-node strong { display: block; margin-bottom: 5px; font-size: 16px; }
+  .node-mb { border-color: #2563eb; background: #eff6ff; color: #1e3a8a; }
+  .node-tb1 { border-color: #059669; background: #ecfdf5; color: #065f46; }
+  .node-tb2 { border-color: #7c3aed; background: #f5f3ff; color: #4c1d95; }
+  .node-kb { border-color: #d97706; background: #fffbeb; color: #92400e; }
+  .diagram-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #475569;
+  }
+
+  .timer-bar {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: system-ui, sans-serif;
+  }
+  .timer-display {
+    font-size: 24px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #34d399;
+    background: #1e293b;
+    padding: 3px 13px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+  }
+  .timer-display.warning { color: #fbbf24; }
+  .timer-display.danger { color: #f87171; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: calc(24px * var(--font-scale));
+  }
+  th, td {
+    border: 1.5px solid #94a3b8;
+    padding: 8px 11px;
+    vertical-align: top;
+  }
+  th { background: var(--primary); color: #fff; text-align: center; }
+  td { text-align: justify; }
+
+  .worksheet-box {
+    background: #ffffff;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .worksheet-header {
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1.5px dashed #94a3b8;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-size: calc(26px * var(--font-scale));
+  }
+  .excerpt-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 8px;
+    font-size: calc(24px * var(--font-scale));
+    line-height: 1.48;
+  }
+  .excerpt-box p { text-indent: 1.4em; margin: 0 0 7px 0; }
+  .poem-stanza {
+    font-style: italic;
+    margin: 6px 0 8px 18px;
+    line-height: 1.5;
+  }
+  .worksheet-source {
+    text-align: right;
+    font-style: italic;
+    font-size: calc(22px * var(--font-scale));
+    color: #475569;
+    margin-top: 6px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    font-family: "Times New Roman", serif;
+    font-size: calc(25px * var(--font-scale));
+    margin-top: 5px;
+    resize: vertical;
+  }
+  textarea { min-height: 82px; }
+
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 15px;
+    margin: 7px 0;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-family: "Times New Roman", serif;
+    font-size: calc(27px * var(--font-scale));
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover { background: #f1f5f9; border-color: #64748b; }
+  .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: bold; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  .chk-box { width: 22px; height: 22px; accent-color: #059669; cursor: pointer; }
+
+  .essay-box {
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    border-radius: 10px;
+    padding: 15px 20px;
+    text-align: justify;
+    line-height: 1.52;
+    font-size: calc(26px * var(--font-scale));
+  }
+  .essay-box p { text-indent: 1.5em; margin: 0 0 8px 0; }
+  .poem-quote {
+    font-style: italic;
+    margin: 6px 0 8px 28px;
+    line-height: 1.48;
+  }
+  .source-cite {
+    text-align: right;
+    font-style: italic;
+    font-size: calc(22px * var(--font-scale));
+    color: #475569;
+    margin-top: 6px;
+  }
+
+  .submit-box {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 10px;
+  }
+  .status-msg {
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .bottombar {
+    background: #1e293b;
+    color: #cbd5e1;
+    padding: 7px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    border-top: 1px solid #334155;
+  }
+
+  .template-frame {
+    background: #ffffff;
+    border: 2px dashed #2563eb;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .template-frame h4 {
+    margin: 0 0 6px 0;
+    color: var(--primary);
+    font-size: calc(25px * var(--font-scale));
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 170px;
+    border-bottom: 2px dotted #1e3a8a;
+    color: #1d4ed8;
+    font-weight: bold;
+    padding: 0 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-group">
+    <button class="btn" onclick="prevSlide()">◀ Trước</button>
+    <select id="slideSelect" class="slide-select" onchange="goToSlide(Number(this.value))"></select>
+    <button class="btn" onclick="nextSlide()">Sau ▶</button>
+    <button class="btn btn-primary" onclick="revealNext()">⬇ Tiếp theo (→)</button>
+    <button class="btn btn-success" onclick="revealAll()">👁 Hiện tất cả</button>
+    <button class="btn" onclick="resetCurrentSlide()">↺ Ẩn gợi ý trang</button>
+  </div>
+  <div class="topbar-group">
+    <button class="btn" onclick="changeFont(-0.08)">A-</button>
+    <button class="btn" onclick="changeFont(0.08)">A+</button>
+    <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</div>
+<div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+<div class="stage">
+
+  <!-- SLIDE 1: TRANG BÌA -->
+  <section class="slide active" data-title="1. Trang bìa">
+    <div class="cover-box">
+      <div class="cover-school">
+        TRƯỜNG THPT THẠNH MỸ TÂY • Giáo viên: Nguyễn Phượng Hằng
+      </div>
+      <div class="cover-main">
+        <span class="tag">Ngữ văn 12 • Chân trời sáng tạo • Kĩ năng Viết</span>
+        <h1>VIẾT BÀI VĂN NGHỊ LUẬN SO SÁNH, ĐÁNH GIÁ HAI TÁC PHẨM THƠ</h1>
+      </div>
+      <div class="cover-meta">
+        ⏱️ Thời lượng: 2 tiết
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: I. YÊU CẦU KIỂU ĐỀ -->
+  <section class="slide" data-title="2. I. Yêu cầu kiểu đề">
+    <div class="slide-header">
+      <h2 class="slide-title">I. Yêu cầu kiểu đề</h2>
+      <span class="tag">Khởi động &amp; Tiêu chí so sánh thơ</span>
+    </div>
+
+    <div class="card">
+      <h3 class="text-center">Khởi động: Khi so sánh, đánh giá hai tác phẩm thơ, trọng tâm cần làm rõ là gì?</h3>
+      <button class="opt-btn" onclick="checkWarmup(this, false)">A. Tóm tắt cốt truyện và liệt kê toàn bộ nhân vật trong hai bài thơ</button>
+      <button class="opt-btn" onclick="checkWarmup(this, true)">B. Làm rõ điểm tương đồng và khác biệt về cảm hứng, hình tượng, thi pháp; lí giải nguyên nhân và đánh giá giá trị bổ sung</button>
+      <button class="opt-btn" onclick="checkWarmup(this, false)">C. Chỉ nêu cảm nhận cá nhân rời rạc mà không đối chiếu bằng chứng từ văn bản</button>
+      <div id="warmupFb" style="font-weight:bold; margin-top:5px;"></div>
+    </div>
+
+    <div class="reveal-item is-hidden card accent">
+      <h3>Kiến thức tiêu chí định hướng so sánh, đánh giá hai tác phẩm thơ theo 2 trục</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">Trục đối chiếu</th>
+            <th style="width:40%;">Các tiêu chí cụ thể</th>
+            <th style="width:40%;">Yêu cầu đánh giá &amp; lí giải</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center"><strong>Trục Nội dung – Cảm hứng</strong></td>
+            <td>Đề tài, chủ đề, mạch cảm xúc chủ đạo, hình tượng thơ và tư tưởng, thông điệp nhân sinh.</td>
+            <td>Chỉ ra điểm gặp gỡ và sắc thái riêng trong cảm xúc, suy tưởng của chủ thể trữ tình / cái tôi tác giả.</td>
+          </tr>
+          <tr>
+            <td class="text-center"><strong>Trục Nghệ thuật – Thi pháp</strong></td>
+            <td>Thể thơ, nhịp điệu, vần, cấu tứ, hình ảnh biểu tượng, biện pháp tu từ, nhãn tự và giọng điệu thơ.</td>
+            <td>Lí giải nguyên nhân tương đồng, khác biệt (hoàn cảnh, thời đại, phong cách) và nêu giá trị bổ sung.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: II. NGỮ LIỆU THAM KHẢO: 1. MỞ BÀI – NHẬN XÉT & KẾT BÀI – NHẬN XÉT -->
+  <section class="slide" data-title="3. II. Ngữ liệu tham khảo: 1. Mở bài – Nhận xét & Kết bài – Nhận xét">
+    <div class="slide-header">
+      <h2 class="slide-title">II. Ngữ liệu tham khảo: 1. Mở bài – Nhận xét &amp; Kết bài – Nhận xét</h2>
+      <span class="tag">Nhấn → hoặc "Tiếp theo" từng phần</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('mkPoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Mở bài: Tên TG – TP in đậm</span>
+      <span class="badge-red">Vấn đề so sánh / Khẳng định: Đỏ</span>
+      <span class="badge-yellow">Ý nghĩa / Giá trị so sánh: Vàng</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="mkPoemArg">
+      <div class="card">
+        <h3>1. Mở bài (Ngữ liệu tham khảo – SGK tr. 20)</h3>
+        <p>Hai bài thơ <span class="c-tp-bold">Giang tuyết</span> (<span class="c-tp-bold">Liễu Tông Nguyên</span>) và <span class="c-tp-bold">Mộ</span> (<span class="c-tp-bold">Hồ Chí Minh</span>) về thời gian sáng tác thật cách xa nhau. Bài <em>Giang tuyết</em> ra đời vào khoảng thế kỉ VIII – IX, thời Trung Đường (Trung Quốc), khi Liễu Tông Nguyên bị biếm ở đất Vĩnh Châu (805 – 815). Còn bài thơ <em>Mộ</em> (thuộc tập thơ <em>Nhật kí trong tù</em>) được Hồ Chí Minh sáng tác vào cuối mùa thu năm 1942, khi đang trên đường chuyển lao (từ nhà lao Tĩnh Tây đến nhà lao Thiên Bảo). <span class="c-red">Cả hai bài thơ đều được đánh giá là đặc sắc nhưng mỗi bài đều có vẻ đẹp riêng bên cạnh một số điểm tương đồng.</span></p>
+      </div>
+
+      <div class="reveal-item is-hidden card accent">
+        <h3>Nhận xét Mở bài</h3>
+        <p class="text-justify" style="margin:0;">Giới thiệu ngắn gọn, chính xác tên hai bài thơ, tên tác giả (in đậm) cùng hoàn cảnh sáng tác, đồng thời nêu rõ vấn đề so sánh (màu đỏ: mỗi bài đều có vẻ đẹp riêng bên cạnh một số điểm tương đồng).</p>
+      </div>
+
+      <div class="reveal-item is-hidden card success">
+        <h3>2. Kết bài (Ngữ liệu tham khảo – SGK tr. 21)</h3>
+        <p><span class="c-red">Tóm lại, cùng viết về đề tài thiên nhiên bằng thể thơ tứ tuyệt Đường luật, nhưng <em>Giang tuyết</em> tiêu biểu cho vẻ đẹp cổ điển thanh cao, cô tịch, còn <em>Mộ</em> kết hợp hài hòa giữa phong vị cổ điển và tinh thần hiện đại, nhân văn.</span> <span class="c-yellow">Qua sự đối sánh này, người đọc thêm trân trọng bản sắc sáng tạo của mỗi thời đại và nhận ra sức sống trường tồn, khả năng cách tân không ngừng của thi ca phương Đông.</span></p>
+      </div>
+
+      <div class="reveal-item is-hidden card purple" style="margin-bottom:0;">
+        <h3>Nhận xét Kết bài</h3>
+        <p class="text-justify" style="margin:0;">Khẳng định lại vấn đề so sánh (màu đỏ: phong vị cổ điển của <em>Giang tuyết</em> và sự kết hợp cổ điển – hiện đại của <em>Mộ</em>) và mở rộng ý nghĩa, giá trị của việc so sánh đối với người đọc và tiến trình vận động của thi ca (màu vàng).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: II. NGỮ LIỆU THAM KHẢO: 2. THÂN BÀI – NHẬN XÉT (HỆ THỐNG LẬP LUẬN) -->
+  <section class="slide" data-title="4. II. Ngữ liệu tham khảo: 2. Thân bài – Nhận xét (Hệ thống lập luận)">
+    <div class="slide-header">
+      <h2 class="slide-title">II. Ngữ liệu tham khảo: 2. Thân bài – Nhận xét (Hệ thống lập luận)</h2>
+      <span class="tag">Nhấn → mở từng luận điểm → Nhận xét → Sơ đồ</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('tbPoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-blue">Luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Màu tím</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="tbPoemArg">
+      <div class="card">
+        <h3>Luận điểm 1 – Điểm tương đồng (Đoạn 2)</h3>
+        <p><span class="c-blue">Tuy ra đời ở hai thời đại khác nhau nhưng hai bài thơ đều có những điểm tương đồng thú vị.</span> <span class="c-green">Về đề tài, cả hai bài cùng viết về thiên nhiên. Về thi liệu và thủ pháp, cả hai bài đều sử dụng thi liệu cổ điển của thơ Đường như:</span> <span class="c-purple">“chim”, “mây”, “sông”, “tuyết”,... và nghệ thuật “tả cảnh ngụ tình”</span> <span class="c-green">để bộc lộ cái nhìn và cảm xúc rất khác nhau về thế giới.</span> <span class="c-purple">Về thể thơ, bài thơ <em>Giang tuyết</em> là thơ ngũ ngôn tứ tuyệt, bài thơ <em>Mộ</em> là thơ thất ngôn tứ tuyệt, cả hai bài đều theo luật Đường.</span></p>
+        <div class="reveal-item is-hidden review-note">
+          <strong>Nhận xét Luận điểm 1:</strong> Đặt điểm tương đồng lên trước và trình bày cô đọng trên 3 phương diện (<em>đề tài thiên nhiên</em>, <em>thi liệu &amp; thủ pháp tả cảnh ngụ tình</em>, <em>thể thơ tứ tuyệt Đường luật</em>) để tạo nền đối chiếu cho các luận điểm phân tích sự khác biệt.
+        </div>
+      </div>
+
+      <div class="reveal-item is-hidden card purple">
+        <h3>Luận điểm 2a – Điểm khác biệt về chủ thể trữ tình (Đoạn 3–5)</h3>
+        <p><span class="c-blue">Tuy nhiên, ngay trong sự tương đồng ấy, ta vẫn thấy giữa hai bài thơ trên có những điểm khác biệt rất rõ: <em>Giang tuyết</em> là một bài thơ mang phong vị cổ điển với đầy đủ ý nghĩa của phong cách thơ cổ điển Trung Hoa, còn <em>Mộ</em> là một bài thơ kết hợp giữa phong vị cổ điển với tính hiện đại. Điểm khác biệt thứ nhất là chủ thể trữ tình.</span> <span class="c-green">Xuất phát từ quan niệm thẩm mĩ khác nhau, chủ thể trữ tình trong hai bài thơ cũng có cách nhìn, cách cảm cuộc sống khác nhau. Ở <em>Giang tuyết</em>, qua bức tranh thủy mặc vắng lặng, cô tịch</span> (<span class="c-purple">“Nghìn non mất bóng chim bay / Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài”</span>), <span class="c-green">chủ thể trữ tình bộc lộ nỗi cô độc tuyệt đối, khép kín và tâm thế ẩn dật thanh cao. Ngược lại, ở bài thơ <em>Mộ</em></span> (<span class="c-purple">“Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không / Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng”</span>), <span class="c-green">chủ thể trữ tình mang tâm thế ung dung, chủ động, hướng về nhịp sống lao động đời thường và tinh thần lạc quan vượt lên cảnh tù đày.</span></p>
+        <div class="reveal-item is-hidden review-note">
+          <strong>Nhận xét Luận điểm 2a:</strong> Tổ chức đối sánh song song trên cùng tiêu chí <em>chủ thể trữ tình</em>, kết hợp chặt chẽ giữa bằng chứng thơ trích dẫn và lí lẽ cắt nghĩa nguyên nhân từ quan niệm thẩm mĩ, hoàn cảnh thời đại.
+        </div>
+      </div>
+
+      <div class="reveal-item is-hidden card success">
+        <h3>Luận điểm 2b – Điểm khác biệt về cách sử dụng nhãn tự (Đoạn 6)</h3>
+        <p><span class="c-blue">Điểm khác biệt thứ hai là cách sử dụng nhãn tự.</span> <span class="c-green">Ở <em>Giang tuyết</em>, những nhãn tự như</span> <span class="c-purple">“tuyệt”, “diệt”, “cô”, “độc”, “hàn”</span> <span class="c-green">tạo nên không khí ngưng đọng, giá lạnh, khép lại trong trạng thái tĩnh tại tuyệt đối. Trái lại, ở bài thơ <em>Mộ</em>, chữ</span> <span class="c-purple">“hồng”</span> <span class="c-green">ở cuối bài thơ vừa khép lại dòng thời gian vận động từ chiều sang tối, vừa thắp lên ánh sáng ấm áp, đẩy lùi bóng tối và giá lạnh núi rừng, biểu trưng cho niềm tin hướng về tương lai.</span></p>
+        <div class="reveal-item is-hidden review-note">
+          <strong>Nhận xét Luận điểm 2b:</strong> Chọn trúng điểm sáng nghệ thuật đặc trưng của thơ Đường luật (<em>nhãn tự</em>) để đối chiếu trực tiếp, làm nổi bật sự đối lập giữa trạng thái <em>tĩnh lạnh, cô tịch</em> và sự <em>vận động, ấm áp, lạc quan</em>.
+        </div>
+      </div>
+
+      <div class="reveal-item is-hidden card accent" style="margin-bottom:0;">
+        <h3>Sơ đồ tổng hợp hệ thống lập luận của ngữ liệu tham khảo</h3>
+        <div class="diagram-flow">
+          <div class="diagram-node node-mb">
+            <strong>1. Mở bài</strong>
+            Nêu tên TG, TP, hoàn cảnh sáng tác &amp; vấn đề so sánh (vẻ đẹp riêng bên cạnh điểm tương đồng).
+          </div>
+          <div class="diagram-arrow">➔</div>
+          <div class="diagram-node node-tb1">
+            <strong>2. Thân bài – Luận điểm 1</strong>
+            Nêu ngắn gọn điểm tương đồng (đề tài thiên nhiên, thi liệu, tả cảnh ngụ tình, thể tứ tuyệt).
+          </div>
+          <div class="diagram-arrow">➔</div>
+          <div class="diagram-node node-tb2">
+            <strong>3. Thân bài – Luận điểm 2</strong>
+            Đào sâu điểm khác biệt &amp; lí giải nguyên nhân qua 2 phương diện: <em>Chủ thể trữ tình</em> &amp; <em>Nhãn tự</em>.
+          </div>
+          <div class="diagram-arrow">➔</div>
+          <div class="diagram-node node-kb">
+            <strong>4. Kết bài</strong>
+            Khẳng định giá trị riêng (cổ điển ↔ hiện đại) &amp; ý nghĩa của việc đối sánh thi ca.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: II. NGỮ LIỆU THAM KHẢO: 3. KINH NGHIỆM VIẾT -->
+  <section class="slide" data-title="5. II. Ngữ liệu tham khảo: 3. Kinh nghiệm viết">
+    <div class="slide-header">
+      <h2 class="slide-title">II. Ngữ liệu tham khảo: 3. Kinh nghiệm viết</h2>
+      <span class="tag">HS trả lời trước → Mở đáp án</span>
+    </div>
+
+    <div class="card">
+      <h3>Câu hỏi: Từ ngữ liệu <em>Giang tuyết</em> và <em>Mộ</em>, để bài nghị luận so sánh hai tác phẩm thơ thuyết phục và có chiều sâu, cần lưu ý điều gì?</h3>
+      <textarea id="poemExpInput" placeholder="Học sinh ghi câu trả lời trước khi nhấn → / Tiếp theo mở đáp án..."></textarea>
+    </div>
+
+    <div class="reveal-item is-hidden card success">
+      <h3>Đáp án / Kinh nghiệm viết trọng tâm</h3>
+      <ul class="text-justify" style="margin:0; padding-left:24px;">
+        <li><strong>Bám sát đặc trưng thể loại thơ:</strong> Kết hợp hài hòa giữa nội dung (đề tài, chủ thể trữ tình, cảm hứng) và nghệ thuật (thể thơ, thi liệu, nhãn tự, cấu tứ, giọng điệu).</li>
+        <li><strong>Sắp xếp trật tự lập luận hợp lí:</strong> Nêu ngắn gọn điểm tương đồng làm nền trước, sau đó tập trung đào sâu điểm khác biệt theo từng phương diện tiêu biểu.</li>
+        <li><strong>Lí giải nguyên nhân và đánh giá giá trị bổ sung:</strong> Cắt nghĩa sự khác biệt từ thời đại, quan niệm thẩm mĩ, phong cách cá nhân và tôn trọng vẻ đẹp riêng của mỗi bài thơ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: III. THỰC HÀNH VIẾT — ĐỀ BÀI, NGỮ LIỆU & NHÓM ĐIỀN -->
+  <section class="slide" data-title="6. III. Thực hành viết — Đề bài, Ngữ liệu & Các nhóm điền">
+    <div class="slide-header">
+      <h2 class="slide-title">III. Thực hành viết</h2>
+      <span class="tag">Đề thực hành • Ngữ liệu thơ • Nhóm điền</span>
+    </div>
+
+    <div class="timer-bar">
+      <div>
+        <span style="font-weight:700;">⏱️ ĐỒNG HỒ BẤM GIỜ:</span>
+        <button class="btn" onclick="setTimer(180)">3 phút</button>
+        <button class="btn" onclick="setTimer(300)">5 phút</button>
+        <button class="btn" onclick="setTimer(420)">7 phút</button>
+        <button class="btn" onclick="setTimer(600)">10 phút</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div id="timerDisplay" class="timer-display">05:00</div>
+        <button class="btn btn-success" onclick="startTimer()">▶ Bắt đầu</button>
+        <button class="btn btn-warn" onclick="pauseTimer()">⏸ Tạm dừng</button>
+        <button class="btn btn-danger" onclick="resetTimer()">↺ Đặt lại</button>
+      </div>
+    </div>
+
+    <div class="worksheet-box">
+      <div class="worksheet-header">PHIẾU HỌC TẬP: SO SÁNH, ĐÁNH GIÁ HAI TÁC PHẨM THƠ</div>
+      <p class="text-justify" style="margin:0 0 8px 0;"><strong>Đề bài thực hành viết:</strong> Đọc hai đoạn thơ sau và viết bài văn nghị luận (khoảng 600 chữ) so sánh, đánh giá hai đoạn thơ trên.</p>
+
+      <div class="excerpt-box">
+        <strong>ĐOẠN THƠ 1: GIANG TUYẾT – (Liễu Tông Nguyên)</strong>
+        <div class="poem-stanza">
+          Nghìn non mất bóng chim bay,<br>
+          Muôn con đường tắt dấu giày tuyệt không.<br>
+          Kìa ai câu tuyết bên sông,<br>
+          Áo tơi, nón lá, một ông thuyền chài.
+        </div>
+        <div class="worksheet-source">(Giang tuyết – Liễu Tông Nguyên, Ngữ văn 12, Chân trời sáng tạo, tr. 20–21)</div>
+      </div>
+
+      <div class="excerpt-box">
+        <strong>ĐOẠN THƠ 2: MỘ – (Hồ Chí Minh)</strong>
+        <div class="poem-stanza">
+          Chim mỏi về rừng tìm chốn ngủ,<br>
+          Chòm mây trôi nhẹ giữa tầng không.<br>
+          Cô em xóm núi xay ngô tối,<br>
+          Xay hết, lò than đã rực hồng.
+        </div>
+        <div class="worksheet-source">(Mộ – Hồ Chí Minh, Nhật kí trong tù, Ngữ văn 12, Chân trời sáng tạo, tr. 20–21)</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Nhóm 1 — Chuẩn bị &amp; Tìm ý (Điểm tương đồng)</h3>
+        <textarea id="pGrp1Input" placeholder="Nhóm 1 điền điểm tương đồng về cảm hứng, hình ảnh và nghệ thuật thơ..."></textarea>
+      </div>
+      <div class="card accent">
+        <h3>Nhóm 2 — Tìm ý (Điểm khác biệt &amp; Lí giải)</h3>
+        <textarea id="pGrp2Input" placeholder="Nhóm 2 điền điểm khác biệt về sắc thái tình cảm, thi pháp và nguyên nhân..."></textarea>
+      </div>
+      <div class="card purple">
+        <h3>Nhóm 3 — Lập dàn ý &amp; Viết đoạn đối chiếu</h3>
+        <textarea id="pGrp3Input" placeholder="Nhóm 3 viết dàn ý hoặc đoạn văn so sánh có dẫn chứng thơ..."></textarea>
+      </div>
+      <div class="card success">
+        <h3>Nhóm 4 — Đánh giá, Kiểm tra &amp; Chỉnh sửa</h3>
+        <textarea id="pGrp4Input" placeholder="Nhóm 4 nêu giá trị bổ sung và các điểm cần chỉnh sửa..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: III. THỰC HÀNH VIẾT: 1. CHUẨN BỊ & 2. TÌM Ý, LẬP DÀN Ý -->
+  <section class="slide" data-title="7. III. Thực hành viết: 1. Chuẩn bị & 2. Tìm ý, lập dàn ý">
+    <div class="slide-header">
+      <h2 class="slide-title">III. Thực hành viết: 1. Chuẩn bị &amp; 2. Tìm ý, lập dàn ý</h2>
+      <span class="tag">Gợi ý định hướng bám sát bước</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Chuẩn bị viết</h3>
+        <p class="text-justify" style="margin:0 0 6px 0;">Xác định rõ mục đích so sánh (chỉ ra điểm tương đồng, khác biệt và giá trị bổ sung của hai bài thơ), chọn đề tài cụ thể, phạm vi ngữ liệu và dung lượng khoảng 600 chữ.</p>
+        <div class="reveal-item is-hidden card accent" style="margin-top:8px; margin-bottom:0;">
+          <p class="text-justify" style="margin:0;"><strong>Định hướng cụ thể:</strong> So sánh nét tương đồng và khác biệt trong bức tranh thiên nhiên, chủ thể trữ tình, nhãn tự và phong cách thơ qua hai bài <em>Giang tuyết</em> (Liễu Tông Nguyên) và <em>Mộ</em> (Hồ Chí Minh).</p>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>2. Tìm ý và lập dàn ý</h3>
+        <p class="text-justify" style="margin:0 0 6px 0;">Triển khai hệ thống ý theo 2 trục Nội dung và Nghệ thuật, lí giải nguyên nhân giống/khác và xây dựng dàn ý 3 phần rõ ràng.</p>
+        <div class="reveal-item is-hidden card success" style="margin-top:8px; margin-bottom:0;">
+          <p class="text-justify" style="margin:0;"><strong>Gợi ý dàn ý:</strong><br>
+          • <em>Mở bài:</em> Giới thiệu hai tác giả, tác phẩm và vấn đề so sánh.<br>
+          • <em>Thân bài:</em> Luận điểm 1 (Tương đồng: đề tài thiên nhiên, thi liệu cổ điển, thủ pháp tả cảnh ngụ tình, thể tứ tuyệt Đường luật); Luận điểm 2 (Khác biệt &amp; nguyên nhân: chủ thể trữ tình cô độc – ẩn dật của <em>Giang tuyết</em> đối lập với tâm thế ung dung – lạc quan của <em>Mộ</em>; nhãn tự tĩnh lạnh so với chữ “hồng” ấm áp, vận động; giá trị bổ sung).<br>
+          • <em>Kết bài:</em> Khẳng định vấn đề so sánh và giá trị thẩm mĩ, nhân văn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: III. THỰC HÀNH VIẾT: 3. VIẾT & 4. CHỈNH SỬA -->
+  <section class="slide" data-title="8. III. Thực hành viết: 3. Viết & 4. Chỉnh sửa">
+    <div class="slide-header">
+      <h2 class="slide-title">III. Thực hành viết: 3. Viết &amp; 4. Chỉnh sửa</h2>
+      <span class="tag">Thao tác viết &amp; rà soát</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>3. Viết</h3>
+        <ul class="text-justify" style="margin:0; padding-left:22px;">
+          <li>Sử dụng linh hoạt các mẫu câu đối chiếu như: "Cũng giống như...", "Trong khi... thì...", "Nếu ở... thì...".</li>
+          <li>Trích dẫn chính xác câu chữ, hình ảnh thơ và giữ thái độ khách quan, tôn trọng đặc trưng sáng tạo của từng tác giả.</li>
+        </ul>
+      </div>
+
+      <div class="card success">
+        <h3>4. Chỉnh sửa</h3>
+        <ul class="text-justify" style="margin:0; padding-left:22px;">
+          <li>Kiểm tra bố cục, sự cân đối giữa hai tác phẩm, dung lượng (~600 chữ) và tính liên kết giữa các luận điểm.</li>
+          <li>Rà soát lỗi diễn đạt, chính tả, dấu câu và độ chuẩn xác của dẫn chứng.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: IV. LUYỆN TẬP, VẬN DỤNG (BẢNG GỢI Ý TIÊU CHÍ + NỘP BÀI + BẢNG KIỂM) -->
+  <section class="slide" data-title="9. IV. Luyện tập, vận dụng & Bảng gợi ý tiêu chí">
+    <div class="slide-header">
+      <h2 class="slide-title">IV. Luyện tập, vận dụng</h2>
+      <span class="tag">Bảng gợi ý tiêu chí • Luyện viết • Google Classroom</span>
+    </div>
+
+    <div class="card accent">
+      <h3>Bảng gợi ý cách so sánh thơ theo các tiêu chí lí thuyết (Vận dụng luyện tập)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Trục</th>
+            <th style="width:22%;">Tiêu chí cụ thể</th>
+            <th style="width:62%;">Cách xác định &amp; đối sánh trong bài viết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3" class="text-center"><strong>I. Nội dung</strong></td>
+            <td><strong>1. Đề tài &amp; Chủ đề</strong></td>
+            <td>Xác định phạm vi hiện thực chung (đề tài) và vấn đề tư tưởng cốt lõi mỗi bài hướng tới (chủ đề); nêu điểm gặp gỡ và nét nhấn riêng.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Cảm xúc &amp; Mạch cảm xúc</strong></td>
+            <td>Đối chiếu cung bậc tình cảm, hướng vận động của mạch thơ (từ đầu đến cuối) và cảm hứng chủ đạo bao trùm từng bài.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Tư tưởng &amp; Thông điệp</strong></td>
+            <td>Làm rõ triết lí nhân sinh, quan niệm thẩm mĩ và thông điệp tinh thần mỗi nhà thơ gửi gắm.</td>
+          </tr>
+          <tr>
+            <td rowspan="4" class="text-center"><strong>II. Nghệ thuật</strong></td>
+            <td><strong>4. Thể thơ &amp; Chủ thể trữ tình</strong></td>
+            <td>Đối chiếu thể thơ (tứ tuyệt, bảy chữ, tự do...) và tư thế, cách nhìn, cách cảm của chủ thể trữ tình trước ngoại cảnh.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Cấu tứ &amp; Tứ thơ</strong></td>
+            <td>Chỉ ra cách tổ chức mạch hình tượng (tương đồng, tương phản, vận động không gian – thời gian, cảnh – tình).</td>
+          </tr>
+          <tr>
+            <td><strong>6. Từ ngữ, Hình ảnh &amp; Nhãn tự</strong></td>
+            <td>Lọc từ ngữ, hình ảnh đắt giá, nhãn tự, yếu tố ước lệ cổ điển hay tượng trưng, siêu thực và tầng nghĩa biểu tượng.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Biện pháp tu từ, Nhịp &amp; Giọng điệu</strong></td>
+            <td>Phân tích hiệu quả của BPTT (điệp, đối, ẩn dụ, câu hỏi tu từ...), nhịp điệu và sắc thái giọng điệu riêng của từng tác giả.</td>
+          </tr>
+          <tr>
+            <td class="text-center"><strong>III. Đánh giá</strong></td>
+            <td><strong>8. Lí giải &amp; Giá trị bổ sung</strong></td>
+            <td>Cắt nghĩa nguyên nhân giống/khác từ bối cảnh thời đại, phong cách cá nhân và khẳng định giá trị bổ sung của hai tác phẩm.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="submit-box">
+      <h3 style="margin:0 0 8px 0; color:#1e3a8a;">Cá nhân luyện viết &amp; Nộp bài cho giáo viên (Google Classroom)</h3>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div>
+          <label style="font-weight:bold;">Họ và tên học sinh, Lớp:</label>
+          <input type="text" id="pStuNameClass" placeholder="Ví dụ: Trần Minh B – Lớp 12A1">
+        </div>
+        <div>
+          <label style="font-weight:bold;">Link tài liệu / bài làm trên Google Classroom (nếu có):</label>
+          <input type="text" id="pGcLink" placeholder="Dán liên kết Google Docs / Drive / nhiệm vụ Google Classroom...">
+        </div>
+      </div>
+      <label style="font-weight:bold;">Bài làm cá nhân (khoảng 600 chữ):</label>
+      <textarea id="pPersonalEssay" style="min-height:125px;" placeholder="Học sinh viết bài văn nghị luận so sánh, đánh giá hai bài thơ Giang tuyết và Mộ..."></textarea>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;">
+        <button class="btn btn-primary" onclick="saveAndCopyPoemGC()">📋 Lưu nháp &amp; Sao chép để nộp Google Classroom</button>
+        <button class="btn btn-success" onclick="markSubmittedPoemGC()">✓ Xác nhận đã nộp trên Google Classroom</button>
+      </div>
+      <div id="pGcSubmitStatus" class="status-msg" style="color:#1e3a8a;"></div>
+    </div>
+
+    <div class="card purple" style="margin-top:10px;">
+      <h3>Bảng Rubric chấm bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ (Thang 4,0 điểm – bước 0,25)</h3>
+      <table id="rubricTable">
+        <thead>
+          <tr>
+            <th style="width:18%;">Tiêu chí (Điểm tối đa)</th>
+            <th style="width:21%;">Mức 4 – Xuất sắc</th>
+            <th style="width:21%;">Mức 3 – Tốt</th>
+            <th style="width:20%;">Mức 2 – Đạt</th>
+            <th style="width:20%;">Mức 1 – Chưa đạt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Đảm bảo cấu trúc &amp; dung lượng</strong><br><em>(0,25 điểm)</em></td>
+            <td><label><input type="radio" name="r_c1" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Đủ 3 phần Mở – Thân – Kết; dung lượng ~600 chữ cân đối.</label></td>
+            <td><label><input type="radio" name="r_c1" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Đủ 3 phần; dung lượng chênh lệch nhẹ (±100 chữ).</label></td>
+            <td><label><input type="radio" name="r_c1" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Thiếu 1 phần hoặc quá ngắn/quá dài.</label></td>
+            <td><label><input type="radio" name="r_c1" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Không đảm bảo bố cục bài văn.</label></td>
+          </tr>
+          <tr>
+            <td><strong>2. Xác định đúng vấn đề so sánh</strong><br><em>(0,50 điểm)</em></td>
+            <td><label><input type="radio" name="r_c2" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Nêu chính xác tên TG, TP và trúng trọng tâm so sánh về nội dung, nghệ thuật.</label></td>
+            <td><label><input type="radio" name="r_c2" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Xác định đúng vấn đề so sánh nhưng diễn đạt chưa thật cô đọng.</label></td>
+            <td><label><input type="radio" name="r_c2" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Nêu được 2 tác phẩm nhưng vấn đề so sánh còn chung chung.</label></td>
+            <td><label><input type="radio" name="r_c2" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Xác định sai vấn đề hoặc chỉ phân tích đơn lẻ.</label></td>
+          </tr>
+          <tr>
+            <td><strong>3.1. Triển khai điểm tương đồng</strong><br><em>(0,75 điểm)</em></td>
+            <td><label><input type="radio" name="r_c3a" value="0.75" onchange="calcRubric()"> <strong>0,75đ:</strong> Chỉ rõ điểm gặp gỡ trên cả 2 trục Nội dung &amp; Nghệ thuật, dẫn chứng xác đáng.</label></td>
+            <td><label><input type="radio" name="r_c3a" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Nêu được điểm giống cơ bản nhưng dẫn chứng đối chiếu chưa sâu.</label></td>
+            <td><label><input type="radio" name="r_c3a" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Nêu sơ lược 1 khía cạnh giống nhau, thiếu phân tích.</label></td>
+            <td><label><input type="radio" name="r_c3a" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Không chỉ ra được điểm tương đồng.</label></td>
+          </tr>
+          <tr>
+            <td><strong>3.2. Triển khai điểm khác biệt</strong><br><em>(1,00 điểm)</em></td>
+            <td><label><input type="radio" name="r_c3b" value="1.00" onchange="calcRubric()"> <strong>1,00đ:</strong> Đối chiếu sắc sảo nét riêng về cảm hứng, hình tượng, thi pháp; dẫn chứng tiêu biểu.</label></td>
+            <td><label><input type="radio" name="r_c3b" value="0.75" onchange="calcRubric()"> <strong>0,75đ:</strong> Làm rõ được điểm khác biệt chính nhưng phân tích nghệ thuật chưa đều.</label></td>
+            <td><label><input type="radio" name="r_c3b" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Còn tách rời từng bài, ít thao tác đối sánh trực tiếp (0,25–0,50đ).</label></td>
+            <td><label><input type="radio" name="r_c3b" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Chỉ kể/diễn xuôi lại ý thơ, hầu như chưa so sánh.</label></td>
+          </tr>
+          <tr>
+            <td><strong>3.3. Lí giải &amp; Đánh giá giá trị bổ sung</strong><br><em>(0,75 điểm)</em></td>
+            <td><label><input type="radio" name="r_c3c" value="0.75" onchange="calcRubric()"> <strong>0,75đ:</strong> Lí giải sâu sắc nguyên nhân (thời đại, phong cách) và khẳng định giá trị bổ sung, khách quan.</label></td>
+            <td><label><input type="radio" name="r_c3c" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Có lí giải nguyên nhân và đánh giá chung nhưng chưa thật sâu.</label></td>
+            <td><label><input type="radio" name="r_c3c" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Chỉ nêu đánh giá chung chung, chưa lí giải nguyên nhân.</label></td>
+            <td><label><input type="radio" name="r_c3c" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Bỏ qua phần lí giải và đánh giá hoặc hạ thấp tác phẩm.</label></td>
+          </tr>
+          <tr>
+            <td><strong>4. Chính tả, ngữ pháp &amp; diễn đạt</strong><br><em>(0,25 điểm)</em></td>
+            <td><label><input type="radio" name="r_c4" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Chuẩn chính tả, ngữ pháp tiếng Việt; dùng từ chính xác.</label></td>
+            <td><label><input type="radio" name="r_c4" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Mắc 1–2 lỗi nhỏ không ảnh hưởng nội dung.</label></td>
+            <td><label><input type="radio" name="r_c4" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Mắc nhiều lỗi chính tả, câu tối nghĩa.</label></td>
+            <td><label><input type="radio" name="r_c4" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Diễn đạt lủng củng, sai ngữ pháp nghiêm trọng.</label></td>
+          </tr>
+          <tr>
+            <td><strong>5. Sáng tạo &amp; liên kết lập luận</strong><br><em>(0,50 điểm)</em></td>
+            <td><label><input type="radio" name="r_c5" value="0.50" onchange="calcRubric()"> <strong>0,50đ:</strong> Lập luận chặt chẽ, có lí luận văn học / liên hệ mở rộng tinh tế, văn phong giàu cảm xúc.</label></td>
+            <td><label><input type="radio" name="r_c5" value="0.25" onchange="calcRubric()"> <strong>0,25đ:</strong> Diễn đạt mạch lạc, có nét cảm nhận riêng nhưng chưa thật nổi bật.</label></td>
+            <td><label><input type="radio" name="r_c5" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Lập luận khuôn sáo, thiếu tính liên kết.</label></td>
+            <td><label><input type="radio" name="r_c5" value="0.00" onchange="calcRubric()"> <strong>0,00đ:</strong> Rời rạc, không thể hiện tư duy nghị luận.</label></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px; font-family:system-ui,sans-serif;">
+        <div id="rubricTotalScore" style="font-size:18px; font-weight:800; color:#6d28d9;">Tổng điểm Rubric: 0,00 / 4,00 điểm</div>
+        <button class="btn btn-outline" onclick="resetRubric()">↺ Đặt lại điểm Rubric</button>
+      </div>
+    </div>
+
+    <div class="card success" style="margin-top:10px; margin-bottom:0;">
+      <h3>Bảng kiểm tự chấm / chấm chéo bài viết</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70%;">Tiêu chí kiểm tra</th>
+            <th style="width:15%;">Tự chấm</th>
+            <th style="width:15%;">Chấm chéo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mở bài nêu tên tác phẩm, tác giả và vấn đề so sánh; Kết bài khẳng định vấn đề và ý nghĩa, giá trị so sánh.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Trình bày rõ theo 2 trục Nội dung và Nghệ thuật; nêu cụ thể điểm giống và khác kèm dẫn chứng thơ.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Lí giải nguyên nhân, nêu giá trị bổ sung, giữ thái độ khách quan và ít lỗi diễn đạt, chính tả.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: BÀI VIẾT MẪU (CÁCH VIẾT TRỰC TIẾP & TỪ LIÊN KẾT) -->
+  <section class="slide" data-title="10. Bài viết mẫu (Cách viết trực tiếp &amp; từ liên kết)">
+    <div class="slide-header">
+      <h2 class="slide-title">Bài viết mẫu: Cách viết trực tiếp &amp; từ liên kết</h2>
+      <span class="tag">Mở – Kết – Luận điểm rõ ràng • Từ liên kết phù hợp</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('directPoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Tên TG – TP: In đậm</span>
+      <span class="badge-red">Mở – Kết / Khẳng định: Đỏ</span>
+      <span class="badge-blue">Câu luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ &amp; từ liên kết: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Tím</span>
+      <span class="badge-yellow">Giá trị bổ sung: Vàng</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="directPoemArg">
+      <p><span class="c-red">Bài viết này so sánh, đánh giá hai bài thơ <span class="c-tp-bold">Giang tuyết</span> của <span class="c-tp-bold">Liễu Tông Nguyên</span> và <span class="c-tp-bold">Mộ</span> của <span class="c-tp-bold">Hồ Chí Minh</span> nhằm chỉ ra điểm tương đồng, khác biệt và giá trị bổ sung giữa hai tác phẩm tứ tuyệt Đường luật tiêu biểu.</span></p>
+
+      <p><span class="c-blue">Thứ nhất, hai bài thơ có điểm tương đồng ở đề tài thiên nhiên, thi liệu cổ điển, thủ pháp tả cảnh ngụ tình và thể thơ tứ tuyệt Đường luật.</span> <span class="c-green">Cụ thể là, cả hai tác phẩm cùng lấy cảnh thiên nhiên làm đối tượng thể hiện, sử dụng những thi liệu quen thuộc của thơ Đường và vận dụng nghệ thuật tả cảnh ngụ tình để gửi gắm tâm trạng.</span> <span class="c-purple">Chẳng hạn, cả hai bài đều xuất hiện hình ảnh “chim” và “mây” (“Nghìn non mất bóng chim bay” ở <em>Giang tuyết</em>; “Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không” ở <em>Mộ</em>) cùng thể thơ tứ tuyệt Đường luật (ngũ ngôn tứ tuyệt và thất ngôn tứ tuyệt).</span></p>
+
+      <p><span class="c-blue">Thứ hai, bên cạnh nét tương đồng, hai bài thơ thể hiện sự khác biệt rõ rệt về chủ thể trữ tình và cách sử dụng nhãn tự.</span> <span class="c-green">Trong khi <em>Giang tuyết</em> mang đậm phong vị cổ điển với chủ thể trữ tình cô độc, ẩn dật thanh cao trước bức tranh vắng lặng, tĩnh tại, thì <em>Mộ</em> kết hợp phong vị cổ điển với tinh thần hiện đại, khắc họa chủ thể trữ tình ung dung, hướng về nhịp sống lao động đời thường và ánh sáng ấm áp.</span> <span class="c-purple">Ví dụ, <em>Giang tuyết</em> có “Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài” với những nhãn tự gợi sự tĩnh lạnh (“tuyệt”, “diệt”, “cô”, “độc”, “hàn”), còn <em>Mộ</em> khép lại bằng “Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng” với nhãn tự “hồng” đầy sức sống.</span></p>
+
+      <p><span class="c-blue">Thứ ba, sự khác biệt ấy bắt nguồn từ hoàn cảnh sáng tác, quan niệm thẩm mĩ và tạo nên giá trị bổ sung cho nhau.</span> <span class="c-green">Vì vậy, xét về nguyên nhân, sắc thái cổ điển thanh cao, cô tịch của <em>Giang tuyết</em> gắn với hoàn cảnh bị biếm ở Vĩnh Châu và phong cách thơ cổ điển Trung Hoa, còn vẻ đẹp kết hợp cổ điển – hiện đại của <em>Mộ</em> gắn với tâm thế người chiến sĩ cách mạng trên đường chuyển lao (cuối thu năm 1942).</span> <span class="c-yellow">Nhờ đó, hai bài thơ bổ sung cho nhau để làm phong phú thêm truyền thống thơ tứ tuyệt phương Đông: một bên sâu lắng ở vẻ đẹp cổ điển thuần khiết, một bên rạng rỡ ở tinh thần hiện đại, nhân văn và lạc quan.</span></p>
+
+      <p><span class="c-red">Tóm lại, hai bài thơ <em>Giang tuyết</em> và <em>Mộ</em> vừa gặp gỡ ở nền tảng thi pháp tứ tuyệt Đường luật và nghệ thuật tả cảnh ngụ tình, vừa mang sắc thái riêng biệt, khẳng định sức sống bền vững và khả năng cách tân của thi ca phương Đông.</span></p>
+
+      <div class="reveal-item is-hidden card accent" style="margin-top:10px; margin-bottom:0;">
+        <h3>Ghi chú cách viết trực tiếp &amp; nhóm từ liên kết sử dụng</h3>
+        <p class="text-justify" style="margin:0;"><strong>1. Cách viết trực tiếp:</strong> Mở bài đi thẳng vào vấn đề so sánh; mỗi đoạn thân bài bắt đầu bằng câu luận điểm rõ ràng (<em>Thứ nhất..., Thứ hai..., Thứ ba...</em>); kết bài chốt trực tiếp vấn đề.<br>
+        <strong>2. Từ liên kết phù hợp:</strong> <em>Cụ thể là, Chẳng hạn, Trong khi... thì..., Ví dụ, còn, Vì vậy, Nhờ đó, Tóm lại</em> — giúp kết nối mạch lập luận gọn, rõ, dễ theo dõi trên lớp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: BÀI VIẾT MẪU THAM KHẢO -->
+  <section class="slide" data-title="11. Bài viết mẫu (Đối chiếu mở rộng)">
+    <div class="slide-header">
+      <h2 class="slide-title">Bài viết mẫu (Đối chiếu mở rộng)</h2>
+      <span class="tag">Giang tuyết (Liễu Tông Nguyên) &amp; Mộ (Hồ Chí Minh)</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('samplePoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Tên TG – TP: In đậm</span>
+      <span class="badge-red">Vấn đề so sánh / Khẳng định: Đỏ</span>
+      <span class="badge-blue">Luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Tím</span>
+      <span class="badge-yellow">Ý nghĩa / Giá trị so sánh: Vàng</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="samplePoemArg">
+      <p>“Mỗi công dân đều có một dạng vân tay. Mỗi nhà thơ thứ thiệt có một dạng vân chữ. Không trộn lẫn” – nhận định giàu chất triết lý của thi sĩ Lê Đạt đã khẳng định phẩm chất sống còn của sáng tạo nghệ thuật. Đặt hai bài thơ <span class="c-tp-bold">Giang tuyết</span> của <span class="c-tp-bold">Liễu Tông Nguyên</span> (thời Trung Đường) và <span class="c-tp-bold">Mộ</span> của <span class="c-tp-bold">Hồ Chí Minh</span> (<em>Nhật kí trong tù</em>, cuối mùa thu năm 1942) bên nhau giúp làm sáng tỏ <span class="c-red">sự tương đồng và khác biệt trong đề tài, thi pháp, chủ thể trữ tình, nhãn tự cùng phong cách nghệ thuật của hai tác phẩm thơ tứ tuyệt đặc sắc</span>.</p>
+
+      <p><span class="c-blue">Trước hết, dù cách xa nhau về thời đại sáng tác, hai bài thơ gặp gỡ ở đề tài thiên nhiên, hệ thi liệu cổ điển, nghệ thuật tả cảnh ngụ tình và thể thơ tứ tuyệt Đường luật.</span> <span class="c-green">Về nội dung và thi pháp, cả Liễu Tông Nguyên và Hồ Chí Minh đều viết về thiên nhiên, sử dụng những thi liệu quen thuộc của thơ Đường và vận dụng thủ pháp tả cảnh ngụ tình để bộc lộ cái nhìn, cảm xúc riêng về thế giới; về thể loại, cả hai đều sáng tác theo thể tứ tuyệt Đường luật (ngũ ngôn tứ tuyệt và thất ngôn tứ tuyệt).</span> <span class="c-purple">Điều đó thể hiện rõ qua sự xuất hiện của các hình ảnh thi liệu như “chim”, “mây” trong “Nghìn non mất bóng chim bay” (<em>Giang tuyết</em>) hay “Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không” (<em>Mộ</em>).</span></p>
+
+      <p><span class="c-blue">Tuy nhiên, đặt trong tương quan đối sánh, mỗi bài thơ lại mang một sắc thái thẩm mĩ và dấu ấn thi pháp riêng biệt ở chủ thể trữ tình cũng như cách sử dụng nhãn tự.</span> <span class="c-green">Nếu <em>Giang tuyết</em> tiêu biểu cho phong vị cổ điển thuần khiết của thơ cổ điển Trung Hoa với bức tranh vắng lặng, tĩnh tại và tâm thế ẩn dật, cô độc, thì <em>Mộ</em> lại kết hợp hài hòa phong vị cổ điển với tinh thần hiện đại, nhân văn, mở ra nhịp vận động hướng tới ánh sáng và đời sống lao động.</span> <span class="c-purple">Trong khi <em>Giang tuyết</em> khắc họa bức tranh vắng lặng “Nghìn non mất bóng chim bay / Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài” với những nhãn tự gợi sự tĩnh lạnh (“tuyệt”, “diệt”, “cô”, “độc”, “hàn”), thì <em>Mộ</em> lại khép lại bằng hình ảnh “Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng” cùng nhãn tự “hồng” ấm áp, giàu sức sống.</span> <span class="c-green">Sự khác biệt ấy bắt nguồn từ hoàn cảnh sáng tác, quan niệm thẩm mĩ và phong cách nghệ thuật riêng: một Liễu Tông Nguyên bị biếm ở Vĩnh Châu với vẻ đẹp cổ điển thanh cao, cô tịch và một Hồ Chí Minh trên đường chuyển lao với tâm thế ung dung, lạc quan, hướng về ánh sáng tương lai.</span></p>
+
+      <p><span class="c-red">Tóm lại, đối chiếu hai bài thơ <em>Giang tuyết</em> và <em>Mộ</em> càng khẳng định điểm gặp gỡ ở thể loại, thi liệu, thủ pháp tả cảnh ngụ tình cùng vẻ đẹp riêng biệt giữa phong vị cổ điển và sự kết hợp cổ điển – hiện đại.</span> <span class="c-yellow">Qua đó, người đọc thêm trân trọng bản sắc sáng tạo của mỗi thời đại và nhận ra sức sống trường tồn, khả năng cách tân không ngừng của thi ca phương Đông.</span></p>
+
+      <div class="source-cite">(Tài liệu tham khảo Ngữ văn 12 – SGK Chân trời sáng tạo, tr. 20–21)</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: DẠNG ĐỀ 1 KHÍA CẠNH – KHÁI NIỆM & CÁCH TRIỂN KHAI -->
+  <section class="slide" data-title="12. Dạng đề 1 khía cạnh: Yêu cầu &amp; Cách triển khai">
+    <div class="slide-header">
+      <h2 class="slide-title">V. Dạng đề 1 khía cạnh: Yêu cầu &amp; Cách triển khai</h2>
+      <span class="tag">So sánh sâu một khía cạnh của hai bài thơ</span>
+    </div>
+
+    <div class="card">
+      <h3>1. Đặc điểm của dạng đề so sánh, đánh giá hai tác phẩm thơ ở một khía cạnh</h3>
+      <p class="text-justify" style="margin:0;">Thay vì dàn trải trên toàn bộ nội dung và nghệ thuật của hai tác phẩm, đề bài yêu cầu tập trung soi chiếu <strong>một khía cạnh cụ thể</strong> (ví dụ: <em>chủ thể trữ tình</em>, <em>nhãn tự</em>, <em>hình ảnh thiên nhiên</em> hoặc <em>giọng điệu</em>) qua hai bài thơ/đoạn thơ.</p>
+      <div class="reveal-item is-hidden review-note">
+        <strong>Nguyên tắc cốt lõi:</strong> Vẫn giữ đủ cấu trúc 3 phần và thao tác <em>tương đồng – khác biệt – lí giải nguyên nhân – đánh giá giá trị bổ sung</em>, nhưng mọi luận điểm, lí lẽ và dẫn chứng đều phải xoay quanh đúng <strong>khía cạnh trọng tâm</strong> được đề bài nêu.
+      </div>
+    </div>
+
+    <div class="reveal-item is-hidden card purple" style="margin-bottom:0;">
+      <h3>2. Sơ đồ triển khai dạng đề 1 khía cạnh</h3>
+      <div class="diagram-flow">
+        <div class="diagram-node node-mb">
+          <strong>Mở bài</strong>
+          Giới thiệu 2 TG – TP &amp; xác định đúng <em>1 khía cạnh</em> cần so sánh, đánh giá.
+        </div>
+        <div class="diagram-arrow">➔</div>
+        <div class="diagram-node node-tb1">
+          <strong>Thân bài – Điểm gặp gỡ</strong>
+          Chỉ ra nét tương đồng của 2 ngữ liệu ở chính <em>khía cạnh</em> đó (kèm dẫn chứng ngắn gọn).
+        </div>
+        <div class="diagram-arrow">➔</div>
+        <div class="diagram-node node-tb2">
+          <strong>Thân bài – Nét riêng &amp; Lí giải</strong>
+          Đối chiếu sự khác biệt ở <em>khía cạnh</em> này; lí giải nguyên nhân (hoàn cảnh, phong cách) &amp; nêu giá trị bổ sung.
+        </div>
+        <div class="diagram-arrow">➔</div>
+        <div class="diagram-node node-kb">
+          <strong>Kết bài</strong>
+          Khẳng định lại giá trị của 2 bài thơ ở <em>khía cạnh</em> đã so sánh và ý nghĩa tiếp nhận.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: THỰC HÀNH VIẾT DẠNG 1 KHÍA CẠNH (NGỮ LIỆU GIANG TUYẾT & MỘ) -->
+  <section class="slide" data-title="13. Thực hành 1 khía cạnh: Đề bài, Ngữ liệu &amp; Các bước viết">
+    <div class="slide-header">
+      <h2 class="slide-title">Thực hành viết dạng 1 khía cạnh (Giang tuyết &amp; Mộ)</h2>
+      <span class="tag">Giữ ngữ liệu cũ • Đổi yêu cầu 1 khía cạnh</span>
+    </div>
+
+    <div class="worksheet-box">
+      <div class="worksheet-header">ĐỀ BÀI THỰC HÀNH (DẠNG 1 KHÍA CẠNH)</div>
+      <p class="text-justify" style="margin:0 0 6px 0;"><strong>Đề bài:</strong> Dựa vào hai bài thơ <em>Giang tuyết</em> (Liễu Tông Nguyên) và <em>Mộ</em> (Hồ Chí Minh) ở phần III, hãy viết bài văn nghị luận (khoảng 600 chữ) so sánh, đánh giá <strong>chủ thể trữ tình và sắc thái cảm xúc qua bức tranh thiên nhiên</strong> của hai tác giả.</p>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="excerpt-box" style="margin-top:0;">
+          <strong>Bài thơ 1 – Giang tuyết (Liễu Tông Nguyên)</strong>
+          <div class="poem-stanza" style="font-size: calc(21px * var(--font-scale));">
+            Nghìn non mất bóng chim bay,<br>
+            Muôn con đường tắt dấu giày tuyệt không.<br>
+            Kìa ai câu tuyết bên sông,<br>
+            Áo tơi, nón lá, một ông thuyền chài.
+          </div>
+        </div>
+        <div class="excerpt-box" style="margin-top:0;">
+          <strong>Bài thơ 2 – Mộ (Hồ Chí Minh)</strong>
+          <div class="poem-stanza" style="font-size: calc(21px * var(--font-scale));">
+            Chim mỏi về rừng tìm chốn ngủ,<br>
+            Chòm mây trôi nhẹ giữa tầng không.<br>
+            Cô em xóm núi xay ngô tối,<br>
+            Xay hết, lò than đã rực hồng.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-item is-hidden grid-2">
+      <div class="card">
+        <h3>Bước 1 &amp; Bước 2: Chuẩn bị – Tìm ý &amp; Lập dàn ý (1 khía cạnh)</h3>
+        <ul class="text-justify" style="margin:0; padding-left:20px;">
+          <li><strong>Khía cạnh trọng tâm:</strong> Chủ thể trữ tình và sắc thái cảm xúc qua bức tranh thiên nhiên.</li>
+          <li><strong>Điểm tương đồng:</strong> Cả hai bài đều lấy thiên nhiên làm không gian bộc lộ cảm xúc của chủ thể trữ tình qua nghệ thuật tả cảnh ngụ tình.</li>
+          <li><strong>Điểm khác biệt &amp; nguyên nhân:</strong> <em>Giang tuyết</em> thể hiện nỗi cô độc, ẩn dật thanh cao trong không gian vắng lặng, tĩnh tại; <em>Mộ</em> thể hiện tâm thế ung dung, chủ động, lạc quan, hướng về nhịp sống lao động và ánh sáng ấm áp.</li>
+        </ul>
+      </div>
+      <div class="card success">
+        <h3>Bước 3 &amp; Bước 4: Viết &amp; Chỉnh sửa (1 khía cạnh)</h3>
+        <ul class="text-justify" style="margin:0; padding-left:20px;">
+          <li><strong>Khi viết:</strong> Bám sát khía cạnh <em>chủ thể trữ tình và sắc thái cảm xúc qua thiên nhiên</em>; tránh lan man sang phân tích mọi yếu tố thi pháp khác.</li>
+          <li><strong>Khi chỉnh sửa:</strong> Kiểm tra xem mọi dẫn chứng (<em>“Nghìn non mất bóng chim bay”, “dấu giày tuyệt không”, “một ông thuyền chài”</em>; <em>“Chim mỏi về rừng”, “Chòm mây trôi nhẹ”, “lò than đã rực hồng”</em>) đều phục vụ trực tiếp cho việc làm rõ khía cạnh đã chọn.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: KHUNG VẬN DỤNG CHO HỌC SINH VỚI CÁC ĐỀ BÀI 1 KHÍA CẠNH TƯƠNG TỰ -->
+  <section class="slide" data-title="14. Khung vận dụng cho học sinh (Đề bài 1 khía cạnh tương tự)">
+    <div class="slide-header">
+      <h2 class="slide-title">Khung vận dụng cho các đề bài 1 khía cạnh tương tự</h2>
+      <span class="tag">Mẫu điền khung • Áp dụng cho mọi đề 1 khía cạnh</span>
+    </div>
+
+    <div class="template-frame">
+      <h4>Khung gợi ý lập dàn ý &amp; viết bài cho đề bài 1 khía cạnh bất kì</h4>
+      <p class="text-justify" style="margin:0 0 8px 0;">
+        • <strong>Đề bài của em:</strong> So sánh, đánh giá hai tác phẩm/đoạn thơ <span class="blank-slot">[Tên TP 1 – TG 1]</span> và <span class="blank-slot">[Tên TP 2 – TG 2]</span> ở khía cạnh <span class="blank-slot">[Ghi rõ 1 khía cạnh: chủ thể trữ tình / nhãn tự / hình ảnh...]</span>.<br>
+        • <strong>Mở bài:</strong> Giới thiệu hai tác giả, tác phẩm và nêu rõ khía cạnh so sánh <span class="blank-slot">[Khía cạnh trọng tâm]</span>.<br>
+        • <strong>Thân bài – Ý 1 (Tương đồng ở khía cạnh):</strong> Hai tác phẩm cùng gặp gỡ ở <span class="blank-slot">[Điểm giống ở khía cạnh]</span> qua dẫn chứng <span class="blank-slot">[Dẫn chứng 1 &amp; 2]</span>.<br>
+        • <strong>Thân bài – Ý 2 (Khác biệt, lí giải &amp; giá trị bổ sung):</strong> Ở <span class="blank-slot">[TP 1]</span> khía cạnh này thể hiện <span class="blank-slot">[Nét riêng 1]</span>; ở <span class="blank-slot">[TP 2]</span> thể hiện <span class="blank-slot">[Nét riêng 2]</span>. Nguyên nhân: <span class="blank-slot">[Hoàn cảnh / phong cách]</span>. Giá trị bổ sung: <span class="blank-slot">[Ý nghĩa đối sánh]</span>.<br>
+        • <strong>Kết bài:</strong> Khẳng định lại giá trị của hai tác phẩm ở khía cạnh <span class="blank-slot">[Khía cạnh trọng tâm]</span> và ý nghĩa đối với người đọc.
+      </p>
+    </div>
+
+    <div class="card accent" style="margin-bottom:0;">
+      <h3>Phiếu điền khung vận dụng cá nhân / nhóm</h3>
+      <div class="grid-2">
+        <div>
+          <label style="font-weight:bold;">Khía cạnh lựa chọn &amp; Điểm tương đồng:</label>
+          <textarea id="aspectSimInput" placeholder="Điền 1 khía cạnh cụ thể và điểm gặp gỡ của hai ngữ liệu..."></textarea>
+        </div>
+        <div>
+          <label style="font-weight:bold;">Điểm khác biệt, Lí giải nguyên nhân &amp; Giá trị bổ sung:</label>
+          <textarea id="aspectDiffInput" placeholder="Điền nét khác biệt, nguyên nhân và giá trị bổ sung..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: BÀI VIẾT MẪU 1 KHÍA CẠNH (CÁCH VIẾT TRỰC TIẾP & TỪ LIÊN KẾT) -->
+  <section class="slide" data-title="15. Bài viết mẫu 1 khía cạnh (Viết trực tiếp &amp; từ liên kết)">
+    <div class="slide-header">
+      <h2 class="slide-title">Bài viết mẫu 1 khía cạnh: Viết trực tiếp &amp; từ liên kết</h2>
+      <span class="tag">Khía cạnh: Chủ thể trữ tình &amp; sắc thái cảm xúc</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('directAspectPoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Tên TG – TP: In đậm</span>
+      <span class="badge-red">Mở – Kết / Khẳng định: Đỏ</span>
+      <span class="badge-blue">Câu luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ &amp; từ liên kết: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Tím</span>
+      <span class="badge-yellow">Giá trị bổ sung: Vàng</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="directAspectPoemArg">
+      <p><span class="c-red">Bài viết này so sánh, đánh giá chủ thể trữ tình và sắc thái cảm xúc qua bức tranh thiên nhiên trong hai bài thơ <span class="c-tp-bold">Giang tuyết</span> của <span class="c-tp-bold">Liễu Tông Nguyên</span> và <span class="c-tp-bold">Mộ</span> của <span class="c-tp-bold">Hồ Chí Minh</span>.</span></p>
+
+      <p><span class="c-blue">Thứ nhất, hai bài thơ gặp gỡ ở việc mượn cảnh thiên nhiên để bộc lộ tâm thế và cảm xúc của chủ thể trữ tình qua nghệ thuật tả cảnh ngụ tình.</span> <span class="c-green">Cụ thể là, cả Liễu Tông Nguyên và Hồ Chí Minh đều gửi gắm cái nhìn và trạng thái tinh thần của mình vào bức tranh thiên nhiên được khắc họa bằng những hình ảnh gợi cảm.</span> <span class="c-purple">Chẳng hạn, ở <em>Giang tuyết</em> là “Nghìn non mất bóng chim bay” và ở <em>Mộ</em> là “Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không”.</span></p>
+
+      <p><span class="c-blue">Thứ hai, ở cùng khía cạnh này, hai bài thơ khác biệt rõ nét về sắc thái cảm xúc và tư thế của chủ thể trữ tình trước ngoại cảnh.</span> <span class="c-green">Trong khi <em>Giang tuyết</em> mở ra khung cảnh tĩnh lặng, vắng bóng người để bộc lộ nỗi cô độc tuyệt đối và tâm thế ẩn dật thanh cao, thì <em>Mộ</em> lại chuyển từ chiều tà tĩnh lặng sang nhịp sống lao động đời thường với tâm thế ung dung, chủ động và tinh thần lạc quan.</span> <span class="c-purple">Ví dụ, <em>Giang tuyết</em> viết “Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài”, còn <em>Mộ</em> viết “Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng”.</span></p>
+
+      <p><span class="c-blue">Thứ ba, sự khác biệt ấy bắt nguồn từ hoàn cảnh sáng tác, quan niệm thẩm mĩ và mang lại giá trị bổ sung cho nhau.</span> <span class="c-green">Vì vậy, tâm thế ẩn dật, cô độc của <em>Giang tuyết</em> gắn với hoàn cảnh bị biếm ở Vĩnh Châu và phong cách thơ cổ điển Trung Hoa, còn tâm thế ung dung, lạc quan của <em>Mộ</em> gắn với tinh thần người chiến sĩ cách mạng trên đường chuyển lao năm 1942.</span> <span class="c-yellow">Nhờ đó, hai bài thơ bổ sung cho nhau: một bên sâu lắng ở vẻ đẹp cổ điển thanh cao, cô tịch, một bên rạng rỡ ở tinh thần hiện đại, nhân văn và niềm tin hướng về ánh sáng.</span></p>
+
+      <p><span class="c-red">Tóm lại, so sánh hai bài thơ ở khía cạnh chủ thể trữ tình và sắc thái cảm xúc qua thiên nhiên cho thấy sự gặp gỡ ở nghệ thuật tả cảnh ngụ tình cùng vẻ đẹp riêng biệt của Liễu Tông Nguyên và Hồ Chí Minh.</span></p>
+
+      <div class="reveal-item is-hidden card accent" style="margin-top:10px; margin-bottom:0;">
+        <h3>Giáo án hướng dẫn giảng dạy (Cách viết trực tiếp &amp; từ liên kết)</h3>
+        <p class="text-justify" style="margin:0;"><strong>1. Mục tiêu:</strong> Giúp HS nhận diện cách bám sát đúng 1 khía cạnh (<em>chủ thể trữ tình và sắc thái cảm xúc qua thiên nhiên</em>) và dùng từ liên kết mạch lạc.<br>
+        <strong>2. Thao tác trên lớp:</strong> GV yêu cầu HS gạch chân các câu luận điểm mở đoạn (<em>Thứ nhất..., Thứ hai..., Thứ ba...</em>) và khoanh tròn từ liên kết (<em>Cụ thể là, Chẳng hạn, Trong khi... thì..., Ví dụ, Vì vậy, Nhờ đó, Tóm lại</em>); đối chiếu xem mọi dẫn chứng có phục vụ trực tiếp cho khía cạnh đã chọn hay không.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: BÀI VIẾT MẪU 1 KHÍA CẠNH (ĐỐI CHIẾU MỞ RỘNG) -->
+  <section class="slide" data-title="16. Bài viết mẫu 1 khía cạnh (Đối chiếu mở rộng)">
+    <div class="slide-header">
+      <h2 class="slide-title">Bài viết mẫu 1 khía cạnh: Đối chiếu mở rộng</h2>
+      <span class="tag">Khía cạnh: Chủ thể trữ tình &amp; sắc thái cảm xúc</span>
+    </div>
+
+    <div class="legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('sampleAspectPoemArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Tên TG – TP: In đậm</span>
+      <span class="badge-red">Vấn đề so sánh / Khẳng định: Đỏ</span>
+      <span class="badge-blue">Luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Tím</span>
+      <span class="badge-yellow">Ý nghĩa / Giá trị so sánh: Vàng</span>
+    </div>
+
+    <div class="essay-box arg-text color-active" id="sampleAspectPoemArg">
+      <p>Cảnh vật trong thơ chân chính bao giờ cũng soi chiếu tâm thế và đời sống nội tâm của chủ thể trữ tình. Khi đặt hai bài thơ <span class="c-tp-bold">Giang tuyết</span> của <span class="c-tp-bold">Liễu Tông Nguyên</span> và <span class="c-tp-bold">Mộ</span> của <span class="c-tp-bold">Hồ Chí Minh</span> bên nhau, ta có thể nhận ra <span class="c-red">sự gặp gỡ và khác biệt sâu sắc trong chủ thể trữ tình cũng như sắc thái cảm xúc qua bức tranh thiên nhiên</span>.</p>
+
+      <p><span class="c-blue">Trước hết, cả hai bài thơ đều lấy thiên nhiên làm điểm tựa để bộc lộ tâm thế và cảm xúc của chủ thể trữ tình bằng thủ pháp tả cảnh ngụ tình.</span> <span class="c-green">Dù ra đời ở hai thời đại cách xa nhau, cả Liễu Tông Nguyên và Hồ Chí Minh đều không tách rời ngoại cảnh khỏi tâm hồn chủ thể trữ tình mà gửi gắm cái nhìn, nhịp cảm xúc của mình vào từng đường nét cảnh vật.</span> <span class="c-purple">Điều này hiện lên rõ nét qua hình ảnh “Nghìn non mất bóng chim bay” trong <em>Giang tuyết</em> và “Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không” trong <em>Mộ</em>.</span></p>
+
+      <p><span class="c-blue">Tuy nhiên, soi sâu vào chủ thể trữ tình và sắc thái cảm xúc, mỗi bài thơ lại mở ra một thế giới tinh thần và phong cách riêng biệt.</span> <span class="c-green">Nếu <em>Giang tuyết</em> khép lại trong không gian vắng lặng, tĩnh tại với chủ thể trữ tình cô độc, ẩn dật thanh cao, thì <em>Mộ</em> lại vận động từ chiều tối sang đêm khuya với chủ thể trữ tình ung dung, chủ động, hướng tới nhịp sống lao động và ánh sáng ấm áp.</span> <span class="c-purple">Trong khi <em>Giang tuyết</em> khắc họa sự vắng vẻ, cô tịch qua “Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài”, thì <em>Mộ</em> lại mở ra hơi ấm đời sống qua “Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng”.</span> <span class="c-green">Sự khác biệt ấy xuất phát từ hoàn cảnh sáng tác, quan niệm thẩm mĩ và phong cách nghệ thuật của hai tác giả: một Liễu Tông Nguyên bị biếm ở Vĩnh Châu với phong vị cổ điển thanh cao, cô tịch và một Hồ Chí Minh trên đường chuyển lao với tinh thần hiện đại, nhân văn, lạc quan.</span></p>
+
+      <p><span class="c-red">Tóm lại, đối chiếu hai bài thơ ở khía cạnh chủ thể trữ tình và sắc thái cảm xúc qua thiên nhiên càng làm nổi bật cả sự đồng điệu ở thủ pháp tả cảnh ngụ tình lẫn vẻ đẹp riêng biệt của Liễu Tông Nguyên và Hồ Chí Minh.</span> <span class="c-yellow">Nhờ đó, hai bài thơ bổ sung cho nhau, giúp người đọc thêm trân trọng bản sắc từng thời đại và sức sống trường tồn của thi ca phương Đông.</span></p>
+
+      <div class="source-cite">(Tài liệu tham khảo Ngữ văn 12 – SGK Chân trời sáng tạo, tr. 20–21)</div>
+
+      <div class="reveal-item is-hidden card success" style="margin-top:10px; margin-bottom:0;">
+        <h3>Giáo án hướng dẫn giảng dạy (Cách đối chiếu mở rộng)</h3>
+        <p class="text-justify" style="margin:0;"><strong>1. Mục tiêu:</strong> Rèn kĩ năng mở đầu tự nhiên, đối chiếu đan xen trong cùng một khía cạnh, lí giải nguyên nhân và nêu giá trị bổ sung.<br>
+        <strong>2. Thao tác trên lớp:</strong> GV tổ chức thảo luận cặp đôi so sánh cách lập luận ở Slide 15 và Slide 16: chỉ ra điểm giống nhau về cấu trúc 3 phần &amp; 2 chiều (tương đồng – khác biệt – lí giải – giá trị bổ sung), đồng thời hướng dẫn HS chọn một cách viết phù hợp với văn phong cá nhân khi luyện tập.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: MẪU MỞ BÀI TRỰC TIẾP CÓ CHÚ THÍCH NGOẶC ĐƠN & BÀI MẪU 1 KHÍA CẠNH SÁNG TẠO -->
+  <section class="slide" data-title="17. Mẫu mở bài ngoặc đơn &amp; Bài mẫu 1 khía cạnh sáng tạo">
+    <div class="slide-header">
+      <h2 class="slide-title">Mẫu mở bài trực tiếp (chú thích ngoặc đơn) &amp; Bài mẫu 1 khía cạnh sáng tạo</h2>
+      <span class="tag">Mẫu điền trực tiếp • Sáng tạo 1 khía cạnh</span>
+    </div>
+
+    <div class="card accent">
+      <h3>1. Mẫu mở bài trực tiếp có chú thích ngoặc đơn (dùng cho đề tương tự)</h3>
+      <p class="text-justify" style="margin:0 0 8px 0;">
+        Bài viết này so sánh, đánh giá <strong>(nêu rõ 1 khía cạnh trọng tâm cần so sánh, ví dụ: chủ thể trữ tình và sắc thái cảm xúc / nhãn tự / hình ảnh thiên nhiên)</strong> trong hai tác phẩm/đoạn thơ <strong>(tên tác phẩm hoặc đoạn thơ 1)</strong> của <strong>(tên tác giả 1)</strong> và <strong>(tên tác phẩm hoặc đoạn thơ 2)</strong> của <strong>(tên tác giả 2)</strong> nhằm làm rõ điểm tương đồng, khác biệt <strong>(hoặc: nét gặp gỡ và sắc thái riêng)</strong> cùng giá trị bổ sung giữa hai sáng tác.
+      </p>
+      <div class="reveal-item is-hidden review-note">
+        <strong>Lưu ý khi điền:</strong> Xác định đúng 1 khía cạnh trọng tâm ngay từ câu mở bài để toàn bộ các luận điểm, lí lẽ và dẫn chứng ở thân bài tập trung làm sáng tỏ đúng trục đối chiếu.
+      </div>
+    </div>
+
+    <div class="reveal-item is-hidden legend-bar">
+      <button class="btn btn-outline" onclick="toggleArgColors('creativeAspectArg')">🎨 Bật/Tắt màu</button>
+      <span class="badge-bold">Tên TG – TP: In đậm</span>
+      <span class="badge-red">Mở – Kết / Khẳng định: Đỏ</span>
+      <span class="badge-blue">Luận điểm: Xanh dương</span>
+      <span class="badge-green">Lí lẽ: Xanh lá</span>
+      <span class="badge-purple">Dẫn chứng: Tím</span>
+      <span class="badge-yellow">Giá trị bổ sung: Vàng</span>
+    </div>
+
+    <div class="reveal-item is-hidden essay-box arg-text color-active" id="creativeAspectArg">
+      <h3 style="margin:0 0 8px 0; color:#1e3a8a;">2. Bài viết mẫu dạng 1 khía cạnh thơ (Cách sáng tạo – <em>Giang tuyết</em> &amp; <em>Mộ</em>)</h3>
+      <p>Thơ ca giống như tấm gương tâm hồn, nơi mỗi thi sĩ soi chiếu những rung động sâu kín nhất của mình vào thế giới nghệ thuật qua bức tranh thiên nhiên và tâm thế sống. Đặt hai bài thơ <span class="c-tp-bold">Giang tuyết</span> của <span class="c-tp-bold">Liễu Tông Nguyên</span> và <span class="c-tp-bold">Mộ</span> của <span class="c-tp-bold">Hồ Chí Minh</span> bên nhau, ta có thể nhận ra <span class="c-red">sự gặp gỡ và khác biệt sâu sắc trong chủ thể trữ tình cũng như sắc thái cảm xúc qua bức tranh thiên nhiên</span>.</p>
+
+      <p><span class="c-blue">Trước hết, cả hai bài thơ đều lấy thiên nhiên làm điểm tựa để mở ra tâm thế và cảm xúc của chủ thể trữ tình.</span> <span class="c-green">Ở <em>Giang tuyết</em>, bức tranh sông núi tuyết phủ vắng lặng là nơi bộc lộ nỗi cô độc và tâm thế ẩn dật; còn ở <em>Mộ</em>, khung cảnh núi rừng buổi chiều tà đến đêm tối lại là nơi thể hiện tâm thế ung dung, lạc quan, hướng về nhịp sống đời thường.</span></p>
+
+      <p><span class="c-blue">Trong <em>Giang tuyết</em>, chủ thể trữ tình hiện lên với nỗi cô độc tuyệt đối và tâm thế ẩn dật thanh cao qua bức tranh thiên nhiên tĩnh lạnh.</span> <span class="c-green">Nhà thơ mượn sự vắng bóng chim bay, dấu chân người và hình ảnh ông thuyền chài cô đơn để gửi gắm vẻ đẹp cổ điển thanh cao, khép kín trong thể ngũ ngôn tứ tuyệt cô đọng.</span> <span class="c-purple">Dẫn chứng tiêu biểu là “Nghìn non mất bóng chim bay / Muôn con đường tắt dấu giày tuyệt không / Kìa ai câu tuyết bên sông / Áo tơi, nón lá, một ông thuyền chài”.</span></p>
+
+      <p><span class="c-blue">Khác với vẻ tĩnh lặng, cô tịch ấy, <em>Mộ</em> khắc họa chủ thể trữ tình với tâm thế ung dung, chủ động và niềm lạc quan hướng về ánh sáng qua nhịp vận động của thiên nhiên và đời sống.</span> <span class="c-green">Từ cánh chim mỏi, chòm mây trôi nhẹ nhàng đến hình ảnh người lao động xay ngô bên lò than rực hồng, bài thơ kết hợp hài hòa phong vị cổ điển với tinh thần hiện đại, nhân văn.</span> <span class="c-purple">Dẫn chứng tiêu biểu là “Chim mỏi về rừng tìm chốn ngủ / Chòm mây trôi nhẹ giữa tầng không” và “Cô em xóm núi xay ngô tối / Xay hết, lò than đã rực hồng”.</span></p>
+
+      <p><span class="c-blue">Đặt hai bài thơ trên cùng một trục đối chiếu, điểm gặp gỡ là cùng vận dụng nghệ thuật tả cảnh ngụ tình qua thiên nhiên, còn khác biệt ở chủ thể trữ tình và sắc thái cảm xúc.</span> <span class="c-green">Sự tương đồng và khác biệt ấy bắt nguồn từ bối cảnh lịch sử – văn hóa cũng như hoàn cảnh, tâm thế và phong cách sáng tác riêng: Liễu Tông Nguyên bị biếm ở Vĩnh Châu mang vẻ đẹp cổ điển thanh cao, cô tịch; Hồ Chí Minh trên đường chuyển lao mang tâm thế ung dung, lạc quan, hướng về ánh sáng.</span> <span class="c-yellow">Nhờ vậy, hai bài thơ bổ sung cho nhau: một bên làm sâu thêm chiều kích cổ điển thanh cao, một bên làm rạng rỡ tinh thần hiện đại, nhân văn và sức sống bền bỉ của thi ca phương Đông.</span></p>
+
+      <p><span class="c-red">Tóm lại, đối chiếu <em>Giang tuyết</em> và <em>Mộ</em> ở khía cạnh chủ thể trữ tình và sắc thái cảm xúc qua thiên nhiên giúp người đọc thấy rõ cả sự đồng điệu sâu xa lẫn bản sắc độc đáo của Liễu Tông Nguyên và Hồ Chí Minh, khẳng định sức sống trường tồn của thi ca phương Đông.</span></p>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: BẢNG KIỂM BỔ SUNG – ĐÁNH GIÁ DẠNG 1 KHÍA CẠNH & QUY TRÌNH VIẾT -->
+  <section class="slide" data-title="18. Bảng kiểm bổ sung (1 khía cạnh &amp; Quy trình viết)">
+    <div class="slide-header">
+      <h2 class="slide-title">Bảng kiểm bổ sung: Dạng 1 khía cạnh &amp; Quy trình viết</h2>
+      <span class="tag">Tự chấm • Chấm chéo • Rà soát chuyên sâu</span>
+    </div>
+
+    <div class="card accent">
+      <h3>Bảng kiểm chuyên sâu cho dạng đề so sánh ở một khía cạnh thơ</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70%;">Tiêu chí kiểm tra dạng 1 khía cạnh</th>
+            <th style="width:15%;">Tự chấm</th>
+            <th style="width:15%;">Chấm chéo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mở bài nêu chính xác tên tác giả, tác phẩm và khoanh vùng đúng <strong>1 khía cạnh trọng tâm</strong> cần so sánh, đánh giá.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Các luận điểm, lí lẽ và câu thơ trích dẫn đều bám chặt khía cạnh đã chọn, không lan man sang các yếu tố ngoài phạm vi đề.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Đối chiếu rõ điểm gặp gỡ và nét riêng ở khía cạnh đó; lí giải nguyên nhân (hoàn cảnh, phong cách) và nêu giá trị bổ sung.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card success" style="margin-bottom:0;">
+      <h3>Bảng kiểm rà soát 4 bước viết &amp; kĩ năng diễn đạt trên lớp</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70%;">Tiêu chí kiểm tra quy trình &amp; diễn đạt</th>
+            <th style="width:15%;">Tự chấm</th>
+            <th style="width:15%;">Chấm chéo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dàn ý cân đối 3 phần Mở – Thân – Kết; dung lượng bài viết sát mức khoảng 600 chữ; có câu luận điểm rõ ràng.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Sử dụng linh hoạt từ ngữ, mẫu câu đối chiếu và liên kết mạch lạc (<em>Cụ thể là, Chẳng hạn, Trong khi... thì..., Vì vậy, Nhờ đó, Tóm lại</em>...).</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+          <tr>
+            <td>Trích dẫn thơ chuẩn xác, thái độ khách quan – tôn trọng sáng tạo từng nhà thơ, không mắc lỗi chính tả, ngữ pháp hay dấu câu.</td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+            <td class="text-center"><input type="checkbox" class="chk-box"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottombar">
+  <div id="stepIndicator">Nhấn → hoặc "Tiếp theo" để mở từng phần / gợi ý</div>
+  <div id="slideCounter">Trang 1 / 18</div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slideSelect = document.getElementById('slideSelect');
+  const progressBar = document.getElementById('progressBar');
+  const slideCounter = document.getElementById('slideCounter');
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentIdx = 0;
+  let fontScale = 1;
+
+  let remainingSeconds = 300;
+  let timerInterval = null;
+
+  slides.forEach((s, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = s.dataset.title || `Trang ${i + 1}`;
+    slideSelect.appendChild(opt);
+  });
+
+  function updateStepStatus() {
+    const items = slides[currentIdx].querySelectorAll('.reveal-item');
+    if (!items.length) {
+      stepIndicator.textContent = 'Nhấn → để mở phần tiếp; nhấn P hoặc PageUp để chuyển trang';
+      return;
+    }
+    const total = items.length;
+    const shown = total - slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').length;
+    stepIndicator.textContent = `Đã mở ${shown}/${total} phần • Nhấn → hoặc "Tiếp theo" để mở tiếp`;
+  }
+
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+    slideSelect.value = currentIdx;
+    slideCounter.textContent = `Trang ${currentIdx + 1} / ${slides.length}`;
+    progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+    updateStepStatus();
+  }
+
+  function goToSlide(idx) {
+    currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    updateSlide();
+  }
+  function nextSlide() { goToSlide(currentIdx + 1); }
+  function prevSlide() { goToSlide(currentIdx - 1); }
+
+  function revealNext() {
+    const nextHidden = slides[currentIdx].querySelector('.reveal-item.is-hidden');
+    if (nextHidden) {
+      nextHidden.classList.remove('is-hidden');
+      nextHidden.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      updateStepStatus();
+    } else if (currentIdx < slides.length - 1) {
+      nextSlide();
+    }
+  }
+
+  function revealAll() {
+    slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').forEach(el => el.classList.remove('is-hidden'));
+    updateStepStatus();
+  }
+
+  function resetCurrentSlide() {
+    slides[currentIdx].querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-hidden'));
+    updateStepStatus();
+  }
+
+  function changeFont(delta) {
+    fontScale = Math.min(1.45, Math.max(0.8, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  function toggleArgColors(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('color-active');
+  }
+
+  function calcRubric() {
+    const groups = ['r_c1', 'r_c2', 'r_c3a', 'r_c3b', 'r_c3c', 'r_c4', 'r_c5'];
+    let total = 0;
+    groups.forEach(name => {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      if (checked) total += parseFloat(checked.value);
+    });
+    const el = document.getElementById('rubricTotalScore');
+    if (el) el.textContent = `Tổng điểm Rubric: ${total.toFixed(2).replace('.', ',')} / 4,00 điểm`;
+  }
+
+  function resetRubric() {
+    document.querySelectorAll('#rubricTable input[type="radio"]').forEach(r => r.checked = false);
+    calcRubric();
+  }
+
+  function checkWarmup(btn, isCorrect) {
+    const fb = document.getElementById('warmupFb');
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#047857';
+      fb.textContent = '✅ Chính xác! So sánh thơ cần làm rõ điểm gặp gỡ và nét riêng về cảm hứng, hình tượng, thi pháp, lí giải nguyên nhân và giá trị bổ sung.';
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#b91c1c';
+      fb.textContent = '❌ Chưa chính xác, hãy chọn lại phương án đúng nhất.';
+    }
+  }
+
+  function saveAndCopyPoemGC() {
+    const nameClass = document.getElementById('pStuNameClass').value.trim();
+    const gcLink = document.getElementById('pGcLink').value.trim();
+    const essay = document.getElementById('pPersonalEssay').value.trim();
+    const statusEl = document.getElementById('pGcSubmitStatus');
+
+    if (!essay) {
+      statusEl.style.color = '#b91c1c';
+      statusEl.textContent = 'Vui lòng nhập nội dung bài làm trước khi lưu và sao chép.';
+      return;
+    }
+
+    const payload = { nameClass, gcLink, essay, updatedAt: new Date().toLocaleString('vi-VN') };
+    localStorage.setItem('nv12_poem_gc_submission', JSON.stringify(payload));
+
+    const copyText = `${nameClass ? 'Học sinh / Lớp: ' + nameClass + '\n' : ''}${gcLink ? 'Link Google Classroom: ' + gcLink + '\n' : ''}\n${essay}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyText).catch(() => {});
+    }
+    statusEl.style.color = '#047857';
+    statusEl.textContent = 'Đã lưu nháp trên trình duyệt và sao chép nội dung. Bạn hãy dán vào nhiệm vụ trên Google Classroom để nộp.';
+  }
+
+  function markSubmittedPoemGC() {
+    const nameClass = document.getElementById('pStuNameClass').value.trim();
+    const essay = document.getElementById('pPersonalEssay').value.trim();
+    const statusEl = document.getElementById('pGcSubmitStatus');
+    if (!essay) {
+      statusEl.style.color = '#b91c1c';
+      statusEl.textContent = 'Hãy hoàn thành bài làm cá nhân trước khi xác nhận nộp trên Google Classroom.';
+      return;
+    }
+    statusEl.style.color = '#047857';
+    statusEl.textContent = `Đã ghi nhận xác nhận nộp bài trên Google Classroom${nameClass ? ' cho ' + nameClass : ''} (${new Date().toLocaleTimeString('vi-VN')}).`;
+  }
+
+  function renderTimer() {
+    const el = document.getElementById('timerDisplay');
+    if (!el) return;
+    const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+    const secs = Math.max(0, remainingSeconds) % 60;
+    el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    el.classList.remove('warning', 'danger');
+    if (remainingSeconds <= 15 && remainingSeconds > 0) el.classList.add('danger');
+    else if (remainingSeconds <= 60 && remainingSeconds > 0) el.classList.add('warning');
+  }
+
+  function setTimer(sec) {
+    pauseTimer();
+    remainingSeconds = sec;
+    renderTimer();
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    if (remainingSeconds <= 0) remainingSeconds = 300;
+    timerInterval = setInterval(() => {
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+        renderTimer();
+      } else {
+        pauseTimer();
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function resetTimer() {
+    pauseTimer();
+    remainingSeconds = 300;
+    renderTimer();
+  }
+
+  window.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); revealNext(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'p' || e.key === 'P' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+  });
+
+  (function init() {
+    updateSlide();
+    renderTimer();
+    try {
+      const saved = JSON.parse(localStorage.getItem('nv12_poem_gc_submission') || 'null');
+      if (saved) {
+        if (saved.nameClass) document.getElementById('pStuNameClass').value = saved.nameClass;
+        if (saved.gcLink) document.getElementById('pGcLink').value = saved.gcLink;
+        if (saved.essay) document.getElementById('pPersonalEssay').value = saved.essay;
+      }
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ngữ văn 12 (KNTT) – Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (Hoài bão, ước mơ)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --success: #047857;
+      --purple: #6d28d9;
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --body-fs: 22px;
+      --ui-fs: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      font-size: var(--ui-fs);
+    }
+    button, select, input, textarea, label { touch-action: manipulation; }
+    .slide button, .slide select, .slide input, .slide textarea, .slide label { font-size: var(--body-fs); }
+
+    .student-quickbar {
+      display: none;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 5px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+    body.student-mode .student-quickbar { display: flex; }
+    .sq-btn {
+      white-space: nowrap;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+      z-index: 20;
+      font-size: 13.5px;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topbar .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .topbar .btn:hover { background: #475569; }
+    .topbar .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .topbar .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    select.slide-select {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      max-width: 360px;
+    }
+    .progress-wrap { height: 3px; background: #334155; width: 100%; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-warn { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .stage {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1360px;
+      height: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      padding: 16px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: var(--body-fs);
+      line-height: 1.48;
+      text-align: justify;
+      animation: fadeIn 0.2s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-mini-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: calc(var(--body-fs) * 1.15);
+      color: var(--primary);
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .method-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .method-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .timer-inline { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; }
+    .timer-inline .btn { padding: 4px 10px; font-size: 16px; }
+    .timer-val { font-family: monospace; font-weight: 800; color: #b91c1c; min-width: 72px; text-align: center; }
+
+    .prompt-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .reveal-item { transition: opacity 0.25s ease; }
+    .reveal-item.is-hidden { display: none; }
+    body.student-mode .reveal-item.is-hidden.allow-student { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .card.accent { border-left-color: var(--accent); background: #fffbeb; }
+    .card.success { border-left-color: var(--success); background: #ecfdf5; }
+    .card.purple { border-left-color: var(--purple); background: #f5f3ff; }
+    .card h3 { margin: 0 0 8px 0; font-size: calc(var(--body-fs) * 1.02); font-weight: 800; color: var(--primary); text-align: left; }
+    .card.accent h3 { color: var(--accent); }
+    .card.success h3 { color: var(--success); }
+    .card.purple h3 { color: var(--purple); }
+    .card p, .card li { text-align: justify; }
+
+    /* Quy ước màu hệ thống lập luận theo yêu cầu GV:
+       - Vấn đề nghị luận: Màu đỏ
+       - Tên tác giả, tác phẩm: In đậm
+       - Luận điểm: Màu xanh dương
+       - Lí lẽ: Màu xanh lá
+       - Dẫn chứng: Màu tím
+       - Phân tích rõ lí lẽ và bằng chứng: Màu đen
+       - Từ nối / Thao tác: Màu nâu cam */
+    .c-vd, .c-red-bold { color: #dc2626; font-weight: 700; }
+    .c-tgtp { font-weight: 800; color: #0f172a; }
+    .c-ld { color: #1d4ed8; font-weight: 700; }
+    .c-ll { color: #047857; font-weight: 600; }
+    .c-dc { color: #6d28d9; font-weight: 600; }
+    .c-pt { color: #000000; font-weight: 400; }
+    .c-other { color: #b45309; font-weight: 600; }
+
+    .no-color .c-vd,
+    .no-color .c-red-bold,
+    .no-color .c-ld,
+    .no-color .c-ll,
+    .no-color .c-dc,
+    .no-color .c-pt,
+    .no-color .c-other {
+      color: inherit;
+      font-weight: inherit;
+    }
+    .no-color .c-tgtp {
+      color: inherit;
+      font-weight: 800;
+    }
+
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .legend-chip { font-size: 15.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; }
+
+    /* Cover */
+    .cover-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .cover-org { font-weight: 800; color: var(--primary); text-align: center; }
+    .cover-main h1 { font-family: 'Merriweather', Georgia, serif; font-size: calc(var(--body-fs) * 1.28); color: var(--primary); margin: 12px 0; line-height: 1.3; text-align: center; }
+    .cover-sub { color: var(--accent); font-weight: 700; text-align: center; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: calc(var(--body-fs) * 0.88);
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      text-align: center;
+      border: 1px solid #94a3b8;
+    }
+    table.data-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      text-align: justify;
+    }
+
+    /* Pair layout cho ngữ liệu tham khảo song song với Thảo luận & Phân tích, nhận xét */
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .pair-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .excerpt-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: justify;
+      line-height: 1.5;
+    }
+    .excerpt-card p { margin-bottom: 8px; text-indent: 1.4em; text-align: justify; }
+    .excerpt-card p:last-child { margin-bottom: 0; }
+
+    .comment-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+      line-height: 1.48;
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comment-card p { text-align: justify; margin-bottom: 6px; }
+
+    .q4-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+    .q4-box-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+    .q4-box textarea {
+      min-height: 64px;
+      font-size: 17px;
+      padding: 6px 9px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .q4-box label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      display: block;
+      text-align: left;
+    }
+
+    .grp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .grp-tab { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 11px; font-size: 17px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .grp-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grp-pane { display: none; }
+    .grp-pane.active { display: block; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      margin-top: 4px;
+      background: #fff;
+      color: var(--text);
+      text-align: justify;
+    }
+    textarea { min-height: 108px; resize: vertical; line-height: 1.48; }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: justify;
+      padding: 9px 13px;
+      margin: 6px 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .essay-box {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: justify;
+      line-height: 1.56;
+    }
+    .essay-box p { text-indent: 1.5em; margin-bottom: 10px; text-align: justify; }
+
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f766e; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 15px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 999; display: none; max-width: 92vw; text-align: center; }
+
+    .bottombar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom, 0px)) 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .pair-row { grid-template-columns: 1fr !important; }
+      .slide { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      .hide-mobile { display: none !important; }
+    }
+  </style>
+
+  <style>
+    :root { --body-fs: 25px; }
+    .slide {
+      font-size: var(--body-fs);
+      line-height: 1.56;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+    .slide p, .slide li, .card p, .card li, .req-list li div,
+    .framed-table td, .formula-table td, .quote-box li, .sample-item,
+    .parallel-col {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+    .slide-title { font-size: 1.32em; }
+    .card h3 { font-size: 1.06em; text-align: left; }
+    table { font-size: 0.9em; }
+    .excerpt-card, .comment-card { font-size: 0.94em; }
+
+    /* Thanh trích dẫn lại đề bài trên các slide III. Thực hành viết */
+    .prompt-ref-strip {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-left: 6px solid #dc2626;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88em;
+      line-height: 1.45;
+      color: #1e293b;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+    .prompt-ref-strip strong { color: #9a3412; }
+
+    /* Trang bìa lung linh - Tông màu Bình minh Khát vọng */
+    .cover-box.luminous-cover {
+      background:
+        radial-gradient(circle at 16% 18%, rgba(251, 146, 60, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 86% 82%, rgba(45, 212, 191, 0.26) 0%, transparent 46%),
+        linear-gradient(135deg, #1e1b4b 0%, #3730a3 34%, #0f766e 72%, #064e3b 100%);
+      border: 2px solid rgba(253, 224, 71, 0.58);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.45), inset 0 0 42px rgba(255,255,255,0.08);
+      color: #f8fafc;
+    }
+    .luminous-cover .cover-org { color: #e0f2fe; letter-spacing: 0.04em; }
+    .luminous-cover .cover-org span { color: #fde047 !important; text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35); }
+    .luminous-cover .tag {
+      background: linear-gradient(90deg, rgba(253,224,71,0.22), rgba(45,212,191,0.25));
+      color: #fef08a; border: 1px solid rgba(253, 224, 71, 0.55);
+    }
+    .luminous-cover .cover-main h1 { color: #ffffff; text-shadow: 0 4px 20px rgba(15, 23, 42, 0.55); font-size: 1.78em; }
+    .luminous-cover .cover-sub { color: #99f6e4; font-weight: 600; }
+    .luminous-cover .cover-meta {
+      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(253, 224, 71, 0.48); color: #f8fafc;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+    }
+    .luminous-cover .cover-meta strong { color: #fde047; }
+
+    /* Slide I. Yêu cầu */
+    .req-block { margin-bottom: 20px; padding: 2px 4px; }
+    .req-block h3 { margin: 0 0 12px 0; color: var(--primary); font-size: 1.08em; font-weight: 800; text-align: left; }
+    .req-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .req-list li {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px;
+      background: #f8fafc; border-radius: 10px; border-left: 5px solid #2563eb;
+    }
+    .req-num {
+      flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+      background: #1e3a8a; color: #fff; font-weight: 800; font-size: 0.82em;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    .criteria-split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 10px; }
+    @media (max-width: 900px) { .criteria-split { grid-template-columns: 1fr; } }
+    .framed-table { width: 100%; border-collapse: collapse; border: 2px solid #64748b; background: #fff; }
+    .framed-table th, .framed-table td { border: 1.5px solid #94a3b8; padding: 8px 11px; vertical-align: top; }
+    .framed-table.th-blue th { background: #1e3a8a; color: #fff; text-align: center; font-weight: 800; }
+    .framed-table.th-green th { background: #047857; color: #fff; text-align: center; font-weight: 800; }
+
+    /* Slide 10: 2 bảng công thức song song có kẻ khung rõ + nút tắt mở */
+    .formula-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .formula-grid.single-col { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-panel {
+      border: 2.5px solid #475569; border-radius: 12px; background: #fff; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .formula-panel.is-collapsed .formula-body { display: none; }
+    .formula-panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 14px; font-weight: 800; color: #fff; cursor: pointer; text-align: left;
+    }
+    .formula-panel-head.head-blue { background: #1e3a8a; }
+    .formula-panel-head.head-green { background: #047857; }
+    .formula-body { padding: 10px; overflow-x: auto; }
+    .formula-table { width: 100%; border-collapse: collapse; font-size: 0.78em; border: 2px solid #475569; }
+    .formula-table th, .formula-table td { border: 1.5px solid #64748b; padding: 7px 9px; vertical-align: top; text-align: justify; }
+    .formula-table thead th { background: #f1f5f9; color: #0f172a; font-weight: 800; text-align: center; }
+
+    /* Slide 11: Gợi ý mẫu 2 dạng (Gián tiếp & Trực tiếp) */
+    .sample-box {
+      border: 2px solid #cbd5e1; border-radius: 12px; background: #ffffff;
+      padding: 14px 18px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    }
+    .sample-item {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a8a;
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; line-height: 1.54;
+    }
+    .sample-item.direct { border-left-color: #047857; background: #f0fdf4; }
+    .w-conn { color: #922B21; font-weight: 800; }
+    .w-slot { color: #1B4F72; font-weight: 800; }
+    .w-quote { color: #1E8449; font-style: italic; font-weight: 600; }
+    .w-evid { color: #5B2C6F; font-weight: 600; }
+    .no-color .w-conn, .no-color .w-slot, .no-color .w-quote, .no-color .w-evid {
+      color: inherit; font-weight: inherit; font-style: inherit;
+    }
+
+    /* Slide 12: Hướng dẫn viết song song 2 cách vào đề bài cụ thể */
+    .parallel-pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px;
+      padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #f8fafc;
+    }
+    @media (max-width: 960px) { .parallel-pair { grid-template-columns: 1fr; } }
+    .parallel-col {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px;
+      font-size: 0.92em; line-height: 1.52;
+    }
+    .parallel-col.col-ind { border-left: 5px solid #1e3a8a; }
+    .parallel-col.col-dir { border-left: 5px solid #047857; }
+    .parallel-badge {
+      display: inline-block; font-size: 0.78em; font-weight: 800; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 6px;
+    }
+    .pb-ind { background: #dbeafe; color: #1e3a8a; }
+    .pb-dir { background: #d1fae5; color: #065f46; }
+
+    /* Slide 13: Canh đều đẹp khu vực HS tự viết */
+    .write-panel {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .write-meta-grid {
+      display: grid; grid-template-columns: 1fr 0.45fr 1.65fr 0.9fr; gap: 12px; align-items: end;
+    }
+    @media (max-width: 980px) { .write-meta-grid { grid-template-columns: 1fr 1fr; } }
+    .write-field label {
+      display: block; font-weight: 800; font-size: 0.84em; margin-bottom: 4px; text-align: left;
+    }
+    .write-field input, .write-field select, .write-field textarea {
+      width: 100%; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 8px 12px;
+      background: #fff; font-family: inherit; font-size: 0.88em; text-align: justify;
+    }
+
+    /* Game Lật mảnh ghép */
+    .game-board { display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; align-items:start; }
+    @media (max-width:980px){ .game-board{ grid-template-columns:1fr; } }
+    .puzzle-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .puzzle-tile {
+      position:relative; min-height:136px; border-radius:14px; border:2px solid #93c5fd;
+      background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 55%,#0ea5e9 100%);
+      color:#fff; padding:14px; cursor:pointer; display:flex; flex-direction:column;
+      justify-content:center; align-items:center; text-align:center; font-weight:700;
+      box-shadow:0 8px 18px rgba(37,99,235,0.22); transition:transform .18s, box-shadow .18s;
+    }
+    .puzzle-tile:hover { transform:translateY(-2px); box-shadow:0 12px 22px rgba(37,99,235,0.3); }
+    .puzzle-tile.opened {
+      background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);
+      color:#065f46; border-color:#10b981; box-shadow:none;
+    }
+    .puzzle-tile.active-tile { outline:3px solid #f59e0b; outline-offset:2px; }
+    .tile-num { font-size:1.25em; font-weight:900; margin-bottom:4px; }
+    .score-strip { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+    .team-chip {
+      background:#f8fafc; border:1.5px solid var(--border); border-radius:10px;
+      padding:6px 10px; display:flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700;
+    }
+    .team-chip button { padding:2px 7px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:800; }
+    .secret-reveal {
+      margin-top:10px; padding:12px 14px; border-radius:12px; background:#fffbeb;
+      border:2px dashed #f59e0b; color:#92400e; font-weight:700; text-align:center; display:none;
+    }
+    .quote-box {
+      background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid #1d4ed8;
+      border-radius:10px; padding:10px 14px; font-size:0.88em; line-height:1.5;
+    }
+    .rubric-radio { transform: scale(1.25); cursor: pointer; }
+  </style>
+
+</head>
+<body>
+  <div id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="student-quickbar" aria-label="Đi nhanh tới trang">
+    <button type="button" class="sq-btn" onclick="goToSlide(0)">1. Bìa</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(1)">2. Khởi động</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(2)">3. I. Yêu cầu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(3)">4. II. Ngữ liệu (1)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(4)">5. II. Ngữ liệu (2)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(5)">6. II. Tóm tắt &amp; KN</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(6)">7. III. Quy trình</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(7)">8. III. Đề bài</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(8)">9. III. Thảo luận 4 Tổ</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(9)">10. III. Công thức</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(10)">11. III. Gợi ý mẫu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(11)">12. III. Hướng dẫn 2 cách</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(12)">13. III. Tự viết bài</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(13)">14. IV. Bảng kiểm</button>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-group">
+      <button class="btn" onclick="prevSlide()">◀ Trước</button>
+      <select id="slideSelect" class="slide-select" onchange="goToSlide(Number(this.value))" aria-label="Chọn trang"></select>
+      <button class="btn" onclick="nextSlide()">Sau ▶</button>
+      <button class="btn btn-primary" onclick="revealNext()">→</button>
+      <button id="btnStudentMode" class="btn" onclick="toggleStudentMode()">Chế độ HS</button>
+      <button class="btn btn-success hide-mobile" onclick="revealAll()">👁 Hiện tất cả</button>
+    </div>
+    <div class="topbar-group hide-mobile">
+      <button class="btn" onclick="changeFont(-0.08)">A-</button>
+      <button class="btn" onclick="changeFont(0.08)">A+</button>
+      <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+      <button class="btn btn-primary" onclick="downloadHtml()">⬇ Tải về</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <!-- SLIDE 1: TRANG BÌA LUNG LINH -->
+    <section class="slide active" data-title="1. Trang bìa bài giảng">
+      <div class="cover-box luminous-cover">
+        <div class="cover-org">
+          SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG • TRƯỜNG THPT THẠNH MỸ TÂY<br>
+          <span>NGỮ VĂN 12 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG (BÀI 3)</span>
+        </div>
+        <div class="cover-main">
+          <span class="tag">✨ Kĩ năng Viết • Nghị luận xã hội về tuổi trẻ ✨</span>
+          <h1>VIẾT BÀI VĂN NGHỊ LUẬN VỀ MỘT VẤN ĐỀ LIÊN QUAN ĐẾN TUỔI TRẺ</h1>
+          <div class="cover-sub">(Những hoài bão, ước mơ)</div>
+        </div>
+        <div class="cover-meta">
+          <div><strong>Giáo viên:</strong> Nguyễn Phượng Hằng</div>
+          <div><strong>Đơn vị:</strong> Trường THPT Thạnh Mỹ Tây</div>
+          <div><strong>Môn học:</strong> Ngữ văn 12</div>
+          <div><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: KHỞI ĐỘNG (CÂU HỎI CHỈ XUẤT HIỆN SAU KHI HS CHỌN MẢNH GHÉP) -->
+    <section class="slide" data-title="2. Khởi động – Trò chơi Lật mảnh ghép">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">KHỞI ĐỘNG</h2>
+          <p class="slide-sub">Trò chơi tương tác: <strong>LẬT MẢNH GHÉP BÍ MẬT</strong> – Mở 4 mảnh ghép để khám phá thông điệp chủ đề tuổi trẻ</p>
+        </div>
+        <span class="pill pill-amber">5 phút</span>
+      </div>
+
+      <div class="score-strip">
+        <span style="font-weight:800; color:var(--primary);">🏆 Bảng điểm 4 Tổ:</span>
+        <div class="team-chip">Tổ 1: <span id="sc1">0</span> <button type="button" onclick="addScore(1,1)">+</button><button type="button" onclick="addScore(1,-1)">-</button></div>
+        <div class="team-chip">Tổ 2: <span id="sc2">0</span> <button type="button" onclick="addScore(2,1)">+</button><button type="button" onclick="addScore(2,-1)">-</button></div>
+        <div class="team-chip">Tổ 3: <span id="sc3">0</span> <button type="button" onclick="addScore(3,1)">+</button><button type="button" onclick="addScore(3,-1)">-</button></div>
+        <div class="team-chip">Tổ 4: <span id="sc4">0</span> <button type="button" onclick="addScore(4,1)">+</button><button type="button" onclick="addScore(4,-1)">-</button></div>
+        <button type="button" class="btn btn-sm" onclick="resetGame()" style="margin-left:auto;">↻ Chơi lại</button>
+      </div>
+
+      <div class="game-board">
+        <div>
+          <div class="puzzle-grid">
+            <div id="tile1" class="puzzle-tile" onclick="selectTile(1)">
+              <div class="tile-num">MẢNH GHÉP 1</div>
+              <div>Khởi nguồn ước mơ</div>
+            </div>
+            <div id="tile2" class="puzzle-tile" onclick="selectTile(2)">
+              <div class="tile-num">MẢNH GHÉP 2</div>
+              <div>Sức mạnh tuổi trẻ</div>
+            </div>
+            <div id="tile3" class="puzzle-tile" onclick="selectTile(3)">
+              <div class="tile-num">MẢNH GHÉP 3</div>
+              <div>Thử thách &amp; Mục tiêu</div>
+            </div>
+            <div id="tile4" class="puzzle-tile" onclick="selectTile(4)">
+              <div class="tile-num">MẢNH GHÉP 4</div>
+              <div>Tư duy phản biện</div>
+            </div>
+          </div>
+          <div id="secretPicture" class="secret-reveal">
+            🌟 BỨC TRANH BÍ MẬT ĐÃ MỞ: <strong>“TUỔI TRẺ: DÁM ƯỚC MƠ – BIẾT HÀNH ĐỘNG – PHỤNG SỰ XÃ HỘI”</strong><br>
+            <span style="font-weight:500; color:#475569;">Từ trò chơi khởi động, cô trò mình cùng bước vào bài học: Viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (những hoài bão, ước mơ)!</span>
+          </div>
+        </div>
+
+        <div id="gameWaitBox" class="card" style="border:2px dashed #93c5fd; background:#f8fafc; text-align:center; padding:32px 18px;">
+          <h3 style="color:#1e3a8a; margin-bottom:8px; text-align:center;">🎯 Sẵn sàng lật mảnh ghép!</h3>
+          <p style="margin:0; color:#475569; text-align:center;">Mời đại diện các Tổ chọn một <strong>Mảnh ghép (1 – 4)</strong> ở bên trái.<br>Câu hỏi sẽ xuất hiện ngay sau khi Tổ lựa chọn mảnh ghép.</p>
+        </div>
+
+        <div id="gameQuestionBox" class="card" style="border:2px solid #93c5fd; display:none;">
+          <h3 id="qTitle">Câu hỏi mảnh ghép</h3>
+          <p id="qText" style="font-weight:700; color:#0f172a; margin:8px 0 10px 0;"></p>
+          <div id="qOptions" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="qFeedback" style="margin-top:10px; font-weight:700;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: I. YÊU CẦU (BỎ PILL HOẠT ĐỘNG 2, HIỆN TỪNG Ý KHI NHẤN →) -->
+    <section class="slide" data-title="3. I. Yêu cầu của kiểu bài">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">I. YÊU CẦU</h2>
+          <p class="slide-sub">Yêu cầu đối với bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (SGK KNTT, tr. 80)</p>
+        </div>
+      </div>
+
+      <div class="req-block">
+        <h3>1. Các yêu cầu cốt lõi của kiểu bài</h3>
+        <ul class="req-list">
+          <li class="reveal-item is-hidden allow-student"><span class="req-num">1</span><div><strong>Vấn đề nghị luận:</strong> Nêu được vấn đề có ý nghĩa, liên quan đến những hoài bão, ước mơ của tuổi trẻ để bàn luận.</div></li>
+          <li class="reveal-item is-hidden allow-student"><span class="req-num">2</span><div><strong>Hệ thống lập luận &amp; Thao tác:</strong> Trình bày hệ thống luận điểm hợp lí, chặt chẽ; sử dụng lí lẽ sắc bén, bằng chứng xác đáng; phối hợp hiệu quả các thao tác: <em>chứng minh, bình luận, bác bỏ, giải thích, phân tích, so sánh</em>.</div></li>
+          <li class="reveal-item is-hidden allow-student"><span class="req-num">3</span><div><strong>Tư duy phản biện:</strong> Nêu và phản bác được ý kiến trái chiều có thể có về vấn đề được bàn luận nhằm củng cố quan điểm của người viết.</div></li>
+          <li class="reveal-item is-hidden allow-student"><span class="req-num">4</span><div><strong>Kết bài ấn tượng:</strong> Gây ấn tượng đối với người đọc, thúc giục tuổi trẻ hành động.</div></li>
+        </ul>
+      </div>
+
+      <div class="criteria-split">
+        <div class="reveal-item is-hidden allow-student">
+          <table class="framed-table th-blue">
+            <thead>
+              <tr><th colspan="2">PHẦN A. YẾU TỐ CỐT LÕI CỦA BÀI NGHỊ LUẬN</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="width:36%;"><strong>1. Luận đề</strong></td><td>Vấn đề tư tưởng, quan điểm trung tâm được bàn luận.</td></tr>
+              <tr><td><strong>2. Luận điểm</strong></td><td>Ý kiến khái quát thể hiện quan điểm về từng khía cạnh.</td></tr>
+              <tr><td><strong>3. Lí lẽ</strong></td><td>Lập luận, suy luận logic giải thích, làm sáng tỏ luận điểm.</td></tr>
+              <tr><td><strong>4. Bằng chứng</strong></td><td>Sự việc, số liệu, nhân vật xác thực từ thực tiễn, sách báo.</td></tr>
+              <tr><td><strong>5. Quan điểm riêng</strong></td><td>Thái độ, chính kiến rõ ràng từ tâm thế người trẻ.</td></tr>
+              <tr><td><strong>6. Liên kết lập luận</strong></td><td>Mối quan hệ chặt chẽ, mạch lạc giữa các phần.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal-item is-hidden allow-student">
+          <table class="framed-table th-green">
+            <thead>
+              <tr><th colspan="2">PHẦN B. 6 THAO TÁC LẬP LUẬN PHỐI HỢP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="width:36%;"><strong>1. Giải thích</strong></td><td>Cắt nghĩa từ ngữ, khái niệm làm rõ bản chất vấn đề.</td></tr>
+              <tr><td><strong>2. Phân tích</strong></td><td>Chia tách các khía cạnh (vai trò, biểu hiện, điều kiện...).</td></tr>
+              <tr><td><strong>3. Chứng minh</strong></td><td>Đưa bằng chứng thực tiễn, số liệu, danh ngôn tin cậy.</td></tr>
+              <tr><td><strong>4. Bác bỏ</strong></td><td>Phản bác quan niệm phiến diện, lệch lạc trái chiều.</td></tr>
+              <tr><td><strong>5. So sánh</strong></td><td>Đối chiếu các thái cực, góc nhìn để làm nổi bật chân lí.</td></tr>
+              <tr><td><strong>6. Bình luận</strong></td><td>Đánh giá ý nghĩa, mở rộng và định hướng hành động.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: II. NGỮ LIỆU THAM KHẢO (PHẦN 1: MỞ BÀI & LUẬN ĐIỂM 1) -->
+    <section class="slide" data-title="4. II. Ngữ liệu tham khảo (Phần 1)">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+          <p class="slide-sub"><em>Giá trị của tuổi trẻ</em> (GS. Nguyễn Lân Dũng, SGK tr. 80–82) • Mở bài &amp; Luận điểm 1</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleColors(this)">🎨 Bật/tắt màu hệ thống lập luận</button>
+      </div>
+
+      <div class="color-legend" style="margin-bottom:10px;">
+        <span class="c-vd">■ Vấn đề nghị luận</span> |
+        <span class="c-tgtp">Tên tác giả, nhân vật, trích dẫn</span> |
+        <span class="c-ld">■ Luận điểm</span> |
+        <span class="c-ll">■ Lí lẽ</span> |
+        <span class="c-dc">■ Dẫn chứng</span> |
+        <span class="c-pt">■ Phân tích lí lẽ &amp; bằng chứng</span> |
+        <span class="c-other">■ Phản biện / Đối sánh</span>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card color-scope">
+          <h3>📖 Trích đoạn 1: Mở bài &amp; Luận điểm 1</h3>
+          <p class="reveal-item is-hidden allow-student"><strong>Mở bài:</strong> “<span class="c-vd">Những người trẻ tuổi là tác nhân lớn nhất của sự thay đổi trong một xã hội.</span> Tuổi trẻ chắc chắn là một trong những khoảng thời gian đẹp nhất trong cuộc đời của mỗi người. <span class="c-other">Bạn tràn đầy năng lượng, ước mơ và có rất nhiều khát vọng. Nhưng cũng có nhiều thách thức đang chờ bạn.</span>”</p>
+          <p class="reveal-item is-hidden allow-student"><strong>Luận điểm 1:</strong> <span class="c-ld">Xây dựng tương lai cho tuổi trẻ.</span></p>
+          <p class="reveal-item is-hidden allow-student"><span class="c-dc"><span class="c-tgtp">Trịnh Xuân Mười</span> (Nghệ An) một mình vào Tây Nguyên lập nghiệp trở thành “vua bơ” với 4 giống bơ quý XM1–XM4; <span class="c-tgtp">Nguyễn Ngọc Bảo Khanh</span> (Hà Nội) chỉ có một cánh tay rưỡi vẫn học giỏi, vẽ, chơi pi-a-nô, viết tự truyện tiếng Anh; <span class="c-tgtp">Lê Thị Thắm</span> (Thanh Hóa) viết bằng chân, tốt nghiệp đại học, dạy tiếng Anh miễn phí cho trẻ em trong làng.</span></p>
+          <p class="reveal-item is-hidden allow-student"><span class="c-ll">Giá trị của tuổi trẻ nằm ở sự chăm chỉ, nỗ lực, dũng cảm; ở sự phấn đấu, sáng tạo, cống hiến. Thanh niên là trụ cột của một xã hội... là xương sống của bất kì quốc gia nào.</span></p>
+          <p class="reveal-item is-hidden allow-student"><span class="c-other">Một số người lớn nghĩ rằng giới trẻ ngày nay là một thế hệ nghiện công nghệ, không muốn làm việc và chỉ tập trung vào việc vui chơi.</span> <span class="c-pt">Và thử thách của các bạn trẻ bắt đầu từ đây: phải làm sao để cho xã hội thấy giá trị và tiềm năng thực sự của tuổi trẻ.</span> [...] <span class="c-dc"><span class="c-tgtp">Franklin D. Roosevelt</span>: “Không phải lúc nào chúng ta cũng có thể xây dựng tương lai cho tuổi trẻ của mình, nhưng chúng ta có thể xây dựng tuổi trẻ cho tương lai”.</span></p>
+        </div>
+
+        <div class="comment-card reveal-item is-hidden allow-student">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 style="margin:0;">👥 Thảo luận nhóm (4 HS / nhóm)</h3>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="tNlP1" style="font-weight:800; color:#b45309; background:#fef3c7; padding:3px 9px; border-radius:8px;">04:00</span>
+              <button type="button" class="btn btn-sm" onclick="startTimer('tNlP1', 240)">▶</button>
+              <button type="button" class="btn btn-sm" onclick="pauseTimer('tNlP1')">⏸</button>
+              <button type="button" class="btn btn-sm" onclick="resetTimer('tNlP1', 240)">↺</button>
+            </div>
+          </div>
+          <ol style="margin:0 0 10px 18px; padding:0;">
+            <li>Xác định vấn đề nghị luận và cách nêu vấn đề ở Mở bài.</li>
+            <li>Tìm các bằng chứng thực tiễn ở Luận điểm 1 và nhận xét trình tự triển khai (<em>thực tiễn trước</em> hay <em>lí lẽ trước</em>?).</li>
+            <li>Chỉ ra ý kiến trái chiều được tác giả nêu và bác bỏ.</li>
+          </ol>
+          <button type="button" class="btn btn-primary btn-sm" onclick="toggleBox('ansNl1')">👁 Hiện gợi ý đáp án</button>
+          <div id="ansNl1" style="display:none; margin-top:10px; padding:10px 12px; background:#eff6ff; border-radius:8px; border-left:4px solid #1d4ed8;">
+            • <strong>Mở bài:</strong> Nêu trực diện vai trò tuổi trẻ trong 4 câu, dùng đại từ <em>“Bạn”</em> đối thoại và đặt thế đối sánh <em>khát vọng ↔ thách thức</em>.<br>
+            • <strong>Luận điểm 1:</strong> Dùng chiến thuật <strong>“Thực tiễn trước, lí lẽ sau”</strong> với 3 tấm gương Việt Nam vượt nghịch cảnh tạo sức thuyết phục tức thì.<br>
+            • <strong>Bác bỏ:</strong> Phản biện định kiến <em>“giới trẻ nghiện công nghệ, chỉ biết vui chơi”</em>, chuyển hóa thành động lực khẳng định mình và chốt bằng danh ngôn <span class="c-tgtp">F. Roosevelt</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: II. NGỮ LIỆU THAM KHẢO (PHẦN 2: LUẬN ĐIỂM 2 & KẾT BÀI) -->
+    <section class="slide" data-title="5. II. Ngữ liệu tham khảo (Phần 2)">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+          <p class="slide-sub"><em>Giá trị của tuổi trẻ</em> (SGK tr. 82–84) • Luận điểm 2 &amp; Kết bài</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleColors(this)">🎨 Bật/tắt màu hệ thống lập luận</button>
+      </div>
+
+      <div class="color-legend" style="margin-bottom:10px;">
+        <span class="c-vd">■ Vấn đề nghị luận</span> |
+        <span class="c-tgtp">Tên tác giả, nhân vật, trích dẫn</span> |
+        <span class="c-ld">■ Luận điểm</span> |
+        <span class="c-ll">■ Lí lẽ</span> |
+        <span class="c-dc">■ Dẫn chứng</span> |
+        <span class="c-pt">■ Phân tích lí lẽ &amp; bằng chứng</span> |
+        <span class="c-other">■ So sánh / Đối chiếu</span>
+      </div>
+
+      <div class="pair-row">
+        <div class="excerpt-card color-scope">
+          <h3>📖 Trích đoạn 2: Luận điểm 2 &amp; Kết bài</h3>
+          <p class="reveal-item is-hidden allow-student"><strong>Luận điểm 2:</strong> <span class="c-ld">Học cách đặt mục tiêu.</span></p>
+          <p class="reveal-item is-hidden allow-student"><span class="c-ll">Công nghệ sẽ là trung tâm của hầu hết các công việc trong tương lai... phần lớn những người trẻ tuổi lạc quan về tác động của công nghệ và đổi mới.</span> <span class="c-dc">Theo khảo sát của <span class="c-tgtp">Diễn đàn Kinh tế Thế giới (WEF)</span>, 78,6% người được hỏi cho rằng công nghệ đang “tạo ra” chứ không phải “phá huỷ” việc làm... Ngày Quốc tế Thanh thiếu niên 2020: “Tuổi trẻ gắn kết hành động toàn cầu”.</span></p>
+          <p class="reveal-item is-hidden allow-student"><span class="c-other">Mối nguy hiểm lớn hơn đối với hầu hết giới trẻ không nằm ở việc đặt mục tiêu quá cao và không đạt được mà là đặt mục tiêu quá thấp và đạt được mục tiêu của mình.</span> <span class="c-pt">Một số người có tài năng nhưng ít tham vọng sẽ dẫn đến lãng phí tiềm năng.</span> <span class="c-dc"><span class="c-tgtp">Socrates</span>: “Cuộc sống không được thử thách không đáng sống đối với một con người”; <span class="c-tgtp">James Dyson</span> mất 5 năm với hơn 5.000 mẫu thử máy hút bụi không túi; <span class="c-tgtp">Michael Jordan</span> vượt qua sự chế giễu để tỏa sáng.</span></p>
+          <p class="reveal-item is-hidden allow-student"><strong>Kết bài:</strong> “<span class="c-vd">Như vậy, tuổi trẻ đồng nghĩa với thay đổi, tiến bộ và tương lai.</span> <span class="c-pt">Suy cho cùng, tuổi trẻ là đối mặt với những thách thức... biến vấn đề thành cơ hội và giải pháp và là động lực của xã hội.</span>”</p>
+        </div>
+
+        <div class="comment-card reveal-item is-hidden allow-student">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 style="margin:0;">👥 Thảo luận nhóm (4 HS / nhóm)</h3>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="tNlP2" style="font-weight:800; color:#b45309; background:#fef3c7; padding:3px 9px; border-radius:8px;">04:00</span>
+              <button type="button" class="btn btn-sm" onclick="startTimer('tNlP2', 240)">▶</button>
+              <button type="button" class="btn btn-sm" onclick="pauseTimer('tNlP2')">⏸</button>
+              <button type="button" class="btn btn-sm" onclick="resetTimer('tNlP2', 240)">↺</button>
+            </div>
+          </div>
+          <ol style="margin:0 0 10px 18px; padding:0;">
+            <li>Nhận xét sự đa dạng của các nguồn bằng chứng trong Luận điểm 2.</li>
+            <li>Phân tích tác dụng của câu văn đối sánh hai cách đặt mục tiêu (quá thấp ↔ quá cao).</li>
+            <li>Đánh giá cách Kết bài hô ứng với Mở bài và điều cần bổ sung khi học sinh viết bài 600 chữ.</li>
+          </ol>
+          <button type="button" class="btn btn-primary btn-sm" onclick="toggleBox('ansNl2')">👁 Hiện gợi ý đáp án</button>
+          <div id="ansNl2" style="display:none; margin-top:10px; padding:10px 12px; background:#ecfdf5; border-radius:8px; border-left:4px solid #047857;">
+            • <strong>Đa dạng bằng chứng:</strong> Kết hợp số liệu quốc tế (WEF 78,6%), sự kiện toàn cầu, triết lí <span class="c-tgtp">Socrates</span> và 2 gương quốc tế (<span class="c-tgtp">James Dyson</span>, <span class="c-tgtp">Michael Jordan</span>).<br>
+            • <strong>Thao tác so sánh:</strong> Vạch rõ nghịch lí “đặt mục tiêu quá thấp và đạt được” gây lãng phí tiềm năng, thúc đẩy người trẻ dám nghĩ lớn.<br>
+            • <strong>Kết bài:</strong> Hô ứng chặt với Mở bài qua 3 từ khóa <em>thay đổi – tiến bộ – tương lai</em>; khi viết bài 600 chữ, HS cần thêm <strong>liên hệ hành động cụ thể của bản thân</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: II. NGỮ LIỆU THAM KHẢO (BỎ PILL TỔNG KẾT PHẦN II, HIỆN TỪNG Ý) -->
+    <section class="slide" data-title="6. II. Tóm tắt lập luận &amp; Kinh nghiệm">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">II. NGỮ LIỆU THAM KHẢO</h2>
+          <p class="slide-sub">Hệ thống lập luận 4 cấp &amp; 4 bài học kinh nghiệm rút ra từ ngữ liệu</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📌 Sơ đồ hệ thống lập luận 4 cấp</h3>
+          <ul style="margin:8px 0 0 18px;">
+            <li class="reveal-item is-hidden allow-student"><span class="c-vd"><strong>Cấp 0 – Luận đề:</strong></span> Giá trị đích thực và sứ mệnh kiến tạo tương lai của tuổi trẻ trong thời đại mới.</li>
+            <li class="reveal-item is-hidden allow-student"><span class="c-ld"><strong>Cấp 1 – Hai luận điểm lớn:</strong></span> (1) Xây dựng tương lai cho tuổi trẻ; (2) Học cách đặt mục tiêu.</li>
+            <li class="reveal-item is-hidden allow-student"><span class="c-ll"><strong>Cấp 2 – Lí lẽ &amp; Phản biện:</strong></span> Khẳng định nội lực cống hiến; bác bỏ định kiến về giới trẻ; đối sánh nghịch lí đặt mục tiêu.</li>
+            <li class="reveal-item is-hidden allow-student"><span class="c-dc"><strong>Cấp 3 – Bằng chứng đa tầng:</strong></span> Gương Việt Nam (Trịnh Xuân Mười, Bảo Khanh, Lê Thị Thắm), số liệu WEF 78,6%, danh ngôn (Roosevelt, Socrates), gương quốc tế (J. Dyson, M. Jordan).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>💡 4 Kinh nghiệm vận dụng vào bài viết</h3>
+          <ul style="margin:8px 0 0 18px;">
+            <li class="reveal-item is-hidden allow-student"><strong>1. Tâm thế người trong cuộc:</strong> Viết bằng tiếng nói, trải nghiệm và khát vọng của chính người trẻ hôm nay.</li>
+            <li class="reveal-item is-hidden allow-student"><strong>2. Phối hợp linh hoạt 6 thao tác:</strong> Giải thích – Phân tích – Chứng minh – Bác bỏ – So sánh – Bình luận.</li>
+            <li class="reveal-item is-hidden allow-student"><strong>3. Bằng chứng xác thực, đa chiều:</strong> Kết hợp gương người thật việc thật trong nước, quốc tế và số liệu tin cậy.</li>
+            <li class="reveal-item is-hidden allow-student"><strong>4. Kết bài hô ứng &amp; thôi thúc:</strong> Khép lại bằng thông điệp hành động cụ thể, giàu sức lan tỏa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: III. THỰC HÀNH VIẾT (BỎ HOẠT ĐỘNG 3; BÊN TRÁI LÍ THUYẾT TỪNG BƯỚC – BÊN PHẢI ÁP DỤNG ĐỀ BÀI) -->
+    <section class="slide" data-title="7. III. Thực hành viết – Quy trình &amp; Áp dụng">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Quy trình 4 bước viết bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (SGK tr. 84–85)</p>
+        </div>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <table class="framed-table th-blue" style="font-size:0.86em;">
+        <thead>
+          <tr>
+            <th style="width:16%;">Các bước</th>
+            <th style="width:42%;">Lí thuyết quy trình viết (SGK tr. 84–85)</th>
+            <th style="width:42%;">Áp dụng trực tiếp vào đề bài thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="reveal-item is-hidden allow-student">
+            <td style="text-align:center;"><strong>Bước 1:<br>Chuẩn bị viết</strong></td>
+            <td>Lựa chọn vấn đề có ý nghĩa, gắn với hoài bão, ước mơ tuổi trẻ; xác định tâm thế người viết; thu thập tư liệu, bằng chứng tin cậy.</td>
+            <td>Xác định tâm thế <strong>người trẻ trong cuộc</strong>; chọn tư liệu uy tín (<span class="c-tgtp">Phạm Minh Tuấn, Hồ Chí Minh, A. Einstein, Nguyễn Phú Trọng</span>; gương <span class="c-tgtp">Lê Thị Thắm, Hoàng Tuấn Anh</span>).</td>
+          </tr>
+          <tr class="reveal-item is-hidden allow-student">
+            <td style="text-align:center;"><strong>Bước 2:<br>Tìm ý &amp; Lập dàn ý</strong></td>
+            <td>Trả lời 3 câu hỏi tìm ý: <em>(1) Giải thích gì? (2) Bình luận, phản biện khía cạnh nào? (3) Định hướng hành động ra sao?</em> rồi sắp xếp vào bố cục 3 phần.</td>
+            <td><strong>Mở bài:</strong> Dẫn lời ca → nêu quan hệ hài hòa. <strong>Thân bài (4 LĐ):</strong> (1) Giải thích 2 vế; (2) Vai trò 2 góc độ + bằng chứng; (3) Bức tranh sáng–tối &amp; bác bỏ vị kỉ/gò ép; (4) Hành động. <strong>Kết bài:</strong> Hô ứng &amp; kêu gọi.</td>
+          </tr>
+          <tr class="reveal-item is-hidden allow-student">
+            <td style="text-align:center;"><strong>Bước 3:<br>Viết bài</strong></td>
+            <td>Triển khai mạch lạc hệ thống luận điểm theo dàn ý; phối hợp 6 thao tác lập luận, kết hợp lí lẽ sắc bén và bằng chứng xác thực.</td>
+            <td>Lựa chọn triển khai theo <strong>Cách 1 (Gián tiếp – Giàu triết lí, trích dẫn)</strong> hoặc <strong>Cách 2 (Trực tiếp – Từ liên kết mạch lạc)</strong> cho đủ dung lượng ~600 chữ.</td>
+          </tr>
+          <tr class="reveal-item is-hidden allow-student">
+            <td style="text-align:center;"><strong>Bước 4:<br>Chỉnh sửa</strong></td>
+            <td>Đọc lại bài viết, đối chiếu bảng kiểm 10 tiêu chí để rà soát nội dung, lập luận, liên kết và diễn đạt.</td>
+            <td>Kiểm tra sự cân đối giữa 2 vế <em>sở thích cá nhân – phụng sự xã hội</em>, tính xác thực của dẫn chứng và câu chốt thúc giục hành động ở Kết bài.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 8: III. THỰC HÀNH VIẾT (BỎ DÒNG CHỮ BÊN PHẢI Ở TRÊN, HIỆN TỪNG Ý) -->
+    <section class="slide" data-title="8. III. Đề bài thực hành &amp; Tư liệu">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Đề bài thực hành trọng tâm &amp; Hệ thống tư liệu, bằng chứng gợi ý</p>
+        </div>
+      </div>
+
+      <div class="card reveal-item is-hidden allow-student" style="border-left:6px solid #dc2626; background:#fff7ed; margin-bottom:14px;">
+        <h3 style="color:#9a3412; margin-bottom:6px;">📝 ĐỀ BÀI THỰC HÀNH TRỌNG TÂM (Khoảng 600 chữ)</h3>
+        <p style="margin:0; font-weight:800; color:#0f172a; font-size:1.06em;">
+          Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+        </p>
+        <p style="margin:6px 0 0 0; font-size:0.86em; color:#475569;">
+          <strong>Đề tài mở rộng (dành cho HS tự chọn khi thực hành ở nhà):</strong> (1) CMCN 4.0 &amp; xu hướng chọn nghề; (2) Nhu cầu thưởng thức âm nhạc, phim ảnh của giới trẻ; (3) Ý thức về giới của bạn trẻ; (4) Quyền được thử và sai lầm của tuổi trẻ.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="quote-box reveal-item is-hidden allow-student">
+          <h4 style="margin:0 0 6px 0; color:#1e3a8a; text-align:left;">💬 Trích dẫn, danh ngôn tin cậy</h4>
+          <ul style="margin:0 0 0 18px; padding:0;">
+            <li><strong>Phạm Minh Tuấn</strong> (<em>Khát vọng</em>): <em>“Hãy sống như đời núi vươn tới những tầm cao / Hãy sống như biển trào để thấy bờ bến rộng.”</em></li>
+            <li><strong>Chủ tịch Hồ Chí Minh</strong> (1946): <em>“Một năm khởi đầu từ mùa xuân. Một đời khởi đầu từ tuổi trẻ. Tuổi trẻ là mùa xuân của xã hội.”</em></li>
+            <li><strong>Albert Einstein</strong> (1955): <em>“Đừng chỉ cố gắng trở thành một người thành công, mà hãy cố gắng trở thành một người có giá trị.”</em></li>
+            <li><strong>Cố Tổng Bí thư Nguyễn Phú Trọng</strong> (2022): <em>“Hạnh phúc của con người không phải chỉ ở chỗ nhiều tiền, lắm của... mà còn ở sự phong phú về tâm hồn, được sống giữa tình thương và lòng nhân ái...”</em></li>
+          </ul>
+        </div>
+
+        <div class="quote-box reveal-item is-hidden allow-student" style="border-left-color:#047857;">
+          <h4 style="margin:0 0 6px 0; color:#065f46; text-align:left;">🌟 Bằng chứng thực tiễn tiêu biểu</h4>
+          <ul style="margin:0 0 0 18px; padding:0;">
+            <li><strong>Cô giáo Lê Thị Thắm</strong> (Đông Sơn, Thanh Hóa): Sinh ra không có hai tay, kiên trì tập viết bằng chân, tốt nghiệp đại học và mở lớp dạy tiếng Anh miễn phí cho trẻ em nghèo quê hương (<em>Việc tử tế</em> – VTV1 &amp; SGK tr. 81).</li>
+            <li><strong>Anh Hoàng Tuấn Anh</strong> (TP. Hồ Chí Minh): Từ đam mê sáng tạo kĩ thuật, chế tạo máy <em>“ATM gạo”</em> miễn phí hỗ trợ hàng vạn người dân khó khăn trong đại dịch COVID-19 (4/2020).</li>
+            <li><strong>Gợi ý phân tích bằng chứng:</strong> Không chỉ kể tên, cần làm rõ <em>sở thích/năng lực riêng</em> đã được chuyển hóa thành <em>giá trị phụng sự cộng đồng</em> như thế nào.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: III. THỰC HÀNH VIẾT (THẢO LUẬN 4 TỔ – 4 HS / NHÓM NHỎ) -->
+    <section class="slide" data-title="9. III. Thảo luận 4 Tổ – Tìm ý &amp; Lập dàn ý">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Thảo luận 4 Tổ (mỗi tổ chia nhóm nhỏ 4 HS): Tìm ý và lập dàn ý cho đề bài thực hành</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="tS9" style="font-weight:900; color:#b45309; background:#fef3c7; border:1.5px solid #f59e0b; padding:4px 12px; border-radius:10px; font-size:1.05em;">08:00</span>
+          <button type="button" class="btn btn-sm" onclick="resetTimer('tS9', 480)">8'</button>
+          <button type="button" class="btn btn-sm" onclick="resetTimer('tS9', 600)">10'</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startTimer('tS9', 480)">▶ Bắt đầu</button>
+          <button type="button" class="btn btn-sm" onclick="pauseTimer('tS9')">⏸</button>
+        </div>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" class="btn btn-primary" id="tabTo1" onclick="selectTo(1)">Tổ 1: Mở bài &amp; LĐ 1</button>
+        <button type="button" class="btn" id="tabTo2" onclick="selectTo(2)">Tổ 2: LĐ 2 (Vai trò &amp; BC)</button>
+        <button type="button" class="btn" id="tabTo3" onclick="selectTo(3)">Tổ 3: LĐ 3 (Phản biện)</button>
+        <button type="button" class="btn" id="tabTo4" onclick="selectTo(4)">Tổ 4: LĐ 4 &amp; Kết bài</button>
+      </div>
+
+      <div id="boxTo1" class="card reveal-item is-hidden allow-student">
+        <h3>👥 Nhiệm vụ Tổ 1 (Nhóm 4 HS): Mở bài &amp; Luận điểm 1 – Giải thích</h3>
+        <ul style="margin:6px 0 10px 18px;">
+          <li>Chọn câu dẫn (lời ca/danh ngôn) để giới thiệu vấn đề và nêu quan điểm cá nhân từ tâm thế người trẻ.</li>
+          <li>Giải thích khái niệm <em>“sống theo sở thích cá nhân”</em>, <em>“sống để phụng sự xã hội”</em> và nêu biểu hiện cụ thể của sự hòa quyện.</li>
+        </ul>
+        <button type="button" class="btn btn-success btn-sm" onclick="toggleBox('ansTo1')">👁 Hiện gợi ý đáp án Tổ 1</button>
+        <div id="ansTo1" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border-left:4px solid #1d4ed8; border-radius:8px;">
+          <span class="c-vd"><strong>Mở bài:</strong></span> Dẫn lời ca <em>Khát vọng</em> (<span class="c-tgtp">Phạm Minh Tuấn</span>) → băn khoăn cân bằng đam mê riêng và trách nhiệm chung → khẳng định hai lối sống hòa quyện làm nên giá trị tuổi trẻ.<br>
+          <span class="c-ld"><strong>LĐ 1 (Giải thích):</strong></span> <span class="c-ll">Sở thích cá nhân là tự do theo đuổi đam mê, sở trường; phụng sự xã hội là tự nguyện cống hiến cho cộng đồng. Biểu hiện qua chọn nghề đúng sở trường gắn nhu cầu xã hội, tham gia tình nguyện.</span>
+        </div>
+      </div>
+
+      <div id="boxTo2" class="card" style="display:none;">
+        <h3>👥 Nhiệm vụ Tổ 2 (Nhóm 4 HS): Luận điểm 2 – Vai trò &amp; Bằng chứng</h3>
+        <ul style="margin:6px 0 10px 18px;">
+          <li>Phân tích vai trò của sự kết hợp này trên 2 góc độ: <em>đối với bản thân</em> và <em>đối với gia đình, xã hội</em>.</li>
+          <li>Chọn và phân tích 2 bằng chứng xác thực từ thực tiễn đời sống.</li>
+        </ul>
+        <button type="button" class="btn btn-success btn-sm" onclick="toggleBox('ansTo2')">👁 Hiện gợi ý đáp án Tổ 2</button>
+        <div id="ansTo2" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border-left:4px solid #047857; border-radius:8px;">
+          <span class="c-ld"><strong>LĐ 2 (Vai trò):</strong></span> <span class="c-ll">Với bản thân: tạo cảm hứng sáng tạo, tránh sống hoài phí, tìm thấy ý nghĩa tồn tại. Với xã hội: lan tỏa nhân ái, tạo sáng kiến phát triển đất nước.</span><br>
+          <span class="c-dc"><strong>Bằng chứng:</strong></span> Cô giáo <span class="c-tgtp">Lê Thị Thắm</span> (Thanh Hóa) vượt nghịch cảnh dạy tiếng Anh miễn phí; anh <span class="c-tgtp">Hoàng Tuấn Anh</span> từ đam mê kĩ thuật sáng chế máy <em>“ATM gạo”</em>.
+        </div>
+      </div>
+
+      <div id="boxTo3" class="card" style="display:none;">
+        <h3>👥 Nhiệm vụ Tổ 3 (Nhóm 4 HS): Luận điểm 3 – Phản biện &amp; Bác bỏ trái chiều</h3>
+        <ul style="margin:6px 0 10px 18px;">
+          <li>Chỉ ra hai thái cực lệch lạc thường gặp ở một bộ phận giới trẻ hiện nay (bức tranh sáng – tối).</li>
+          <li>Nêu lí lẽ bác bỏ quan niệm phiến diện: <em>“Chỉ cần sống theo sở thích cá nhân, không cần quan tâm đến xã hội”</em>.</li>
+        </ul>
+        <button type="button" class="btn btn-success btn-sm" onclick="toggleBox('ansTo3')">👁 Hiện gợi ý đáp án Tổ 3</button>
+        <div id="ansTo3" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border-left:4px solid #b45309; border-radius:8px;">
+          <span class="c-other"><strong>Phản biện:</strong></span> Phê phán lối sống vị kỉ, hưởng thụ bất chấp chuẩn mực, hoặc làm thiện nguyện để đánh bóng tên tuổi; ngược lại cũng bác bỏ lối sống gò ép, cống hiến đối phó.<br>
+          <span class="c-pt"><strong>Hậu quả:</strong></span> Cá nhân cô độc, mất phương hướng; xã hội thiếu nguồn lực trẻ giàu tâm huyết và sáng tạo.
+        </div>
+      </div>
+
+      <div id="boxTo4" class="card" style="display:none;">
+        <h3>👥 Nhiệm vụ Tổ 4 (Nhóm 4 HS): Luận điểm 4 – Định hướng hành động &amp; Kết bài</h3>
+        <ul style="margin:6px 0 10px 18px;">
+          <li>Đề xuất giải pháp, điều kiện (nhận thức chung và hành động cụ thể của chính bản thân).</li>
+          <li>Viết ý chốt Kết bài hô ứng Mở bài và gửi thông điệp thúc giục tuổi trẻ hành động.</li>
+        </ul>
+        <button type="button" class="btn btn-success btn-sm" onclick="toggleBox('ansTo4')">👁 Hiện gợi ý đáp án Tổ 4</button>
+        <div id="ansTo4" style="display:none; margin-top:10px; padding:10px 12px; background:#f8fafc; border-left:4px solid #dc2626; border-radius:8px;">
+          <span class="c-ll"><strong>LĐ 4 (Hành động):</strong></span> Gợi mở từ lời <span class="c-tgtp">Albert Einstein</span> → rèn chuyên môn, kĩ năng số gắn với ngành nghề yêu thích và bắt đầu phụng sự từ việc nhỏ vừa sức.<br>
+          <span class="c-vd"><strong>Kết bài:</strong></span> Dẫn triết lí sống của cố Tổng Bí thư <span class="c-tgtp">Nguyễn Phú Trọng</span> → khẳng định sự gắn bó của hai lối sống và lời kêu gọi thắp sáng đam mê bằng ngọn lửa phụng sự.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 (ĐỔI TỪ SLIDE 11 LÊN): III. THỰC HÀNH VIẾT – CÔNG THỨC TRIỂN KHAI -->
+    <section class="slide" data-title="10. III. Công thức triển khai">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Hệ thống công thức triển khai chi tiết từng phần (Bấm tiêu đề từng khung để tắt/mở)</p>
+        </div>
+        <div class="formula-controls" style="margin-bottom:0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="setFormulaLayout('split')">◫ Song song 2 khung</button>
+          <button type="button" class="btn btn-sm" onclick="setFormulaLayout('stack')">☰ Xếp dọc</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="toggleAllFormulas(true)">👁 Mở hết</button>
+          <button type="button" class="btn btn-sm" onclick="toggleAllFormulas(false)">✕ Thu gọn</button>
+        </div>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <div id="formulaGrid" class="formula-grid">
+        <!-- KHUNG 1 -->
+        <div id="fPanel1" class="formula-panel reveal-item is-hidden allow-student">
+          <div class="formula-panel-head head-blue" onclick="toggleFormulaPanel('fPanel1')">
+            <span>1. CÔNG THỨC MỞ BÀI – GIẢI THÍCH – TÍNH THIẾT YẾU – HÀNH ĐỘNG</span>
+            <span id="fIcon1">▾</span>
+          </div>
+          <div class="formula-body">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Bước / Phương diện</th>
+                  <th style="width:46%;">Công thức câu văn</th>
+                  <th style="width:30%;">Mục đích / Câu hỏi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan='3' style='background:#dbeafe; color:#1e3a8a; font-weight:800; text-align:left;'>A. CÔNG THỨC VIẾT MỞ BÀI</td></tr>
+<tr><td><strong>Dẫn dắt</strong></td><td colspan='2'>[Nhận định về tuổi trẻ / khát vọng / lựa chọn / trách nhiệm] gợi ra ý nghĩa của vấn đề trong hành trình trưởng thành.</td></tr>
+<tr><td><strong>Giới thiệu vấn đề</strong></td><td colspan='2'>Trong cuộc sống hiện nay, [vấn đề nghị luận] là vấn đề có ý nghĩa thiết thực đối với người trẻ.</td></tr>
+<tr><td><strong>Nêu quan điểm</strong></td><td colspan='2'>Theo tôi, [nêu quan điểm khái quát: cần thiết / quan trọng / đáng suy ngẫm…].</td></tr>
+<tr><td><strong>Định hướng bàn luận</strong></td><td colspan='2'>Đây là vấn đề cần được nhìn nhận từ [vai trò / biểu hiện / điều kiện thực hiện / trách nhiệm cá nhân].</td></tr>
+<tr><td colspan='3' style='background:#dbeafe; color:#1e3a8a; font-weight:800; text-align:left;'>B. CÔNG THỨC GIẢI THÍCH VẤN ĐỀ</td></tr>
+<tr><td><strong>Câu 1 – Giải thích khái niệm</strong></td><td>Trước hết, [từ khóa / vấn đề] được hiểu là [giải thích bản chất].</td><td>Trả lời: Là gì?</td></tr>
+<tr><td><strong>Câu 2 – Làm rõ đặc điểm</strong></td><td>Điều này thể hiện qua [đặc điểm / phẩm chất / cách suy nghĩ / hành động].</td><td>Bản chất cụ thể.</td></tr>
+<tr><td><strong>Câu 3 – Mở rộng ý nghĩa</strong></td><td>Đối với tuổi trẻ, [vấn đề] không chỉ là [ý nghĩa trực tiếp] mà còn là [ý nghĩa sâu hơn].</td><td>Đặt vấn đề trong đời sống người trẻ.</td></tr>
+<tr><td><strong>Câu 4 – Khái quát quan điểm</strong></td><td>Có thể khẳng định, [nêu nhận định khái quát về vấn đề].</td><td>Chốt cách hiểu đúng.</td></tr>
+<tr><td><strong>Câu 5 – Chuyển ý</strong></td><td>Từ cách hiểu ấy, cần xem xét vì sao [vấn đề] lại có ý nghĩa đối với người trẻ.</td><td>Dẫn vào phân tích.</td></tr>
+<tr><td colspan='3' style='background:#dbeafe; color:#1e3a8a; font-weight:800; text-align:left;'>C. CÔNG THỨC PHÂN TÍCH TÍNH THIẾT YẾU</td></tr>
+<tr><td><strong>Đối với nhận thức</strong></td><td>Trước hết, [vấn đề] giúp người trẻ [mở rộng hiểu biết / xác định mục tiêu / nhận thức giá trị bản thân].</td><td>Giúp người trẻ hiểu thêm điều gì?</td></tr>
+<tr><td><strong>Đối với năng lực</strong></td><td>Vấn đề này tạo động lực để mỗi người [học tập / rèn luyện / phát triển năng lực].</td><td>Giúp phát triển năng lực nào?</td></tr>
+<tr><td><strong>Đối với nhân cách</strong></td><td>Không chỉ vậy, [vấn đề] còn góp phần hình thành [phẩm chất / lối sống / trách nhiệm].</td><td>Giúp người trẻ trưởng thành ra sao?</td></tr>
+<tr><td><strong>Đối với tương lai</strong></td><td>Đây còn là cơ sở để người trẻ [lựa chọn nghề nghiệp / xây dựng tương lai / thích ứng với thay đổi].</td><td>Có ý nghĩa gì đối với tương lai?</td></tr>
+<tr><td><strong>Đối với xã hội</strong></td><td>Khi người trẻ [nhận thức / hành động tích cực], cộng đồng sẽ [lợi ích / chuyển biến tích cực].</td><td>Cá nhân đóng góp gì cho cộng đồng?</td></tr>
+<tr><td colspan='3' style='background:#dbeafe; color:#1e3a8a; font-weight:800; text-align:left;'>D. CÔNG THỨC SUY NGHĨ &amp; HÀNH ĐỘNG</td></tr>
+<tr><td><strong>Suy nghĩ 1 – Nhận thức đúng</strong></td><td>Trước hết, người trẻ cần nhận thức rằng [quan điểm đúng về vấn đề].</td><td>Thay đổi hoặc củng cố nhận thức nào?</td></tr>
+<tr><td><strong>Suy nghĩ 2 – Xác định mục tiêu</strong></td><td>Mỗi người cần xác định [mục tiêu / giá trị / hướng đi] phù hợp với năng lực và hoàn cảnh.</td><td>Cần lựa chọn điều gì?</td></tr>
+<tr><td><strong>Hành động 1 – Học tập</strong></td><td>Trong học tập, cần [hành động cụ thể].</td><td>Học tập như thế nào?</td></tr>
+<tr><td><strong>Hành động 2 – Rèn luyện</strong></td><td>Trong cuộc sống, cần [rèn luyện phẩm chất / kĩ năng / bản lĩnh].</td><td>Rèn luyện điều gì?</td></tr>
+<tr><td><strong>Hành động 3 – Trải nghiệm</strong></td><td>Người trẻ nên chủ động [trải nghiệm / thử sức / tham gia hoạt động phù hợp].</td><td>Học hỏi từ thực tiễn ra sao?</td></tr>
+<tr><td><strong>Chốt ý</strong></td><td>Những suy nghĩ đúng đắn chỉ phát huy giá trị khi được thể hiện bằng hành động kiên trì và có trách nhiệm.</td><td>Khẳng định mối quan hệ nhận thức – hành động.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KHUNG 2 -->
+        <div id="fPanel2" class="formula-panel reveal-item is-hidden allow-student">
+          <div class="formula-panel-head head-green" onclick="toggleFormulaPanel('fPanel2')">
+            <span>2. CÔNG THỨC ĐIỀU KIỆN – PHẢN BIỆN – BẰNG CHỨNG – KẾT BÀI</span>
+            <span id="fIcon2">▾</span>
+          </div>
+          <div class="formula-body">
+            <table class="formula-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Nội dung / Bước</th>
+                  <th style="width:46%;">Công thức câu văn</th>
+                  <th style="width:30%;">Lưu ý triển khai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan='3' style='background:#d1fae5; color:#065f46; font-weight:800; text-align:left;'>E. CÔNG THỨC ĐIỀU KIỆN THỰC HIỆN</td></tr>
+<tr><td><strong>Chủ quan – Nhận thức</strong></td><td>Hiểu rõ bản thân, xác định mục tiêu đúng đắn.</td><td>Trước hết, người trẻ cần có nhận thức đúng về [vấn đề] và hiểu rõ khả năng, giới hạn của bản thân.</td></tr>
+<tr><td><strong>Chủ quan – Tri thức</strong></td><td>Trang bị kiến thức, năng lực chuyên môn, kĩ năng cần thiết.</td><td>Bên cạnh đó, cần chủ động tích lũy tri thức, phát triển năng lực và chuẩn bị những kĩ năng cần thiết.</td></tr>
+<tr><td><strong>Chủ quan – Bản lĩnh</strong></td><td>Kiên trì, tự chủ, có trách nhiệm, biết vượt qua khó khăn.</td><td>Mỗi người cần rèn luyện bản lĩnh, tinh thần tự giác và khả năng thích ứng trước thử thách.</td></tr>
+<tr><td><strong>Khách quan – Gia đình</strong></td><td>Sự quan tâm, đồng hành, định hướng của gia đình.</td><td>Gia đình cần tạo môi trường yêu thương, tôn trọng và hỗ trợ người trẻ trong những lựa chọn phù hợp.</td></tr>
+<tr><td><strong>Khách quan – Nhà trường</strong></td><td>Giáo dục, hướng nghiệp, hoạt động trải nghiệm, phát triển năng lực.</td><td>Nhà trường cần tạo điều kiện để người trẻ được học hỏi, trải nghiệm và phát triển toàn diện.</td></tr>
+<tr><td><strong>Khách quan – Xã hội</strong></td><td>Cơ hội, môi trường lành mạnh, chính sách và điều kiện phát triển.</td><td>Xã hội cần mở rộng cơ hội học tập, sáng tạo, cống hiến và tạo môi trường phát triển công bằng.</td></tr>
+<tr><td colspan='3' style='background:#d1fae5; color:#065f46; font-weight:800; text-align:left;'>F. CÔNG THỨC BÌNH LUẬN &amp; BÁC BỎ TRÁI CHIỀU</td></tr>
+<tr><td><strong>Bình luận, khẳng định</strong></td><td>Có thể khẳng định rằng [vấn đề] là điều có ý nghĩa thiết thực đối với tuổi trẻ.</td><td>Khẳng định quan điểm của người viết.</td></tr>
+<tr><td><strong>Mở rộng</strong></td><td>Tuy nhiên, cần hiểu vấn đề một cách toàn diện, không nên tuyệt đối hóa [một khía cạnh].</td><td>Tránh nhìn nhận phiến diện.</td></tr>
+<tr><td><strong>Nêu ý kiến trái chiều</strong></td><td>Có ý kiến cho rằng [quan điểm trái chiều / cách hiểu sai].</td><td>Nêu ý kiến có thật hoặc thường gặp.</td></tr>
+<tr><td><strong>Bác bỏ</strong></td><td>Tuy nhiên, cách nhìn ấy chưa thỏa đáng bởi [lí lẽ phản bác].</td><td>Chỉ ra điểm chưa hợp lí.</td></tr>
+<tr><td><strong>Khẳng định nhận thức đúng</strong></td><td>Thực chất, điều cần hướng đến là [quan điểm đúng đắn, cân bằng].</td><td>Đưa ra cách nhìn toàn diện.</td></tr>
+<tr><td><strong>Chốt luận điểm</strong></td><td>Vì vậy, người trẻ cần [thái độ / lựa chọn phù hợp].</td><td>Củng cố luận đề.</td></tr>
+<tr><td colspan='3' style='background:#d1fae5; color:#065f46; font-weight:800; text-align:left;'>G. CÔNG THỨC PHÂN TÍCH BẰNG CHỨNG</td></tr>
+<tr><td><strong>Mẫu câu</strong></td><td colspan='2'>Có thể kể đến [nhân vật / sự việc], người đã [hành động cụ thể]. Điều đáng chú ý không chỉ nằm ở [kết quả] mà còn ở quá trình [nỗ lực / lựa chọn / vượt khó]. Từ đó có thể thấy, [khái quát ý nghĩa gắn với luận điểm].</td></tr>
+<tr><td colspan='3' style='background:#d1fae5; color:#065f46; font-weight:800; text-align:left;'>H. CÔNG THỨC ĐỊNH HƯỚNG BẢN THÂN &amp; KẾT BÀI</td></tr>
+<tr><td><strong>Nhận thức bản thân</strong></td><td>Từ vấn đề trên, bản thân tôi nhận thấy [bài học nhận thức].</td><td>Bản thân hiểu ra điều gì?</td></tr>
+<tr><td><strong>Xác định mục tiêu</strong></td><td>Tôi cần xác định [mục tiêu học tập / rèn luyện / định hướng].</td><td>Mục tiêu cụ thể, phù hợp.</td></tr>
+<tr><td><strong>Hành động trong học tập</strong></td><td>Trước hết, tôi sẽ [hành động học tập].</td><td>Học tập ra sao?</td></tr>
+<tr><td><strong>Hành động trong rèn luyện</strong></td><td>Bên cạnh đó, tôi cần [rèn luyện phẩm chất / kĩ năng].</td><td>Rèn luyện điều gì?</td></tr>
+<tr><td><strong>Hành động trong đời sống</strong></td><td>Trong các mối quan hệ và hoạt động cộng đồng, tôi sẽ [hành động cụ thể].</td><td>Ứng xử và đóng góp thế nào?</td></tr>
+<tr><td><strong>Cam kết thực hiện</strong></td><td>Tôi cần kiên trì [kế hoạch / hành động], đồng thời thường xuyên tự đánh giá và điều chỉnh.</td><td>Biến nhận thức thành việc làm lâu dài.</td></tr>
+<tr><td><strong>Kết bài chuẩn</strong></td><td colspan='2'>Có thể khẳng định rằng [vấn đề nghị luận] có ý nghĩa quan trọng đối với hành trình trưởng thành của mỗi người trẻ. Hãy biến nhận thức hôm nay thành hành động cụ thể để sống một tuổi trẻ xứng đáng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: III. THỰC HÀNH VIẾT – GỢI Ý MẪU 2 DẠNG: GIÁN TIẾP & TRỰC TIẾP -->
+    <section class="slide" data-title="11. III. Gợi ý mẫu 2 dạng: Gián tiếp &amp; Trực tiếp">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Gợi ý mẫu 2 dạng (Gián tiếp &amp; Trực tiếp) định hướng cho học sinh cách viết từng phần</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleColors(this)">🎨 Bật/tắt màu nhận diện</button>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <div class="color-legend" style="margin-bottom:8px;">
+        <span class="w-conn">■ Từ nối / Khung công thức</span> |
+        <span class="w-slot">■ [Vấn đề nghị luận / Từ khóa]</span> |
+        <span class="w-quote">■ Trích dẫn danh ngôn, triết lí</span> |
+        <span class="w-evid">■ Dẫn chứng, phản biện, trải nghiệm</span>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
+        <button type="button" class="btn btn-primary" id="tabStyle1" onclick="selectStyle(1)">1. Dạng Gián tiếp (Giàu triết lí &amp; Trích dẫn)</button>
+        <button type="button" class="btn" id="tabStyle2" onclick="selectStyle(2)">2. Dạng Trực tiếp (Hệ thống từ liên kết mạch lạc)</button>
+        <button type="button" class="btn btn-outline" id="tabStyleBoth" onclick="selectStyle(3)">◫ Xem song song 2 dạng</button>
+      </div>
+
+      <div id="styleGrid" class="color-scope">
+        <!-- DẠNG 1: GIÁN TIẾP -->
+        <div id="stylePane1" class="sample-box">
+          <h3 style="color:#1e3a8a; margin-bottom:10px; text-align:left;">📘 DẠNG 1: PHONG CÁCH GIÁN TIẾP (GIÀU TRIẾT LÍ &amp; TRÍCH DẪN)</h3>
+
+          <div class="sample-item reveal-item is-hidden allow-student">
+            <strong>• Mở bài mẫu linh hoạt:</strong><br>
+            <em>– Hướng 1 (Từ triết lí “Thước đo giá trị”):</em> Trước ngưỡng cửa trưởng thành, hẳn mỗi người trẻ đều trăn trở: điều gì làm nên tầm vóc và giá trị của một đời người? Triết lí <span class="w-quote">“Giá trị của con người nằm ở những gì họ tạo ra”</span> đã gợi mở lời giải đáp sâu sắc, mà điểm khởi đầu của mọi sáng tạo ấy chính là những khát vọng đẹp đẽ. Trong bối cảnh kỉ nguyên mới với muôn vàn cơ hội và thách thức, <span class="w-slot">[vấn đề nghị luận: VD: việc nuôi dưỡng hoài bão, ước mơ của tuổi trẻ]</span> chính là ngọn hải đăng định hướng cho mỗi bước đi.<br>
+            <em>– Hướng 2 (Từ lời dạy Bác Hồ):</em> Sinh thời, Chủ tịch Hồ Chí Minh từng căn dặn: <span class="w-quote">“Một năm khởi đầu từ mùa xuân. Một đời khởi đầu từ tuổi trẻ. Tuổi trẻ là mùa xuân của xã hội.”</span> Để “mùa xuân” ấy thực sự rực rỡ, điều không thể thiếu trong hành trang của mỗi người trẻ chính là <span class="w-slot">[vấn đề nghị luận]</span>.
+          </div>
+
+          <div class="sample-item reveal-item is-hidden allow-student">
+            <strong>• Thân bài – Đoạn 1 (Giải thích từ khóa → Cả vấn đề):</strong><br>
+            <span class="w-quote">“Tuổi trẻ không đo bằng năm tháng mà đo bằng những gì bạn dám mơ và dám sống.”</span> Trong hành trình thanh xuân chỉ đến một lần ấy, <span class="w-slot">[từ khóa: ước mơ / hoài bão]</span> chính là ngọn lửa dẫn đường. <span class="w-conn">Cụ thể</span>, <span class="w-slot">[từ khóa]</span> là những khát vọng tốt đẹp, những mục tiêu lớn lao mà con người khao khát vươn tới trong tương lai. <span class="w-conn">Đặt trong bối cảnh thời đại hội nhập và chuyển đổi số hiện nay</span>, <span class="w-slot">[vấn đề nghị luận]</span> không chỉ dừng lại ở mong muốn cá nhân mà còn là khát vọng khẳng định giá trị bản thân gắn liền với sự phát triển của cộng đồng.
+          </div>
+
+          <div class="sample-item reveal-item is-hidden allow-student">
+            <strong>• Thân bài – Đoạn 2 (Phân tích vai trò 3 tầng: Cá nhân – Quốc gia – Thời đại &amp; Chứng minh):</strong><br>
+            <span class="w-conn">Để thấy rõ tầm vóc của</span> <span class="w-slot">[vấn đề nghị luận]</span>, có thể soi chiếu qua các cấp độ từ hẹp đến rộng. <span class="w-conn">Ở bình diện cá nhân</span>, hoài bão và ước mơ chính là nguồn nội lực giúp người trẻ vượt qua nghịch cảnh, rèn luyện ý chí kiên cường. <span class="w-conn">Mở rộng ra cấp độ quốc gia – dân tộc</span>, như cố Tổng Bí thư Nguyễn Phú Trọng từng nhấn mạnh: <span class="w-quote">“Đất nước này nhất định phải phát triển đi lên, không được phép tụt hậu so với các nước khác”</span>, khát vọng chinh phục đỉnh cao tri thức của từng người trẻ chính là động lực đưa Việt Nam vươn mình. <span class="w-conn">Thực tế cho thấy</span> <span class="w-evid">những tiến sĩ trẻ nghiên cứu công nghệ AI, các vận động viên vươn tầm thế giới hay những bạn trẻ khởi nghiệp xanh</span> đã chứng minh: khi hoài bão đủ lớn, tuổi trẻ có thể tạo nên những kì tích phi thường.
+          </div>
+
+          <div class="sample-item reveal-item is-hidden allow-student">
+            <strong>• Thân bài – Đoạn 3 (Bàn luận góc nhìn trái chiều &amp; Phản biện):</strong><br>
+            Bức tranh về <span class="w-slot">[vấn đề nghị luận]</span> không chỉ có gam màu rực rỡ mà còn tồn tại những mảng tối đáng suy ngẫm. <span class="w-conn">Bên cạnh số đông thanh niên giàu khát vọng, vẫn còn hai thái cực lệch lạc cần thẳng thắn phê phán:</span> <span class="w-evid">một bộ phận sống thực dụng, an phận, ngại khó, thu mình trong “vùng an toàn”; ngược lại, một số bạn trẻ lại rơi vào ảo tưởng, đặt mục tiêu viển vông nhưng lười biếng hành động.</span> <span class="w-conn">Hệ quả là</span> họ dễ chán nản, lạc lối và tự đánh mất thời gian vàng của tuổi trẻ. <span class="w-conn">Vì vậy</span>, ước mơ chỉ có giá trị khi đi liền với năng lực thực chất và nỗ lực bền bỉ.
+          </div>
+
+          <div class="sample-item reveal-item is-hidden allow-student">
+            <strong>• Thân bài – Đoạn 4 (Giải pháp, Trải nghiệm bản thân) &amp; Kết bài:</strong><br>
+            <span class="w-conn">Để biến</span> <span class="w-slot">[vấn đề nghị luận]</span> <span class="w-conn">thành hiện thực sống động</span>, mỗi người trẻ cần thấu hiểu điểm mạnh bản thân, không ngừng trau dồi tri thức và rèn luyện kỉ luật mỗi ngày. <span class="w-conn">Nhìn lại chặng đường của chính mình,</span> <span class="w-evid">tôi từng hoang mang trước ngưỡng cửa chọn ngành, chọn nghề; chỉ đến khi tham gia dự án học tập thực tế, tôi mới hiểu ước mơ được xây nên từ từng nỗ lực nhỏ nhất hôm nay.</span><br>
+            <strong>Kết bài:</strong> <span class="w-conn">Tóm lại,</span> <span class="w-slot">[vấn đề nghị luận]</span> chính là ngọn lửa thiêng liêng thắp sáng bản lĩnh tuổi trẻ. Thấm nhuần lời căn dặn <span class="w-quote">“Đời người chỉ sống có một lần. Phải sống sao cho khỏi xót xa, ân hận vì những năm tháng đã sống hoài, sống phí...”</span>, mỗi bạn trẻ hãy dũng cảm theo đuổi ước mơ chân chính và hành động thiết thực ngay từ hôm nay.
+          </div>
+        </div>
+
+        <!-- DẠNG 2: TRỰC TIẾP -->
+        <div id="stylePane2" class="sample-box" style="display:none;">
+          <h3 style="color:#047857; margin-bottom:10px; text-align:left;">📗 DẠNG 2: PHONG CÁCH TRỰC TIẾP (HỆ THỐNG TỪ LIÊN KẾT MẠCH LẠC)</h3>
+
+          <div class="sample-item direct">
+            <strong>• Mở bài trực tiếp:</strong><br>
+            Trong bối cảnh xã hội hiện đại đang chuyển mình mạnh mẽ với nhiều cơ hội và thách thức đan xen, người trẻ muốn khẳng định bản thân không thể sống một cuộc đời mờ nhạt, thiếu định hướng. <span class="w-conn">Chính vì vậy,</span> <span class="w-slot">[vấn đề nghị luận: VD: việc xây dựng hoài bão, ước mơ của tuổi trẻ]</span> trở thành một yêu cầu cấp thiết đối với mỗi người trẻ hôm nay. <span class="w-conn">Bởi lẽ,</span> đây không chỉ là kim chỉ nam định hướng tương lai mà còn là thước đo bản lĩnh và giá trị sống của mỗi cá nhân.
+          </div>
+
+          <div class="sample-item direct">
+            <strong>• Thân bài – Đoạn 1 (Giải thích trực tiếp):</strong><br>
+            <span class="w-conn">Trước hết,</span> để bàn luận đúng hướng, chúng ta cần hiểu rõ bản chất của vấn đề. <span class="w-conn">Cụ thể,</span> <span class="w-slot">[từ khóa: hoài bão / ước mơ]</span> được hiểu là những mong muốn tốt đẹp, những mục tiêu lớn lao mà con người khao khát chinh phục. <span class="w-conn">Mở rộng ra,</span> <span class="w-slot">[vấn đề nghị luận]</span> chính là thái độ sống tích cực, chủ động đặt ra lí tưởng cao đẹp và nỗ lực hành động để hiện thực hóa khát vọng của người trẻ trong thời đại mới. <span class="w-conn">Nói cách khác,</span> đây là sự kết hợp hài hòa giữa tầm nhìn xa rộng và ý chí vươn lên không ngừng.
+          </div>
+
+          <div class="sample-item direct">
+            <strong>• Thân bài – Đoạn 2 (Phân tích vai trò – Liệt kê tầng bậc + Chứng minh):</strong><br>
+            <span class="w-conn">Thứ nhất,</span> <span class="w-slot">[vấn đề nghị luận]</span> giữ vai trò quyết định đối với sự trưởng thành của mỗi cá nhân: giúp người trẻ có động lực tự học, vượt qua khó khăn và không bỏ cuộc trước thử thách. <span class="w-conn">Thứ hai,</span> mở rộng ra bình diện xã hội, những người trẻ giàu khát vọng chính là nguồn nhân lực chất lượng cao thúc đẩy đổi mới, sáng tạo và phát triển bền vững đất nước. <span class="w-conn">Minh chứng rõ nét là</span> <span class="w-evid">hành trình chinh phục các giải thưởng khoa học quốc tế, các dự án khởi nghiệp vì cộng đồng của nhiều bạn trẻ Việt Nam hiện nay.</span> <span class="w-conn">Qua đó có thể thấy,</span> hoài bão chính là bệ phóng biến tiềm năng của tuổi trẻ thành giá trị thực tiễn.
+          </div>
+
+          <div class="sample-item direct">
+            <strong>• Thân bài – Đoạn 3 (Bàn luận góc nhìn trái chiều &amp; Phản biện):</strong><br>
+            <span class="w-conn">Tuy nhiên,</span> bên cạnh những tấm gương giàu nghị lực, thực tế vẫn tồn tại <span class="w-evid">một bộ phận người trẻ sống thiếu ước mơ, thụ động, hoặc mơ mộng hão huyền nhưng ngại rèn luyện.</span> <span class="w-conn">Hệ quả là</span> họ dễ mất phương hướng, lãng phí tuổi xuân và tụt hậu trước nhịp phát triển của thời đại. <span class="w-conn">Mặt khác,</span> <span class="w-evid">có ý kiến cho rằng cuộc sống nhiều biến động thì chỉ cần lo đủ cho hiện tại là được.</span> <span class="w-conn">Dẫu vậy,</span> quan điểm này chưa thuyết phục, <span class="w-conn">bởi vì</span> thiếu mục tiêu dài hạn, con người sẽ không có động lực bứt phá khỏi giới hạn an toàn. <span class="w-conn">Do đó,</span> cần kiên quyết phê phán lối sống buông xuôi, thiếu lí tưởng.
+          </div>
+
+          <div class="sample-item direct">
+            <strong>• Thân bài – Đoạn 4 (Giải pháp &amp; Liên hệ) &amp; Kết bài trực tiếp:</strong><br>
+            <span class="w-conn">Từ những phân tích trên,</span> để hiện thực hóa <span class="w-slot">[vấn đề nghị luận]</span>, mỗi người trẻ cần xác định mục tiêu phù hợp năng lực, chia nhỏ ước mơ thành kế hoạch hành động cụ thể. <span class="w-conn">Riêng đối với bản thân tôi,</span> là học sinh lớp 12 đứng trước ngưỡng cửa chọn ngành, chọn nghề, tôi nhận thấy mình không thể dừng lại ở dự định trên trang giấy. <span class="w-conn">Trước hết,</span> tôi sẽ trau dồi kiến thức nền tảng, rèn tư duy phản biện và ngoại ngữ; <span class="w-conn">đồng thời,</span> chủ động tham gia hoạt động trải nghiệm để cống hiến cho tập thể.<br>
+            <strong>Kết bài:</strong> <span class="w-conn">Tóm lại,</span> <span class="w-slot">[vấn đề nghị luận]</span> là yếu tố cốt lõi làm nên sức mạnh và vẻ đẹp của thế hệ trẻ trong kỉ nguyên mới. <span class="w-conn">Qua đó,</span> bài học quan trọng nhất đối với mỗi chúng ta là hãy dám ước mơ lớn, lập kế hoạch cụ thể và hành động bền bỉ ngay từ hôm nay.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 (KẾT HỢP SLIDE 10 CŨ + BÀI THAM KHẢO SLIDE 15 CŨ): HƯỚNG DẪN SONG SONG 2 CÁCH VÀO ĐỀ BÀI CỤ THỂ -->
+    <section class="slide" data-title="12. III. Hướng dẫn viết song song 2 cách vào đề bài cụ thể">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Hướng dẫn viết bài hoàn chỉnh song song 2 cách (Gián tiếp &amp; Trực tiếp) vào đề bài cụ thể</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleColors(this)">🎨 Bật/tắt màu hệ thống lập luận</button>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <div class="color-legend" style="margin-bottom:10px;">
+        <span class="c-vd">■ Vấn đề nghị luận</span> |
+        <span class="c-tgtp">Tên tác giả, nhân vật, trích dẫn</span> |
+        <span class="c-ld">■ Luận điểm</span> |
+        <span class="c-ll">■ Lí lẽ</span> |
+        <span class="c-dc">■ Dẫn chứng</span> |
+        <span class="c-pt">■ Phân tích lí lẽ &amp; bằng chứng</span> |
+        <span class="c-other">■ Từ nối / Phản biện</span>
+      </div>
+
+      <div class="color-scope">
+        <!-- CẶP 1: MỞ BÀI -->
+        <div class="parallel-pair reveal-item is-hidden allow-student">
+          <div class="parallel-col col-ind">
+            <span class="parallel-badge pb-ind">1. MỞ BÀI – CÁCH 1: GIÁN TIẾP (TRIẾT LÍ &amp; LỜI CA)</span>
+            <div>Trong ca khúc <em>Khát vọng</em>, nhạc sĩ <span class="c-tgtp">Phạm Minh Tuấn</span> từng nhắn nhủ: <em>“Hãy sống như đời núi vươn tới những tầm cao / Hãy sống như biển trào để thấy bờ bến rộng.”</em> Giai điệu ấy gợi lên khát khao sống trọn vẹn của bao thế hệ thanh niên, đồng thời đặt ra một băn khoăn lớn: làm sao cân bằng giữa đam mê riêng với trách nhiệm cộng đồng? <span class="c-vd">Từ tâm thế của một người trẻ đang tìm kiếm lẽ sống, tôi tin rằng sống theo sở thích cá nhân và sống để phụng sự xã hội không hề loại trừ nhau, mà cần được hòa quyện để làm nên giá trị đích thực của tuổi trẻ.</span></div>
+          </div>
+          <div class="parallel-col col-dir">
+            <span class="parallel-badge pb-dir">1. MỞ BÀI – CÁCH 2: TRỰC TIẾP (TỪ LIÊN KẾT MẠCH LẠC)</span>
+            <div>Trong bối cảnh xã hội hiện đại nhiều cơ hội và thách thức đan xen, người trẻ muốn khẳng định bản thân không thể sống mờ nhạt hoặc tách rời cộng đồng. <span class="c-other">Chính vì vậy,</span> <span class="c-vd">mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội</span> trở thành vấn đề có ý nghĩa thiết thực đối với mỗi bạn trẻ hôm nay. <span class="c-other">Bởi lẽ,</span> biết kết hợp hài hòa giữa đam mê riêng và cống hiến chung chính là thước đo bản lĩnh và giá trị sống của tuổi trẻ.</div>
+          </div>
+        </div>
+
+        <!-- CẶP 2: THÂN BÀI ĐOẠN 1 (GIẢI THÍCH) -->
+        <div class="parallel-pair reveal-item is-hidden allow-student">
+          <div class="parallel-col col-ind">
+            <span class="parallel-badge pb-ind">2. ĐOẠN 1 (GIẢI THÍCH) – CÁCH 1: GIÁN TIẾP</span>
+            <div><span class="c-ld">Trước hết, để nhận thức đúng đắn, chúng ta cần hiểu rõ bản chất và biểu hiện của mối quan hệ này.</span> <span class="c-ll"><em>“Sống theo sở thích cá nhân”</em> là việc tự do khám phá, theo đuổi đam mê, sở trường để tìm thấy niềm vui tự thân; còn <em>“sống để phụng sự xã hội”</em> là tinh thần tự nguyện cống hiến trí tuệ, công sức cho lợi ích chung của cộng đồng. Khi hòa quyện hai yếu tố ấy, người trẻ biết biến đam mê riêng thành năng lực hữu ích qua việc chọn nghề gắn với nhu cầu xã hội và tham gia các hoạt động thiện nguyện.</span></div>
+          </div>
+          <div class="parallel-col col-dir">
+            <span class="parallel-badge pb-dir">2. ĐOẠN 1 (GIẢI THÍCH) – CÁCH 2: TRỰC TIẾP</span>
+            <div><span class="c-other">Trước hết,</span> <span class="c-ld">để bàn luận đúng hướng, cần hiểu rõ hai khái niệm trọng tâm.</span> <span class="c-other">Cụ thể,</span> <span class="c-ll">sống theo sở thích cá nhân là theo đuổi niềm vui, năng khiếu của riêng mình; còn phụng sự xã hội là chủ động đóng góp cho tập thể và đất nước.</span> <span class="c-other">Mở rộng ra,</span> <span class="c-ll">giải quyết hài hòa mối quan hệ này chính là dùng sở trường cá nhân làm đòn bẩy để phục vụ cộng đồng một cách bền vững và tự nguyện.</span></div>
+          </div>
+        </div>
+
+        <!-- CẶP 3: THÂN BÀI ĐOẠN 2 (VAI TRÒ & BẰNG CHỨNG) -->
+        <div class="parallel-pair reveal-item is-hidden allow-student">
+          <div class="parallel-col col-ind">
+            <span class="parallel-badge pb-ind">3. ĐOẠN 2 (VAI TRÒ &amp; BC) – CÁCH 1: GIÁN TIẾP</span>
+            <div><span class="c-ld">Chủ tịch <span class="c-tgtp">Hồ Chí Minh</span> từng khẳng định: <em>“Tuổi trẻ là mùa xuân của xã hội.”</em> Việc kết hợp hài hòa giữa sở thích và phụng sự giữ vai trò to lớn.</span> <span class="c-ll">Với bản thân, làm điều mình yêu thích tạo cảm hứng sáng tạo; với xã hội, cống hiến từ sở trường lan tỏa năng lượng nhân ái.</span> <span class="c-dc">Minh chứng là cô giáo <span class="c-tgtp">Lê Thị Thắm</span> (Thanh Hóa) vượt khiếm khuyết viết bằng chân, mở lớp dạy tiếng Anh miễn phí cho trẻ em nghèo; hay anh <span class="c-tgtp">Hoàng Tuấn Anh</span> từ đam mê kĩ thuật đã chế tạo máy “ATM gạo” giúp dân vượt đại dịch COVID-19.</span> <span class="c-pt">Nghị lực của họ cho thấy đam mê chỉ thực sự tỏa sáng khi hòa nhịp cùng nỗi trăn trở của cộng đồng.</span></div>
+          </div>
+          <div class="parallel-col col-dir">
+            <span class="parallel-badge pb-dir">3. ĐOẠN 2 (VAI TRÒ &amp; BC) – CÁCH 2: TRỰC TIẾP</span>
+            <div><span class="c-other">Thứ nhất,</span> <span class="c-ld">sự kết hợp này giúp cá nhân phát huy tối đa năng lực, có động lực học tập và không bỏ cuộc trước khó khăn.</span> <span class="c-other">Thứ hai,</span> <span class="c-ll">trên bình diện xã hội, những người trẻ cống hiến bằng chính đam mê sẽ tạo ra sáng kiến thiết thực thúc đẩy đất nước phát triển.</span> <span class="c-dc"><span class="c-other">Minh chứng rõ nét là</span> anh <span class="c-tgtp">Hoàng Tuấn Anh</span> chế tạo máy “ATM gạo” và cô giáo <span class="c-tgtp">Lê Thị Thắm</span> dạy tiếng Anh miễn phí.</span> <span class="c-pt"><span class="c-other">Qua đó có thể thấy,</span> sở thích cá nhân chính là bệ phóng hiệu quả cho lí tưởng phụng sự.</span></div>
+          </div>
+        </div>
+
+        <!-- CẶP 4: THÂN BÀI ĐOẠN 3 (PHẢN BIỆN TRÁI CHIỀU) -->
+        <div class="parallel-pair reveal-item is-hidden allow-student">
+          <div class="parallel-col col-ind">
+            <span class="parallel-badge pb-ind">4. ĐOẠN 3 (PHẢN BIỆN) – CÁCH 1: GIÁN TIẾP</span>
+            <div><span class="c-other">Tuy nhiên, bức tranh đời sống tuổi trẻ luôn tồn tại hai mảng sáng và tối đan xen.</span> <span class="c-pt">Bên cạnh những tấm gương cống hiến, vẫn còn một bộ phận sống vị kỉ, hưởng thụ sở thích bất chấp chuẩn mực, thậm chí lợi dụng thiện nguyện để đánh bóng tên tuổi; ngược lại, có người lại gò ép bản thân cống hiến đối phó, thiếu nhiệt huyết. Những biểu hiện lệch lạc ấy khiến cá nhân trở nên cô độc và làm xã hội thiếu hụt nguồn lực trẻ giàu tâm huyết.</span></div>
+          </div>
+          <div class="parallel-col col-dir">
+            <span class="parallel-badge pb-dir">4. ĐOẠN 3 (PHẢN BIỆN) – CÁCH 2: TRỰC TIẾP</span>
+            <div><span class="c-other">Tuy nhiên,</span> <span class="c-pt">thực tế vẫn có bạn trẻ chỉ chạy theo sở thích ích kỉ hoặc thụ động, ngại dấn thân.</span> <span class="c-other">Mặt khác,</span> <span class="c-pt">có ý kiến cho rằng tuổi trẻ chỉ cần lo thỏa mãn bản thân, chưa cần nghĩ đến cộng đồng.</span> <span class="c-other">Dẫu vậy,</span> <span class="c-pt">quan điểm này chưa thỏa đáng, <span class="c-other">bởi vì</span> sống tách rời xã hội sẽ khiến cá nhân tự thu hẹp giá trị của chính mình. <span class="c-other">Do đó,</span> cần phê phán lối sống vị kỉ, thiếu trách nhiệm.</span></div>
+          </div>
+        </div>
+
+        <!-- CẶP 5: THÂN BÀI ĐOẠN 4 & KẾT BÀI -->
+        <div class="parallel-pair reveal-item is-hidden allow-student">
+          <div class="parallel-col col-ind">
+            <span class="parallel-badge pb-ind">5. ĐOẠN 4 &amp; KẾT BÀI – CÁCH 1: GIÁN TIẾP</span>
+            <div><span class="c-ld">Nhà bác học <span class="c-tgtp">Albert Einstein</span> từng nhắn nhủ: <em>“Đừng chỉ cố gắng trở thành một người thành công, mà hãy cố gắng trở thành một người có giá trị.”</em></span> <span class="c-ll">Tôi tự nhắc mình nghiêm túc rèn chuyên môn, kĩ năng số gắn với ngành yêu thích và phụng sự từ việc nhỏ vừa sức.</span><br><strong>Kết bài:</strong> Cố Tổng Bí thư <span class="c-tgtp">Nguyễn Phú Trọng</span> từng viết: <em>“Hạnh phúc của con người... còn ở sự phong phú về tâm hồn, được sống giữa tình thương và lòng nhân ái...”</em> <span class="c-vd">Hãy thắp sáng đam mê bằng ngọn lửa phụng sự để góp thêm một mùa xuân tươi đẹp cho chính mình và xã hội.</span></div>
+          </div>
+          <div class="parallel-col col-dir">
+            <span class="parallel-badge pb-dir">5. ĐOẠN 4 &amp; KẾT BÀI – CÁCH 2: TRỰC TIẾP</span>
+            <div><span class="c-other">Từ những phân tích trên,</span> <span class="c-ll">mỗi người trẻ cần chọn lọc sở thích lành mạnh và lập kế hoạch rèn luyện cụ thể. Riêng bản thân tôi sẽ tập trung học tốt kiến thức nền tảng, ngoại ngữ và tích cực tham gia hoạt động tập thể.</span><br><strong>Kết bài:</strong> <span class="c-other">Tóm lại,</span> <span class="c-vd">sống theo sở thích cá nhân và sống để phụng sự xã hội luôn song hành để tạo nên giá trị bền vững cho tuổi trẻ.</span> <span class="c-other">Qua đó,</span> <span class="c-pt">mỗi chúng ta hãy dám theo đuổi đam mê và hành động vì cộng đồng ngay từ hôm nay.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: III. THỰC HÀNH VIẾT (HỌC SINH LỰA CHỌN ĐỀ TÀI & TỰ VIẾT BÀI - CANH ĐỀU ĐẸP, BỎ DÒNG TỔNG SỐ TỪ) -->
+    <section class="slide" data-title="13. III. Học sinh chọn đề tài &amp; tự viết bài">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">III. THỰC HÀNH VIẾT</h2>
+          <p class="slide-sub">Học sinh lựa chọn đề tài thực hành và viết bài văn hoàn chỉnh (~600 chữ)</p>
+        </div>
+        <button type="button" class="btn btn-success btn-sm" onclick="exportStudentEssay()">⬇ Xuất bài (.txt)</button>
+      </div>
+
+      
+      <div class="prompt-ref-strip">
+        <strong>📌 Đề bài thực hành (~600 chữ):</strong> Viết bài văn nghị luận bàn về: <em>“Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội.”</em>
+      </div>
+
+
+      <div class="write-panel reveal-item is-hidden allow-student">
+        <div class="write-meta-grid">
+          <div class="write-field">
+            <label for="stName">Họ và tên học sinh:</label>
+            <input id="stName" type="text" placeholder="Nguyễn Văn A" oninput="saveNlxhWork()">
+          </div>
+          <div class="write-field">
+            <label for="stClass">Lớp:</label>
+            <input id="stClass" type="text" placeholder="12A1" oninput="saveNlxhWork()">
+          </div>
+          <div class="write-field">
+            <label for="stTopic">Chọn đề tài thực hành:</label>
+            <select id="stTopic" onchange="saveNlxhWork()">
+              <option value="Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội">1. Mối quan hệ giữa sống theo sở thích cá nhân và sống để phụng sự xã hội</option>
+              <option value="Tác động của CMCN 4.0 đến xu hướng chọn nghề của giới trẻ">2. Tác động của CMCN 4.0 đến xu hướng chọn nghề của giới trẻ</option>
+              <option value="Nhu cầu thưởng thức âm nhạc, phim ảnh của giới trẻ">3. Nhu cầu thưởng thức âm nhạc, phim ảnh của giới trẻ</option>
+              <option value="Ý thức về giới của các bạn trẻ">4. Ý thức về giới của các bạn trẻ</option>
+              <option value="Quyền được thử và sai lầm của giới trẻ">5. Quyền được thử và sai lầm của giới trẻ</option>
+            </select>
+          </div>
+          <div class="write-field">
+            <label for="stStyle">Phong cách chọn viết:</label>
+            <select id="stStyle" onchange="saveNlxhWork()">
+              <option value="Dạng Gián tiếp (Giàu triết lí & trích dẫn)">Gián tiếp (Triết lí)</option>
+              <option value="Dạng Trực tiếp (Từ liên kết mạch lạc)">Trực tiếp (Mạch lạc)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="write-field">
+          <label for="stMb" style="color:#1e3a8a;">1. Mở bài (Dẫn dắt – Nêu vấn đề – Quan điểm người trẻ):</label>
+          <textarea id="stMb" rows="2" oninput="saveNlxhWork()" placeholder="Viết đoạn Mở bài của em..." style="border-color:#93c5fd;"></textarea>
+        </div>
+
+        <div class="write-field">
+          <label for="stTb" style="color:#047857;">2. Thân bài (Giải thích – Vai trò &amp; Bằng chứng – Phản biện trái chiều – Hành động):</label>
+          <textarea id="stTb" rows="4" oninput="saveNlxhWork()" placeholder="Triển khai 4 luận điểm Thân bài..." style="border-color:#6ee7b7;"></textarea>
+        </div>
+
+        <div class="write-field">
+          <label for="stKb" style="color:#b45309;">3. Kết bài (Khẳng định ý nghĩa – Hô ứng – Thông điệp hành động):</label>
+          <textarea id="stKb" rows="2" oninput="saveNlxhWork()" placeholder="Viết đoạn Kết bài của em..." style="border-color:#fcd34d;"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: IV. LUYỆN TẬP – VẬN DỤNG (BẢNG KIỂM TỰ ĐÁNH GIÁ 10 TIÊU CHÍ) -->
+    <section class="slide" data-title="14. IV. Luyện tập – Vận dụng (Bảng kiểm)">
+      <div class="slide-header">
+        <div>
+          <h2 class="slide-title">IV. LUYỆN TẬP – VẬN DỤNG</h2>
+          <p class="slide-sub">Bảng kiểm 10 tiêu chí tự đánh giá và chỉnh sửa bài viết</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="rubricScore" class="pill pill-amber">Điểm tự đánh giá: 0 / 10</span>
+          <button type="button" class="btn btn-success btn-sm" onclick="setAllRubric(true)">✓ Đạt tất cả</button>
+          <button type="button" class="btn btn-sm" onclick="setAllRubric(false)">↺ Đặt lại</button>
+        </div>
+      </div>
+
+      <table class="framed-table th-blue reveal-item is-hidden allow-student" style="font-size:0.84em;">
+        <thead>
+          <tr>
+            <th style="width:16%;">Phần</th>
+            <th style="width:66%;">Nội dung kiểm tra (SGK KNTT tr. 85–86)</th>
+            <th style="width:9%;">Đạt</th>
+            <th style="width:9%;">Chưa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mở bài</strong></td><td>1. Giới thiệu trực tiếp vấn đề nghị luận có ý nghĩa liên quan đến tuổi trẻ.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb1" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb1" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td rowspan="4"><strong>Thân bài</strong></td><td>2. Giải thích từ ngữ, khái niệm làm rõ bản chất vấn đề cần bàn luận.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb2" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb2" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>3. Trình bày các khía cạnh vấn đề (tính thiết yếu, suy nghĩ – hành động, điều kiện...); có lí lẽ, bằng chứng phù hợp.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb3" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb3" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>4. Bình luận sự đúng đắn, thiết thực; nêu và bác bỏ ý kiến trái ngược để củng cố quan điểm.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb4" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb4" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>5. Định hướng hành động cụ thể của bản thân sau khi nhận thức về vấn đề.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb5" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb5" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td><strong>Kết bài</strong></td><td>6. Khái quát ý nghĩa vấn đề, liên hệ đời sống thực tại, rút ra bài học thúc giục hành động.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb6" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb6" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td rowspan="4"><strong>Diễn đạt &amp; Lập luận</strong></td><td>7. Kết hợp hiệu quả 6 thao tác lập luận, hệ thống luận điểm chặt chẽ, mạch lạc.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb7" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb7" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>8. Lí lẽ xác đáng, bằng chứng tin cậy, phân tích rõ lí lẽ và bằng chứng.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb8" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb8" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>9. Diễn đạt rõ ràng, gãy gọn, thể hiện được chính kiến của người trẻ.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb9" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb9" value="0" onchange="calcRubric()"></td></tr>
+          <tr><td>10. Sử dụng từ ngữ, câu văn tạo sự gắn kết giữa các luận điểm và giữa bằng chứng với lí lẽ.</td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb10" value="1" onchange="calcRubric()"></td><td style="text-align:center;"><input class="rubric-radio" type="radio" name="rb10" value="0" onchange="calcRubric()"></td></tr>
+        </tbody>
+      </table>
+      <div id="rubricNote" style="margin-top:8px; font-weight:700; color:#475569;">Tích chọn từng tiêu chí để xem kết quả tự đánh giá bài viết.</div>
+    </section>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideSelect = document.getElementById('slideSelect');
+    const progressBar = document.getElementById('progressBar');
+    let cur = 0;
+    let fontScale = 1;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.dataset.title || `Slide ${i + 1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showSlide(idx) {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      slideSelect.value = cur;
+      progressBar.style.width = ((cur + 1) / slides.length) * 100 + '%';
+      document.querySelectorAll('.sq-btn').forEach((b, i) => b.classList.toggle('active', i === cur));
+    }
+
+    function goToSlide(idx) { showSlide(idx); }
+    function nextSlide() { showSlide(cur + 1); }
+    function prevSlide() { showSlide(cur - 1); }
+
+    function revealNext() {
+      const active = slides[cur];
+      const hidden = active.querySelector('.reveal-item.is-hidden');
+      if (hidden) hidden.classList.remove('is-hidden');
+      else nextSlide();
+    }
+
+    function revealAll() {
+      slides[cur].querySelectorAll('.reveal-item.is-hidden').forEach(el => el.classList.remove('is-hidden'));
+    }
+
+    function changeFont(delta) {
+      fontScale = Math.min(1.4, Math.max(0.75, fontScale + delta));
+      document.documentElement.style.setProperty('--body-fs', Math.round(25 * fontScale) + 'px');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    function toggleStudentMode() {
+      document.body.classList.toggle('student-mode');
+      const btn = document.getElementById('btnStudentMode');
+      if (btn) btn.classList.toggle('btn-primary');
+    }
+
+    function toggleColors(btn) {
+      const slide = slides[cur];
+      slide.querySelectorAll('.color-scope').forEach(sc => sc.classList.toggle('no-color'));
+      if (btn) btn.classList.toggle('btn-primary');
+    }
+
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+    }
+
+    function downloadHtml() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'giao-an-dien-tu-html5-kntt-nlxh-tuoi-tre.html';
+      a.click();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); revealNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'f') { toggleFullscreen(); }
+    });
+
+    /* GAME LẬT MẢNH GHÉP (CÂU HỎI CHỈ XUẤT HIỆN SAU KHI CHỌN MẢNH GHÉP) */
+    const GAME_DATA = {
+      1: {
+        title: 'Mảnh ghép 1: Khởi nguồn ước mơ',
+        q: 'Bài văn nghị luận về một vấn đề liên quan đến tuổi trẻ (Bài 3 – Ngữ văn 12 KNTT) cần hướng tới điều gì đầu tiên?',
+        opts: [
+          'A. Kể lại một kỉ niệm tuổi thơ đáng nhớ của tác giả.',
+          'B. Nêu được vấn đề có ý nghĩa, gắn với hoài bão, ước mơ của tuổi trẻ.',
+          'C. Chỉ phân tích một tác phẩm văn học trung đại.',
+          'D. Liệt kê các mốc lịch sử phát triển của thanh niên.'
+        ],
+        ans: 1,
+        exp: 'Chính xác! Yêu cầu 1: Nêu được vấn đề có ý nghĩa, liên quan đến những hoài bão, ước mơ của tuổi trẻ để bàn luận.'
+      },
+      2: {
+        title: 'Mảnh ghép 2: Sức mạnh tuổi trẻ',
+        q: 'Trong bài viết tham khảo "Giá trị của tuổi trẻ", GS. Nguyễn Lân Dũng mở đầu Luận điểm 1 bằng chiến thuật nào?',
+        opts: [
+          'A. Nêu định nghĩa lí thuyết khô khan trước.',
+          'B. Đưa 3 tấm gương Việt Nam vượt nghịch cảnh trước rồi mới khái quát lí lẽ.',
+          'C. Chỉ trích thói quen dùng mạng xã hội suốt cả đoạn.',
+          'D. Bỏ qua bằng chứng thực tiễn.'
+        ],
+        ans: 1,
+        exp: 'Chính xác! Chiến thuật “Thực tiễn trước, lí lẽ sau” tạo độ tin cậy tức thì cho người đọc.'
+      },
+      3: {
+        title: 'Mảnh ghép 3: Thử thách & Mục tiêu',
+        q: 'Theo tác giả "Giá trị của tuổi trẻ", mối nguy hiểm lớn hơn đối với hầu hết giới trẻ nằm ở đâu?',
+        opts: [
+          'A. Đặt mục tiêu quá cao và không đạt được mục tiêu.',
+          'B. Đặt mục tiêu quá thấp và đạt được mục tiêu của mình.',
+          'C. Học quá nhiều kĩ năng công nghệ mới.',
+          'D. Tham gia các hoạt động cộng đồng quá sớm.'
+        ],
+        ans: 1,
+        exp: 'Chính xác! Đặt mục tiêu quá thấp và dễ dàng đạt được sẽ dẫn đến lãng phí tiềm năng tuổi trẻ.'
+      },
+      4: {
+        title: 'Mảnh ghép 4: Tư duy phản biện',
+        q: 'Để bài văn nghị luận xã hội đạt chuẩn SGK (tr. 80), người viết cần xử lí ý kiến trái chiều như thế nào?',
+        opts: [
+          'A. Né tránh, không nhắc đến ý kiến trái chiều.',
+          'B. Nêu và phản bác ý kiến trái chiều để củng cố quan điểm của mình.',
+          'C. Đồng tình hoàn toàn với mọi ý kiến trái chiều.',
+          'D. Chỉ đưa vào phần Kết bài.'
+        ],
+        ans: 1,
+        exp: 'Chính xác! Nêu và bác bỏ ý kiến trái chiều giúp lập luận sắc bén, toàn diện và thuyết phục hơn.'
+      }
+    };
+
+    const openedTiles = new Set();
+    let scores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    function addScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      document.getElementById('sc' + team).textContent = scores[team];
+    }
+
+    function selectTile(n) {
+      document.getElementById('gameWaitBox').style.display = 'none';
+      document.getElementById('gameQuestionBox').style.display = 'block';
+      document.querySelectorAll('.puzzle-tile').forEach(t => t.classList.remove('active-tile'));
+      document.getElementById('tile' + n).classList.add('active-tile');
+
+      const d = GAME_DATA[n];
+      document.getElementById('qTitle').textContent = d.title;
+      document.getElementById('qText').textContent = d.q;
+      document.getElementById('qFeedback').textContent = '';
+
+      const wrap = document.getElementById('qOptions');
+      wrap.innerHTML = '';
+      d.opts.forEach((optText, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn';
+        b.style.textAlign = 'left';
+        b.textContent = optText;
+        b.onclick = () => {
+          const fb = document.getElementById('qFeedback');
+          if (idx === d.ans) {
+            b.className = 'btn btn-success';
+            fb.style.color = '#047857';
+            fb.textContent = '✓ ' + d.exp;
+            openedTiles.add(n);
+            document.getElementById('tile' + n).classList.add('opened');
+            if (openedTiles.size === 4) {
+              document.getElementById('secretPicture').style.display = 'block';
+            }
+          } else {
+            b.style.background = '#fee2e2';
+            b.style.borderColor = '#dc2626';
+            fb.style.color = '#b91c1c';
+            fb.textContent = '✕ Chưa chính xác, mời nhóm khác hoặc thử chọn lại!';
+          }
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function resetGame() {
+      openedTiles.clear();
+      [1, 2, 3, 4].forEach(i => {
+        scores[i] = 0;
+        document.getElementById('sc' + i).textContent = '0';
+        const t = document.getElementById('tile' + i);
+        t.classList.remove('opened', 'active-tile');
+      });
+      document.getElementById('secretPicture').style.display = 'none';
+      document.getElementById('gameQuestionBox').style.display = 'none';
+      document.getElementById('gameWaitBox').style.display = 'block';
+    }
+
+    /* ĐỒNG HỒ ĐẾM NGƯỢC */
+    const timers = {};
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+    function startTimer(id, defaultSec) {
+      if (!timers[id]) timers[id] = { rem: defaultSec, iv: null };
+      if (timers[id].iv) return;
+      timers[id].iv = setInterval(() => {
+        if (timers[id].rem > 0) {
+          timers[id].rem--;
+          document.getElementById(id).textContent = fmtTime(timers[id].rem);
+        } else {
+          pauseTimer(id);
+          document.getElementById(id).textContent = 'Hết giờ!';
+        }
+      }, 1000);
+    }
+    function pauseTimer(id) {
+      if (timers[id] && timers[id].iv) {
+        clearInterval(timers[id].iv);
+        timers[id].iv = null;
+      }
+    }
+    function resetTimer(id, sec) {
+      pauseTimer(id);
+      timers[id] = { rem: sec, iv: null };
+      document.getElementById(id).textContent = fmtTime(sec);
+    }
+
+    /* SLIDE 9: CHUYỂN TAB 4 TỔ */
+    function selectTo(n) {
+      [1, 2, 3, 4].forEach(i => {
+        const el = document.getElementById('boxTo' + i);
+        el.style.display = (i === n) ? 'block' : 'none';
+        if (i === n) el.classList.remove('is-hidden');
+        document.getElementById('tabTo' + i).className = (i === n) ? 'btn btn-primary' : 'btn';
+      });
+    }
+
+    /* SLIDE 10: TẮT/MỞ 2 BẢNG CÔNG THỨC SONG SONG */
+    function toggleFormulaPanel(id) {
+      const p = document.getElementById(id);
+      p.classList.toggle('is-collapsed');
+      const icon = document.getElementById(id === 'fPanel1' ? 'fIcon1' : 'fIcon2');
+      if (icon) icon.textContent = p.classList.contains('is-collapsed') ? '▸' : '▾';
+    }
+    function setFormulaLayout(mode) {
+      const g = document.getElementById('formulaGrid');
+      if (mode === 'stack') g.classList.add('single-col');
+      else g.classList.remove('single-col');
+    }
+    function toggleAllFormulas(open) {
+      ['fPanel1', 'fPanel2'].forEach((id, idx) => {
+        const p = document.getElementById(id);
+        p.classList.toggle('is-collapsed', !open);
+        document.getElementById('fIcon' + (idx + 1)).textContent = open ? '▾' : '▸';
+      });
+    }
+
+    /* SLIDE 11: CHUYỂN TAB GỢI Ý MẪU 2 DẠNG (GIÁN TIẾP / TRỰC TIẾP / SONG SONG) */
+    function selectStyle(mode) {
+      const p1 = document.getElementById('stylePane1');
+      const p2 = document.getElementById('stylePane2');
+      const g = document.getElementById('styleGrid');
+      document.getElementById('tabStyle1').className = (mode === 1) ? 'btn btn-primary' : 'btn';
+      document.getElementById('tabStyle2').className = (mode === 2) ? 'btn btn-primary' : 'btn';
+      document.getElementById('tabStyleBoth').className = (mode === 3) ? 'btn btn-primary' : 'btn btn-outline';
+      if (mode === 1) {
+        g.className = 'color-scope';
+        p1.style.display = 'block';
+        p2.style.display = 'none';
+      } else if (mode === 2) {
+        g.className = 'color-scope';
+        p1.style.display = 'none';
+        p2.style.display = 'block';
+      } else {
+        g.className = 'grid-2 color-scope';
+        p1.style.display = 'block';
+        p2.style.display = 'block';
+      }
+    }
+
+    /* SLIDE 13: HỌC SINH TỰ VIẾT & XUẤT BÀI */
+    const NLXH_KEYS = ['stName', 'stClass', 'stTopic', 'stStyle', 'stMb', 'stTb', 'stKb'];
+    function saveNlxhWork() {
+      NLXH_KEYS.forEach(k => {
+        const el = document.getElementById(k);
+        if (el) try { localStorage.setItem('nv12_kntt_nlxh_' + k, el.value); } catch (e) {}
+      });
+    }
+    function restoreNlxhWork() {
+      NLXH_KEYS.forEach(k => {
+        const el = document.getElementById(k);
+        if (el) try {
+          const v = localStorage.getItem('nv12_kntt_nlxh_' + k);
+          if (v !== null) el.value = v;
+        } catch (e) {}
+      });
+    }
+    function exportStudentEssay() {
+      const name = document.getElementById('stName').value.trim() || 'HocSinh';
+      const cls = document.getElementById('stClass').value.trim() || '12';
+      const topic = document.getElementById('stTopic').value;
+      const style = document.getElementById('stStyle').value;
+      const content = [
+        'BÀI VIẾT NGHỊ LUẬN XÃ HỘI – NGỮ VĂN 12 (KNTT – BÀI 3)',
+        '======================================================',
+        `Họ và tên: ${name}  |  Lớp: ${cls}`,
+        `Đề tài: ${topic}`,
+        `Phong cách lựa chọn: ${style}`,
+        '',
+        '1. MỞ BÀI:',
+        document.getElementById('stMb').value,
+        '',
+        '2. THÂN BÀI:',
+        document.getElementById('stTb').value,
+        '',
+        '3. KẾT BÀI:',
+        document.getElementById('stKb').value
+      ].join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name.replace(/\s+/g, '_')}_${cls}_NLXH_TuoiTre.txt`;
+      a.click();
+    }
+
+    /* SLIDE 14: BẢNG KIỂM TỰ ĐÁNH GIÁ */
+    function calcRubric() {
+      let ok = 0, checked = 0;
+      for (let i = 1; i <= 10; i++) {
+        const r = document.querySelector(`input[name="rb${i}"]:checked`);
+        if (r) { checked++; if (r.value === '1') ok++; }
+      }
+      document.getElementById('rubricScore').textContent = `Điểm tự đánh giá: ${ok} / 10`;
+      const note = document.getElementById('rubricNote');
+      if (checked === 0) note.textContent = 'Tích chọn từng tiêu chí để xem kết quả tự đánh giá bài viết.';
+      else if (ok >= 9) { note.style.color = '#047857'; note.textContent = '✓ Xuất sắc! Bài viết đảm bảo đầy đủ yêu cầu kiểu bài và lập luận chặt chẽ.'; }
+      else if (ok >= 7) { note.style.color = '#1d4ed8'; note.textContent = '◐ Khá tốt! Em hãy rà soát và bổ sung thêm các tiêu chí còn tích "Chưa".'; }
+      else { note.style.color = '#b91c1c'; note.textContent = '! Cần chỉnh sửa: Em hãy xem lại Công thức (Slide 10), Gợi ý mẫu (Slide 11) & Hướng dẫn 2 cách (Slide 12) để hoàn thiện bài viết.'; }
+    }
+    function setAllRubric(val) {
+      for (let i = 1; i <= 10; i++) {
+        document.querySelectorAll(`input[name="rb${i}"]`).forEach(r => {
+          r.checked = val ? (r.value === '1') : false;
+        });
+      }
+      calcRubric();
+    }
+
+    restoreNlxhWork();
+    showSlide(0);
+  </script>
+</body>
+</html>

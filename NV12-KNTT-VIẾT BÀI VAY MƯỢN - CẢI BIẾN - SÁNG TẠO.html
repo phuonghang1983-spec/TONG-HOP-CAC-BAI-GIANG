@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ngữ văn 12 • Bài 4: Vay mượn – Cải biến – Sáng tạo trong một tác phẩm văn học</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --success: #047857;
+      --purple: #6d28d9;
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --body-fs: 22px;
+      --ui-fs: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      font-size: var(--ui-fs);
+    }
+    button, select, input, textarea, label { touch-action: manipulation; }
+    .slide button, .slide select, .slide input, .slide textarea, .slide label { font-size: var(--body-fs); }
+
+    .student-quickbar {
+      display: none;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 5px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+    body.student-mode .student-quickbar { display: flex; }
+    .sq-btn {
+      white-space: nowrap;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+      z-index: 20;
+      font-size: 13.5px;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topbar .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .topbar .btn:hover { background: #475569; }
+    .topbar .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .topbar .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    select.slide-select {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      max-width: 280px;
+    }
+    .progress-wrap { height: 3px; background: #334155; width: 100%; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-warn { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .stage {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1340px;
+      height: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      padding: 16px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: var(--body-fs);
+      line-height: 1.48;
+      text-align: justify;
+      animation: fadeIn 0.2s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-mini-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: calc(var(--body-fs) * 1.18);
+      color: var(--primary);
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .method-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .method-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .timer-inline { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; }
+    .timer-inline .btn { padding: 4px 10px; font-size: 16px; }
+    .timer-val { font-family: monospace; font-weight: 800; color: #b91c1c; min-width: 72px; text-align: center; }
+
+    .prompt-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .reveal-item { transition: opacity 0.25s ease; }
+    .reveal-item.is-hidden { display: none; }
+    body.student-mode .reveal-item.is-hidden.allow-student { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .card.accent { border-left-color: var(--accent); background: #fffbeb; }
+    .card.success { border-left-color: var(--success); background: #ecfdf5; }
+    .card.purple { border-left-color: var(--purple); background: #f5f3ff; }
+    .card h3 { margin: 0 0 8px 0; font-size: calc(var(--body-fs) * 1.02); font-weight: 800; color: var(--primary); text-align: left; }
+    .card.accent h3 { color: var(--accent); }
+    .card.success h3 { color: var(--success); }
+    .card.purple h3 { color: var(--purple); }
+    .card p, .card li { text-align: justify; }
+
+    /* Cover */
+    .cover-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .cover-org { font-weight: 800; color: var(--primary); text-align: center; }
+    .cover-main h1 { font-family: 'Merriweather', Georgia, serif; font-size: calc(var(--body-fs) * 1.38); color: var(--primary); margin: 12px 0; line-height: 1.3; text-align: center; }
+    .cover-sub { color: var(--accent); font-weight: 700; text-align: center; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    /* Trò chơi Lật mảnh ghép */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 12px 0;
+    }
+    .puzzle-tile {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border: 2px solid #93c5fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .puzzle-tile:hover { transform: translateY(-2px); }
+    .puzzle-tile.state-q {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+      text-align: justify;
+      align-items: flex-start;
+    }
+    .puzzle-tile.state-a {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      text-align: justify;
+      align-items: flex-start;
+    }
+    .tile-badge {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+    }
+    .puzzle-tile.state-q .tile-badge { background: #fef3c7; color: #b45309; }
+    .puzzle-tile.state-a .tile-badge { background: #d1fae5; color: #047857; }
+
+    /* Trò chơi Nối luận điểm - Dẫn chứng */
+    .match-btn {
+      display: block;
+      width: 100%;
+      text-align: justify;
+      padding: 9px 13px;
+      margin: 7px 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-btn.selected { border-color: #2563eb; background: #eff6ff; color: #1e3a8a; }
+    .match-btn.matched { border-color: #059669; background: #d1fae5; color: #065f46; font-weight: 700; }
+    .match-btn.mismatch { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+    /* Ngữ liệu tham khảo & Tô màu song song từng phần (KHÔNG GẠCH CHÂN) */
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .pair-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .excerpt-card {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 15px;
+      text-align: justify;
+      line-height: 1.48;
+    }
+    .excerpt-card p { margin-bottom: 8px; text-indent: 1.4em; text-align: justify; }
+    .excerpt-card p:last-child { margin-bottom: 0; }
+
+    .comment-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+      line-height: 1.48;
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comment-card p { text-align: justify; margin-bottom: 6px; }
+
+    .c-red-bold { color: #dc2626; font-weight: 800; }
+    .c-ld { color: #1d4ed8; font-weight: 700; }
+    .c-ll { color: #047857; font-weight: 600; }
+    .c-dc { color: #6d28d9; font-weight: 600; }
+    .c-other { color: #b45309; font-weight: 600; }
+
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .legend-chip { font-size: 16px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; }
+
+    /* Nhóm thực hành */
+    .grp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .grp-tab { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 11px; font-size: 17px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .grp-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grp-pane { display: none; }
+    .grp-pane.active { display: block; }
+
+    textarea, select.form-control, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      margin-top: 4px;
+      background: #fff;
+      color: var(--text);
+      text-align: justify;
+    }
+    textarea { min-height: 110px; resize: vertical; line-height: 1.48; }
+
+    /* Game & Quiz */
+    .scoreboard { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    .team-box { flex: 1; min-width: 220px; background: #f1f5f9; border: 2px solid #94a3b8; border-radius: 10px; padding: 7px 13px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .opt-btn { display: block; width: 100%; text-align: justify; padding: 9px 13px; margin: 6px 0; border: 2px solid #cbd5e1; border-radius: 9px; background: #fff; cursor: pointer; }
+    .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Rubric Table */
+    table.rubric-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; text-align: justify; }
+    table.rubric-table th { background: var(--primary); color: #fff; padding: 7px 10px; text-align: left; }
+    table.rubric-table td { padding: 7px 10px; border-bottom: 1px solid #cbd5e1; vertical-align: middle; text-align: justify; }
+    .rubric-opt { padding: 4px 9px; font-size: 16px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-weight: 700; cursor: pointer; margin: 2px; }
+    .rubric-opt.active-good { background: #059669; color: #fff; border-color: #059669; }
+    .rubric-opt.active-mid { background: #d97706; color: #fff; border-color: #d97706; }
+    .rubric-opt.active-low { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    .essay-box { background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 10px; padding: 14px 18px; text-align: justify; line-height: 1.56; }
+    .essay-box p { text-indent: 1.5em; margin-bottom: 10px; text-align: justify; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px 22px; border-top: 6px solid var(--primary); }
+
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #0f766e; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 15px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 999; display: none; max-width: 92vw; text-align: center; }
+
+    .bottombar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 12px calc(5px + env(safe-area-inset-bottom, 0px)) 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .pair-row { grid-template-columns: 1fr !important; }
+      .slide { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      .puzzle-grid { grid-template-columns: 1fr; }
+      .hide-mobile { display: none !important; }
+      table.rubric-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="student-quickbar" aria-label="Đi nhanh tới bài tập">
+    <button type="button" class="sq-btn" onclick="goToSlide(1)">Khởi động</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(2)">I. Yêu cầu kiểu đề</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(3)">II. Ngữ liệu (P1)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(4)">II. Ngữ liệu (P2)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(5)">III. Thực hành (B1–2)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(6)">III. Thực hành (B3–4)</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(7)">III. Lập dàn ý nhóm</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(8)">III. Tự viết bài</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(9)">III. Bài viết mẫu</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(10)">Trò chơi trắc nghiệm</button>
+    <button type="button" class="sq-btn" onclick="goToSlide(11)">IV. Luyện tập vận dụng</button>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-group">
+      <button class="btn" onclick="prevSlide()">◀ Trước</button>
+      <select id="slideSelect" class="slide-select" onchange="goToSlide(Number(this.value))" aria-label="Chọn trang"></select>
+      <button class="btn" onclick="nextSlide()">Sau ▶</button>
+      <button class="btn btn-primary" onclick="revealNext()">→</button>
+      <button id="btnStudentMode" class="btn" onclick="toggleStudentMode()">Chế độ HS</button>
+      <button class="btn btn-success hide-mobile" onclick="revealAll()">👁 Hiện tất cả</button>
+    </div>
+    <div class="topbar-group hide-mobile">
+      <button class="btn" onclick="changeFont(-0.08)">A-</button>
+      <button class="btn" onclick="changeFont(0.08)">A+</button>
+      <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+  <!-- MAIN STAGE -->
+  <div class="stage">
+
+    <!-- SLIDE 1: TRANG BÌA -->
+    <section class="slide active" data-title="1. Trang bìa">
+      <div class="cover-box">
+        <div class="cover-org">
+          SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG • TRƯỜNG THPT THẠNH MỸ TÂY<br>
+          <span style="color:#b45309;">NGỮ VĂN 12 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
+        </div>
+        <div class="cover-main">
+          <span class="tag">Bài 4 • Kĩ năng Viết</span>
+          <h1>VIẾT BÀI VĂN NGHỊ LUẬN VỀ VIỆC VAY MƯỢN – CẢI BIẾN – SÁNG TẠO TRONG MỘT TÁC PHẨM VĂN HỌC</h1>
+          <div class="cover-sub">Ngữ văn 12 • Tập 1 • Bộ sách Kết nối tri thức với cuộc sống</div>
+        </div>
+        <div class="cover-meta">
+          <div><strong>Giáo viên:</strong> Nguyễn Phượng Hằng</div>
+          <div><strong>Đơn vị:</strong> Trường THPT Thạnh Mỹ Tây</div>
+          <div><strong>Môn học:</strong> Ngữ văn 12</div>
+          <div><strong>Bộ sách:</strong> Kết nối tri thức với cuộc sống</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: KHỞI ĐỘNG – LẬT MẢNH GHÉP -->
+    <section class="slide" data-title="2. Khởi động: Lật mảnh ghép">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 2 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">KHỞI ĐỘNG – LẬT MẢNH GHÉP</h2>
+        <span class="tag">Trò chơi khởi động</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Hướng dẫn chơi</span> Chia 2 đội thi đua • Học sinh chọn 1 mảnh ghép: <strong>bấm lần 1</strong> hiện câu hỏi, <strong>bấm lần 2</strong> hiện đáp án • Trả lời đúng cộng 10 điểm.</div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="team-box" style="border-color:#2563eb; background:#eff6ff;">
+          <span>Đội 1</span>
+          <span><span id="scoreA">0</span> điểm <button class="btn btn-primary" onclick="addScore('A', 10)">+10</button></span>
+        </div>
+        <div class="team-box" style="border-color:#d97706; background:#fffbeb;">
+          <span>Đội 2</span>
+          <span><span id="scoreB">0</span> điểm <button class="btn btn-warn" onclick="addScore('B', 10)">+10</button></span>
+        </div>
+        <button class="btn" onclick="resetPuzzleAndScore()">↺ Chơi lại</button>
+      </div>
+
+      <div class="puzzle-grid" id="puzzleGrid">
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(0, this)">
+          <span class="tile-badge">Mảnh ghép 1</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(1, this)">
+          <span class="tile-badge">Mảnh ghép 2</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(2, this)">
+          <span class="tile-badge">Mảnh ghép 3</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(3, this)">
+          <span class="tile-badge">Mảnh ghép 4</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(4, this)">
+          <span class="tile-badge">Mảnh ghép 5</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+        <button type="button" class="puzzle-tile" data-step="0" onclick="stepPuzzle(5, this)">
+          <span class="tile-badge">Mảnh ghép 6</span>
+          <span>Bấm lần 1 xem câu hỏi</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PHẦN I. YÊU CẦU KIỂU ĐỀ -->
+    <section class="slide" data-title="3. Phần I. Yêu cầu kiểu đề">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 3 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN I. YÊU CẦU KIỂU ĐỀ</h2>
+        <span class="tag">Khám phá tri thức</span>
+      </div>
+
+      <div class="card">
+        <h3>Câu hỏi nhận diện trọng tâm kiểu bài</h3>
+        <p style="margin-bottom:8px;">Khi viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học, nhiệm vụ cốt lõi của người viết là gì?</p>
+        <button type="button" class="opt-btn" onclick="checkReqQuiz(this, false)">A. Kể lại toàn bộ diễn biến cốt truyện của hai tác phẩm theo trình tự thời gian từ đầu đến cuối</button>
+        <button type="button" class="opt-btn" onclick="checkReqQuiz(this, true)">B. Phân tích phương diện kế thừa, cách tân và đánh giá giá trị tác phẩm qua dẫn chứng cụ thể</button>
+        <button type="button" class="opt-btn" onclick="checkReqQuiz(this, false)">C. Nêu cảm nhận chủ quan về cuộc đời nhà văn mà không cần đối chiếu với tác phẩm gốc đi trước</button>
+        <button type="button" class="opt-btn" onclick="checkReqQuiz(this, false)">D. Chỉ liệt kê những chi tiết giống nhau giữa hai văn bản và bỏ qua các điểm đổi mới nghệ thuật</button>
+        <div id="reqQuizFb" style="font-weight:700; margin-top:8px;"></div>
+      </div>
+
+      <div class="card accent">
+        <h3>4 Yêu cầu cần đạt của kiểu bài</h3>
+        <div class="reveal-item is-hidden allow-student" style="margin-bottom:8px;">
+          <p><strong>1.</strong> Giới thiệu chung về tác phẩm được lựa chọn; mối quan hệ giữa tác phẩm đó với tác phẩm mà nó đã chịu ảnh hưởng.</p>
+        </div>
+        <div class="reveal-item is-hidden allow-student" style="margin-bottom:8px;">
+          <p><strong>2.</strong> Chỉ ra và phân tích được các phương diện, khía cạnh chủ yếu của sự tiếp nhận, chịu ảnh hưởng... trong tác phẩm.</p>
+        </div>
+        <div class="reveal-item is-hidden allow-student" style="margin-bottom:8px;">
+          <p><strong>3.</strong> Chỉ ra và phân tích được những điểm cách tân, sáng tạo của tác giả khi tiếp nhận ảnh hưởng từ tác phẩm khác.</p>
+        </div>
+        <div class="reveal-item is-hidden allow-student">
+          <p><strong>4.</strong> Đánh giá giá trị của tác phẩm xét trên phương diện tiếp nhận và sáng tạo dựa vào các dẫn chứng cụ thể.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PHẦN II. NGỮ LIỆU THAM KHẢO (PHẦN 1) -->
+    <section class="slide" data-title="4. Phần II. Ngữ liệu tham khảo (Phần 1)">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 4 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN II. NGỮ LIỆU THAM KHẢO (Phần 1)</h2>
+        <span class="tag">Thảo luận nhóm 4 HS</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhiệm vụ nhóm 4 HS</span> Đọc ngữ liệu &amp; thảo luận từng phần → bấm <strong>→</strong> để mở lần lượt từng đáp án nhận xét.</div>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-red-bold">Đỏ đậm: Vấn đề nghị luận / Tác phẩm &amp; Tác giả</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Yếu tố khác</span>
+      </div>
+
+      <!-- CẶP 1: MỞ BÀI -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <div style="text-align:center; font-weight:800; color:var(--primary); margin-bottom:6px;">MẪU GỐC SƠN TINH, THUỶ TINH VÀ SÁNG TẠO CỦA HOÀ VANG TRONG TRUYỆN NGẮN “SỰ TÍCH NHỮNG NGÀY ĐẸP TRỜI” (Trích – Nguyễn Thị Nương)</div>
+          <p><span class="c-dc"><em>Sơn Tinh, Thuỷ Tinh</em></span> <span class="c-ll">là một thần thoại đã được truyền thuyết hoá, nằm trong chuỗi truyền thuyết về thời Hùng Vương. Tình huống hấp dẫn, hình tượng độc đáo khiến</span> <span class="c-dc"><em>Sơn Tinh, Thuỷ Tinh</em></span> <span class="c-ll">trở thành một trong những mẫu gốc có ảnh hưởng sâu rộng trong đời sống của nhân dân và trong văn học viết [...]. Trong số đó, sự hồi sinh độc đáo và thú vị nhất của mẫu gốc</span> <span class="c-dc"><em>Sơn Tinh, Thuỷ Tinh</em></span> <span class="c-ll">được thể hiện ở truyện ngắn</span> <span class="c-red-bold"><em>Sự tích những ngày đẹp trời</em> của Hoà Vang</span>. <span class="c-other">Người cầm bút “mang hồn cổ tích” này thực sự đã tạo nên</span> <span class="c-red-bold">một sinh mệnh mới cho câu chuyện xưa</span>.</p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--primary);">Câu hỏi 1: Nhận xét cách mở bài của văn bản</strong>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ll">• Đáp án 1: Giới thiệu trực tiếp tác phẩm nguồn</span> <span class="c-dc"><em>Sơn Tinh, Thuỷ Tinh</em></span> <span class="c-ll">và truyện ngắn</span> <span class="c-red-bold"><em>Sự tích những ngày đẹp trời</em> của Hoà Vang</span>.</p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-ll">• Đáp án 2: Chỉ rõ quan hệ kế thừa – cách tân và nêu</span> <span class="c-red-bold">vấn đề nghị luận: sự sáng tạo “sinh mệnh mới” cho câu chuyện xưa</span>.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <!-- CẶP 2: HỆ THỐNG LẬP LUẬN - LUẬN ĐIỂM 1 -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ld"><strong>1. Biến đổi chủ đề và cốt truyện:</strong></span> <span class="c-ll">Viết</span> <span class="c-red-bold"><em>Sự tích những ngày đẹp trời</em></span>, <span class="c-dc"><span class="c-red-bold">Hoà Vang</span> vẫn dựa trên nền cơ bản của cốt truyện cũ,</span> <span class="c-ll">nhưng chuyển hướng sang chủ đề khám phá vẻ đẹp tình yêu và chiều sâu tâm hồn con người.</span> <span class="c-dc">Tạo dựng các xung đột mới (Thuỷ Tinh – Vua Hùng, Thuỷ Tinh – thuỷ thần, bổn phận – khát vọng yêu của Mị Nương), lược bỏ mâu thuẫn Sơn Tinh – Thuỷ Tinh;</span> <span class="c-ll">lấy thách cưới làm đầu mối xung đột</span> <span class="c-other">(vua “trọng việc hơn trọng tình” – chàng trai “luỵ tình”)</span> <span class="c-ll">và mở rộng tình tiết</span> <span class="c-dc">từ thế giới truyền thuyết sang đời sống hiện đại đa chiều.</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--accent);">Câu hỏi 2: Nhận xét Luận điểm 1 (Chủ đề &amp; cốt truyện)</strong>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Đáp án 1 (Luận điểm):</span> <span class="c-ll">Nêu rõ sự biến đổi chủ đề và cốt truyện của</span> <span class="c-red-bold"><em>Sự tích những ngày đẹp trời</em> (Hoà Vang)</span>.</p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-ll">• Đáp án 2 (Lí lẽ &amp; dẫn chứng):</span> <span class="c-other">Lí giải mạch cảm hứng tình yêu – tâm lí; đối chiếu xung đột mới, chi tiết thách cưới và sự lược bỏ mâu thuẫn cũ</span>.</p>
+          </div>
+          <button type="button" class="btn btn-warn" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PHẦN II. NGỮ LIỆU THAM KHẢO (PHẦN 2) -->
+    <section class="slide" data-title="5. Phần II. Ngữ liệu tham khảo (Phần 2)">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 5 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN II. NGỮ LIỆU THAM KHẢO (Phần 2)</h2>
+        <span class="tag">Thảo luận nhóm 4 HS</span>
+      </div>
+
+      <!-- CẶP 3: LUẬN ĐIỂM 2 & 3 -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><span class="c-ld"><strong>2. Biến đổi nhân vật:</strong></span> <span class="c-dc">Thuỷ Tinh “thoát xác” khỏi vẻ hung bạo cũ,</span> <span class="c-other">đẹp và buồn, hào hoa, kìm nén giận dữ vì sự thanh thản của Mị Nương;</span> <span class="c-dc">Mị Nương không còn là “nguyên cớ đẹp” mờ nhạt,</span> <span class="c-other">vừa nết na chu toàn bổn phận vừa có “chút riêng nhỏ âm thầm” và khát vọng yêu.</span></p>
+          <p><span class="c-ld"><strong>3. Lời kể và giọng điệu:</strong></span> <span class="c-ll"><span class="c-red-bold">Hoà Vang</span> tạo chất thơ, cảm hứng lãng mạn qua</span> <span class="c-dc">giọng kể đa thanh (sôi nổi, nồng nàn của Thuỷ Tinh; trầm tĩnh, ấm áp của Sơn Tinh; trẻ trung, đằm thắm của Mị Nương; giọng người kể chuyện mang tấm lòng trẻ thơ).</span></p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--success);">Câu hỏi 3: Nhận xét Luận điểm 2 &amp; 3</strong>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Đáp án 1 (Luận điểm):</span> <span class="c-ll">Triển khai rõ sự biến đổi nhân vật và lời kể, giọng điệu trong</span> <span class="c-red-bold"><em>Sự tích những ngày đẹp trời</em></span>.</p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-ll">• Đáp án 2 (Lí lẽ &amp; dẫn chứng):</span> <span class="c-other">Làm nổi bật chiều sâu nội tâm, giọng điệu đa thanh và trích dẫn hình ảnh, từ ngữ tiêu biểu</span>.</p>
+          </div>
+          <button type="button" class="btn btn-success" onclick="revealNext()">→</button>
+        </div>
+      </div>
+
+      <!-- CẶP 4: KẾT BÀI & TÓM GỌN HỆ THỐNG LẬP LUẬN -->
+      <div class="pair-row">
+        <div class="excerpt-card">
+          <p><strong>[Đoạn khép lại văn bản trích]:</strong> <span class="c-dc">Lời nói sâu lắng trầm buồn hay thiết tha của Thuỷ Tinh; giọng trầm ấm, chững chạc của Sơn Tinh; giọng tự nhiên, hồn nhiên, đằm thắm của Mị Nương...</span> <span class="c-ll">hòa quyện trong giọng kể với tấm lòng trẻ thơ, làm sống dậy cảm xúc trong sáng và sức sống kì diệu của thế giới cổ tích.</span></p>
+          <p class="reveal-item is-hidden allow-student" style="margin-top:8px; background:#eff6ff; padding:8px 10px; border-radius:8px;"><span class="c-ld"><strong>Tóm gọn hệ thống lập luận:</strong></span> <span class="c-red-bold">Mở bài</span> nêu quan hệ kế thừa – sáng tạo → <span class="c-ld">(1) Biến đổi chủ đề, cốt truyện</span> → <span class="c-ld">(2) Biến đổi nhân vật</span> → <span class="c-ld">(3) Lời kể, giọng điệu</span> → <span class="c-red-bold">Kết bài</span> khẳng định sức sống mới.</p>
+        </div>
+        <div class="comment-card">
+          <div>
+            <strong style="color:var(--purple);">Câu hỏi 4: Nhận xét Kết bài &amp; Tóm gọn lập luận</strong>
+            <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-red-bold">• Đáp án 1 (Kết bài):</span> <span class="c-ll">Khái quát nét đẹp nghệ thuật và khẳng định sức sống mới của truyện (cần nhấn mạnh thêm ý nghĩa tư tưởng ở văn bản trọn vẹn)</span>.</p>
+            <p class="reveal-item is-hidden allow-student"><span class="c-other">• Đáp án 2 (Tóm gọn lập luận):</span> <span class="c-ll">Lập luận chặt chẽ theo trục 3 luận điểm trọng tâm, kết hợp</span> <span class="c-ll">lí lẽ</span> <span class="c-other">và</span> <span class="c-dc">dẫn chứng</span> <span class="c-ll">đối chiếu rõ ràng</span>.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="revealNext()">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PHẦN III. THỰC HÀNH VIẾT (BƯỚC 1 & 2) -->
+    <section class="slide" data-title="6. Phần III. Thực hành viết (Bước 1 &amp; 2)">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 6 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN III. THỰC HÀNH VIẾT (Bước 1 &amp; Bước 2)</h2>
+        <span class="tag">HS đã soạn trước ở nhà</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành (đã giao HS soạn bài trước ở nhà):</strong> Viết bài văn nghị luận (khoảng 600 chữ) phân tích việc <span class="c-red-bold">vay mượn – cải biến – sáng tạo</span> trong vở kịch <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> so với truyện cổ tích cùng tên.
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Lưu ý soạn bài</span> HS mang phần đã chuẩn bị ở nhà lên lớp đối chiếu, hoàn thiện dàn ý &amp; bấm <strong>→</strong> để mở lần lượt từng phần đáp án chốt.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="t1">10:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('t1')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('t1')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('t1', 600)">10'</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lí thuyết bố cục kiểu bài &amp; Tìm ý – Lập dàn ý</h3>
+          <p><span class="c-red-bold">• Mở bài:</span> <span class="c-ll">Giới thiệu tác phẩm tiếp biến và tác phẩm nguồn; nêu luận đề (vay mượn – cải biến – sáng tạo).</span></p>
+          <p style="margin-top:6px;"><span class="c-ld">• Thân bài (3 trục luận điểm):</span> <span class="c-ll">(1) Vay mượn yếu tố nền tảng; (2) Cải biến tình huống, xung đột, kết thúc; (3) Sáng tạo nghệ thuật, tư tưởng, thông điệp – mỗi luận điểm gắn</span> <span class="c-ll">lí lẽ</span> <span class="c-other">và</span> <span class="c-dc">dẫn chứng</span>.</p>
+          <p style="margin-top:6px;"><span class="c-red-bold">• Kết bài:</span> <span class="c-ll">Khẳng định giá trị sáng tạo của tác phẩm và ý nghĩa tiếp biến.</span></p>
+        </div>
+
+        <div class="card accent">
+          <h3>Bài soạn chuẩn bị ở nhà của các nhóm</h3>
+          <div class="grp-tabs">
+            <button type="button" class="grp-tab active" onclick="switchGrp(this, 'p1', 1)">Nhóm 1</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p1', 2)">Nhóm 2</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p1', 3)">Nhóm 3</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p1', 4)">Nhóm 4</button>
+          </div>
+          <div class="grp-pane active" data-grp="p1-1"><textarea id="g-p1-1" placeholder="Nhóm 1 đối chiếu/hoàn thiện phần Mở bài &amp; Vay mượn đã soạn ở nhà..." oninput="saveField('g-p1-1')"></textarea></div>
+          <div class="grp-pane" data-grp="p1-2"><textarea id="g-p1-2" placeholder="Nhóm 2 đối chiếu/hoàn thiện phần Mở bài &amp; Vay mượn đã soạn ở nhà..." oninput="saveField('g-p1-2')"></textarea></div>
+          <div class="grp-pane" data-grp="p1-3"><textarea id="g-p1-3" placeholder="Nhóm 3 đối chiếu/hoàn thiện phần Mở bài &amp; Vay mượn đã soạn ở nhà..." oninput="saveField('g-p1-3')"></textarea></div>
+          <div class="grp-pane" data-grp="p1-4"><textarea id="g-p1-4" placeholder="Nhóm 4 đối chiếu/hoàn thiện phần Mở bài &amp; Vay mượn đã soạn ở nhà..." oninput="saveField('g-p1-4')"></textarea></div>
+        </div>
+      </div>
+
+      <div id="ans-p1" class="card success" style="margin-top:4px;">
+        <h3>Đáp án chốt lần lượt (bấm → để mở từng ý)</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-red-bold">• Ý 1 – Mở bài:</span> <span class="c-ll">Giới thiệu truyện cổ tích và vở kịch</span> <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span>; <span class="c-ll">khẳng định sự kế thừa và cải biến đặt ra vấn đề sống chân thực, nhân tính.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Ý 2 – Luận điểm Vay mượn:</span> <span class="c-ll">Kế thừa cốt truyện, tình huống và nhân vật nền tảng.</span> <span class="c-dc">Tình huống Nam Tào gạch nhầm sổ, mô-típ nhập hồn vào xác anh hàng thịt và các nhân vật Trương Ba, vợ Trương Ba, Đế Thích.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PHẦN III. THỰC HÀNH VIẾT (BƯỚC 3 & 4) -->
+    <section class="slide" data-title="7. Phần III. Thực hành viết (Bước 3 &amp; 4)">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 7 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN III. THỰC HÀNH VIẾT (Bước 3 &amp; Bước 4)</h2>
+        <span class="tag">HS làm trước • GV chốt sau</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> Viết bài văn nghị luận (khoảng 600 chữ) phân tích việc <span class="c-red-bold">vay mượn – cải biến – sáng tạo</span> trong vở kịch <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> so với truyện cổ tích cùng tên.
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Bước 3 &amp; 4</span> <strong>Bước 3:</strong> Thực hành viết đoạn/bài bám sát dàn ý → <strong>Bước 4:</strong> Chỉnh sửa lập luận, dẫn chứng, chính tả &amp; thông điệp.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="t2">10:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('t2')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('t2')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('t2', 600)">10'</button>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <h3 style="margin:0;">Nối luận điểm – Dẫn chứng</h3>
+          <button type="button" class="btn" onclick="resetMatchGame()">↺ Chơi lại</button>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <button type="button" class="match-btn" data-side="left" data-pair="1" onclick="pickMatch(this)">1. Vay mượn cốt truyện &amp; nhân vật</button>
+            <button type="button" class="match-btn" data-side="left" data-pair="2" onclick="pickMatch(this)">2. Cải biến xung đột &amp; kết thúc</button>
+            <button type="button" class="match-btn" data-side="left" data-pair="3" onclick="pickMatch(this)">3. Sáng tạo nghệ thuật &amp; thông điệp</button>
+          </div>
+          <div>
+            <button type="button" class="match-btn" data-side="right" data-pair="2" onclick="pickMatch(this)">A. Mâu thuẫn nội tâm Hồn – Xác; từ chối nhập xác cu Tị</button>
+            <button type="button" class="match-btn" data-side="right" data-pair="3" onclick="pickMatch(this)">B. Đối thoại Hồn – Xác sắc sảo; phê phán lối sống chắp vá</button>
+            <button type="button" class="match-btn" data-side="right" data-pair="1" onclick="pickMatch(this)">C. Nam Tào gạch nhầm sổ; nhập hồn vào xác anh hàng thịt</button>
+          </div>
+        </div>
+        <div id="matchFb" style="font-weight:700; margin-top:8px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card success">
+          <h3>Lí thuyết SGK (Bước 3 &amp; Bước 4) – Vận dụng vào đề</h3>
+          <p><span class="c-other">• Bước 3 – Thực hành viết:</span> <span class="c-ll">Triển khai đoạn/bài làm rõ sự biến đổi xung đột, kết thúc, nghệ thuật đối thoại, thông điệp và phần kết bài khẳng định giá trị sáng tạo.</span></p>
+          <p style="margin-top:6px;"><span class="c-other">• Bước 4 – Chỉnh sửa:</span> <span class="c-ll">Rà soát xem đã gắn đủ</span> <span class="c-ll">lí lẽ</span> <span class="c-other">và</span> <span class="c-dc">bằng chứng</span> <span class="c-ll">chưa, chỉnh câu văn thiếu mạch lạc, lỗi chính tả và tăng tính khái quát.</span></p>
+        </div>
+
+        <div class="card accent">
+          <h3>Bài thực hành của các nhóm</h3>
+          <div class="grp-tabs">
+            <button type="button" class="grp-tab active" onclick="switchGrp(this, 'p2', 1)">Nhóm 1</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p2', 2)">Nhóm 2</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p2', 3)">Nhóm 3</button>
+            <button type="button" class="grp-tab" onclick="switchGrp(this, 'p2', 4)">Nhóm 4</button>
+          </div>
+          <div class="grp-pane active" data-grp="p2-1"><textarea id="g-p2-1" placeholder="Nhóm 1 viết ý Cải biến, Sáng tạo, Kết bài &amp; ghi chú chỉnh sửa..." oninput="saveField('g-p2-1')"></textarea></div>
+          <div class="grp-pane" data-grp="p2-2"><textarea id="g-p2-2" placeholder="Nhóm 2 viết ý Cải biến, Sáng tạo, Kết bài &amp; ghi chú chỉnh sửa..." oninput="saveField('g-p2-2')"></textarea></div>
+          <div class="grp-pane" data-grp="p2-3"><textarea id="g-p2-3" placeholder="Nhóm 3 viết ý Cải biến, Sáng tạo, Kết bài &amp; ghi chú chỉnh sửa..." oninput="saveField('g-p2-3')"></textarea></div>
+          <div class="grp-pane" data-grp="p2-4"><textarea id="g-p2-4" placeholder="Nhóm 4 viết ý Cải biến, Sáng tạo, Kết bài &amp; ghi chú chỉnh sửa..." oninput="saveField('g-p2-4')"></textarea></div>
+        </div>
+      </div>
+
+      <div id="ans-p2" class="card success" style="margin-top:4px;">
+        <h3>Đáp án chốt lần lượt (bấm → để mở từng ý)</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-ld">• Ý 1 – Luận điểm Cải biến:</span> <span class="c-ll">Chuyển trọng tâm sang bi kịch nội tâm và đổi cái kết.</span> <span class="c-dc">Xung đột giữa Hồn thanh cao và Xác thô phàm; Trương Ba từ chối nhập vào xác cu Tị.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-ld">• Ý 2 – Luận điểm Sáng tạo:</span> <span class="c-ll">Đổi mới nghệ thuật kịch và chiều sâu tư tưởng.</span> <span class="c-dc">Đối thoại trực diện giữa Hồn và Xác; phê phán lối sống “sống nhờ”, “sống chắp vá”.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-red-bold">• Ý 3 – Kết bài: Khẳng định giá trị tác phẩm của Lưu Quang Vũ và khát vọng sống chân thực, trọn vẹn của con người.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PHẦN III. THỰC HÀNH VIẾT – LẬP DÀN Ý NHÓM -->
+    <section class="slide" data-title="8. Phần III. Lập dàn ý chi tiết theo nhóm">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 8 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN III. THỰC HÀNH VIẾT – Lập dàn ý chi tiết</h2>
+        <span class="tag">HS làm trước • GV chốt sau</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> Viết bài văn nghị luận (khoảng 600 chữ) phân tích việc <span class="c-red-bold">vay mượn – cải biến – sáng tạo</span> trong vở kịch <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> so với truyện cổ tích cùng tên.
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">4 Bước viết</span> Vận dụng <strong>Bước 1 (Chuẩn bị)</strong> &amp; <strong>Bước 2 (Tìm ý, lập dàn ý)</strong> theo nhóm (15 phút) trước khi đối chiếu dàn ý chuẩn của GV.</div>
+        <div class="timer-inline">
+          <span class="timer-val" id="t3">15:00</span>
+          <button type="button" class="btn btn-success" onclick="startTimer('t3')">Bắt đầu</button>
+          <button type="button" class="btn" onclick="pauseTimer('t3')">Dừng</button>
+          <button type="button" class="btn" onclick="resetTimer('t3', 900)">15'</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sản phẩm Dàn ý của 4 Nhóm</h3>
+        <div class="grp-tabs">
+          <button type="button" class="grp-tab active" onclick="switchGrp(this, 'dy', 1)">Nhóm 1: Mở bài</button>
+          <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 2)">Nhóm 2: Thân bài (Vay mượn)</button>
+          <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 3)">Nhóm 3: Thân bài (Cải biến &amp; Sáng tạo)</button>
+          <button type="button" class="grp-tab" onclick="switchGrp(this, 'dy', 4)">Nhóm 4: Kết bài</button>
+        </div>
+        <div class="grp-pane active" data-grp="dy-1"><textarea id="g-dy-1" placeholder="Nhóm 1 viết dàn ý hoặc đoạn Mở bài..." oninput="saveField('g-dy-1')"></textarea></div>
+        <div class="grp-pane" data-grp="dy-2"><textarea id="g-dy-2" placeholder="Nhóm 2 lập ý phần Vay mượn..." oninput="saveField('g-dy-2')"></textarea></div>
+        <div class="grp-pane" data-grp="dy-3"><textarea id="g-dy-3" placeholder="Nhóm 3 lập ý phần Cải biến xung đột, kết thúc &amp; Sáng tạo đối thoại..." oninput="saveField('g-dy-3')"></textarea></div>
+        <div class="grp-pane" data-grp="dy-4"><textarea id="g-dy-4" placeholder="Nhóm 4 viết dàn ý hoặc đoạn Kết bài..." oninput="saveField('g-dy-4')"></textarea></div>
+      </div>
+
+      <div style="margin:6px 0 8px 0; display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-success" onclick="exportGroupDrafts()">Xuất dàn ý 4 nhóm (.txt)</button>
+      </div>
+
+      <div id="ans-dy" class="card success">
+        <h3>Dàn ý chuẩn hướng dẫn của GV (bấm → để mở lần lượt từng phần)</h3>
+        <p class="reveal-item is-hidden allow-student"><span class="c-red-bold">I. Mở bài:</span> <span class="c-ll">Giới thiệu truyện cổ tích và vở kịch</span> <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span>; <span class="c-ll">nêu vấn đề vay mượn – cải biến – sáng tạo.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-other">II. Thân bài:</span> <span class="c-ld">(1) Vay mượn:</span> <span class="c-dc">tình huống Nam Tào gạch nhầm sổ, mô-típ nhập hồn xác hàng thịt, nhân vật quen thuộc;</span> <span class="c-ld">(2) Cải biến:</span> <span class="c-ll">bi kịch nội tâm Hồn – Xác,</span> <span class="c-dc">từ chối nhập xác cu Tị;</span> <span class="c-ld">(3) Sáng tạo:</span> <span class="c-ll">đối thoại kịch sắc sảo,</span> <span class="c-dc">phê phán lối sống chắp vá, đề cao sự sống chân thực.</span></p>
+        <p class="reveal-item is-hidden allow-student" style="margin-top:6px;"><span class="c-red-bold">III. Kết bài: Khẳng định giá trị sáng tạo của tác phẩm và ý nghĩa sống là chính mình.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PHẦN III. THỰC HÀNH VIẾT – HỌC SINH VIẾT BÀI CÁ NHÂN -->
+    <section class="slide" data-title="9. Phần III. Học sinh thực hành viết bài">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 9 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN III. THỰC HÀNH VIẾT – Học sinh viết bài</h2>
+        <span class="tag">Thực hành cá nhân</span>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành (đã soạn trước ở nhà):</strong> Viết bài văn nghị luận (khoảng 600 chữ) phân tích việc <span class="c-red-bold">vay mượn – cải biến – sáng tạo</span> trong vở kịch <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> so với truyện cổ tích cùng tên.
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Bước 3</span> Hoàn thiện bài viết (~600 chữ) theo bố cục 3 phần trước khi đối chiếu bài viết mẫu ở trang tiếp theo.</div>
+        <span id="wc-badge" style="font-weight:800; color:var(--primary);">0 chữ</span>
+      </div>
+
+      <div class="card" style="margin-bottom:10px;">
+        <div class="grid-2" style="gap:14px;">
+          <div>
+            <label for="hs-name" style="font-weight:700; display:block; text-align:left;">Họ và tên học sinh:</label>
+            <input id="hs-name" type="text" placeholder="Nguyễn Văn A" oninput="saveField('hs-name')" />
+          </div>
+          <div>
+            <label for="hs-class" style="font-weight:700; display:block; text-align:left;">Lớp:</label>
+            <input id="hs-class" type="text" placeholder="12A1" oninput="saveField('hs-class')" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="margin-bottom:12px;">
+          <label for="hs-essay-mb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">1. Mở bài (Giới thiệu 2 văn bản &amp; vấn đề nghị luận):</label>
+          <textarea id="hs-essay-mb" style="min-height:74px;" placeholder="Viết Mở bài của em..." oninput="saveField('hs-essay-mb'); updateWordCount();"></textarea>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label for="hs-essay-tb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">2. Thân bài (Vay mượn → Cải biến → Sáng tạo):</label>
+          <textarea id="hs-essay-tb" style="min-height:136px;" placeholder="Viết Thân bài của em..." oninput="saveField('hs-essay-tb'); updateWordCount();"></textarea>
+        </div>
+
+        <div>
+          <label for="hs-essay-kb" style="font-weight:800; color:var(--primary); display:block; text-align:left;">3. Kết bài (Khẳng định lại giá trị sáng tạo &amp; thông điệp):</label>
+          <textarea id="hs-essay-kb" style="min-height:74px;" placeholder="Viết Kết bài của em..." oninput="saveField('hs-essay-kb'); updateWordCount();"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: BÀI VIẾT MẪU (MÀU SẮC THEO QUY ƯỚC, KHÔNG GẠCH CHÂN) -->
+    <section class="slide" data-title="10. Bài viết mẫu (Tô màu hệ thống lập luận)">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 10 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">BÀI VIẾT MẪU ĐỐI CHIẾU</h2>
+        <button type="button" class="btn btn-outline" onclick="toggleAnalyze('sample-essay-box')">Bật / Tắt màu</button>
+      </div>
+
+      <div class="prompt-banner">
+        <strong>Đề bài thực hành:</strong> Viết bài văn nghị luận (khoảng 600 chữ) phân tích việc <span class="c-red-bold">vay mượn – cải biến – sáng tạo</span> trong vở kịch <span class="c-red-bold"><em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> so với truyện cổ tích cùng tên.
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-chip c-red-bold">Đỏ đậm: Vấn đề nghị luận / Tác phẩm &amp; Tác giả / Kết bài khẳng định</span>
+        <span class="legend-chip c-ld">Xanh dương: Luận điểm</span>
+        <span class="legend-chip c-ll">Xanh lá: Lí lẽ</span>
+        <span class="legend-chip c-dc">Tím: Dẫn chứng</span>
+        <span class="legend-chip c-other">Nâu cam: Yếu tố khác</span>
+      </div>
+
+      <div id="sample-essay-box" class="essay-box colored">
+        <p><span class="c-ll">Tiếp nhận và làm mới di sản tự sự dân gian luôn là hành trình đầy sức hấp dẫn của người nghệ sĩ. Từ cốt truyện cổ tích quen thuộc,</span> <span class="c-red-bold">việc vay mượn – cải biến – sáng tạo trong vở kịch <em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ</span> <span class="c-ll">đã tạo nên một tác phẩm giàu sức nặng tư tưởng, đặt ra những vấn đề sâu sắc về sự sống và nhân cách con người.</span></p>
+        <p><span class="c-ld">Trước hết, ở phương diện vay mượn, tác phẩm kế thừa những yếu tố nền tảng của truyện cổ tích để tạo điểm tựa nhận diện cho người tiếp nhận.</span> <span class="c-ll">Sự kế thừa này giúp vở kịch mang âm hưởng dân gian gần gũi, tạo cầu nối tự nhiên giữa câu chuyện xưa với vấn đề thời đại.</span> <span class="c-dc">Tình huống kì ảo do sự tắc trách gạch nhầm sổ của Nam Tào khiến Trương Ba phải nhập hồn vào thân xác anh hàng thịt, cùng các nhân vật quen thuộc như Trương Ba, vợ Trương Ba, Đế Thích vẫn được giữ lại.</span></p>
+        <p><span class="c-ld">Tuy nhiên, giá trị đột phá của tác phẩm nằm ở sự cải biến sâu sắc về xung đột và kết thúc.</span> <span class="c-ll">Nếu truyện cổ tích giải quyết tình huống theo hướng kì ảo, thuận chiều ước mơ dân gian thì</span> <span class="c-red-bold">Lưu Quang Vũ</span> <span class="c-ll">chuyển trọng tâm sang bi kịch nội tâm, giúp tác phẩm chạm tới chiều sâu nhân tính hiện đại.</span> <span class="c-dc">Hồn thanh cao bị giam hãm trong thể xác thô phàm, dần bị lấn át và tha hóa; cuối cùng Trương Ba kiên quyết từ chối nhập vào xác cu Tị, chấp nhận cái chết để giữ trọn sự thanh sạch của tâm hồn.</span></p>
+        <p><span class="c-ld">Cùng với cải biến, dấu ấn sáng tạo của tác phẩm thể hiện nổi bật qua nghệ thuật xây dựng đối thoại kịch và chiều sâu thông điệp.</span> <span class="c-ll">Qua đó, tác phẩm phê phán lối sống “sống nhờ”, “sống chắp vá” và khẳng định khát vọng được sống là chính mình một cách trọn vẹn.</span> <span class="c-dc">Những màn đối thoại trực diện, sắc sảo giữa Hồn và Xác phơi bày sự giằng xé gay gắt bên trong một con người, đồng thời làm hiện rõ sự tự vấn day dứt của Trương Ba và vẻ duy ý chí của Đế Thích.</span> <span class="c-other">Nhờ vậy, vấn đề của người xưa trở thành lời cảnh tỉnh thiết thân cho con người hôm nay.</span></p>
+        <p><span class="c-red-bold">Khép lại vở kịch, sự vay mượn – cải biến – sáng tạo trong <em>Hồn Trương Ba, da hàng thịt</em> của Lưu Quang Vũ đã khẳng định mạnh mẽ giá trị của lẽ sống chân thực, trọn vẹn và sức sống bền vững của tác phẩm khi biết làm mới di sản truyền thống bằng tư tưởng nhân văn sâu sắc.</span></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: TRÒ CHƠI TRẮC NGHIỆM -->
+    <section class="slide" data-title="11. Vượt mìn – Chinh phục luận điểm">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 11 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">TRÒ CHƠI: VƯỢT MÌN – CHINH PHỤC LUẬN ĐIỂM</h2>
+        <span class="tag">Trò chơi trắc nghiệm</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Luật chơi</span> Chọn đáp án đúng để vượt qua chướng ngại vật (3 lượt thử) • Bấm “Câu sau” để chinh phục toàn bộ thử thách.</div>
+        <div class="timer-inline">
+          <span>Mạng: <strong id="livesVal" style="color:#b91c1c;">♥♥♥</strong></span>
+          <button type="button" class="btn" onclick="resetGameQuiz()">↺ Chơi lại</button>
+        </div>
+      </div>
+
+      <div class="card" id="gameQuizCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <h3 id="gqTitle" style="margin:0;">Câu 1 / 3</h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" onclick="prevGq()">◀ Câu trước</button>
+            <button type="button" class="btn btn-primary" onclick="nextGq()">Câu sau ▶</button>
+          </div>
+        </div>
+        <p id="gqQuestion" style="margin-bottom:8px;"></p>
+        <div id="gqOptions"></div>
+        <div id="equalQuizFb" style="font-weight:700; margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PHẦN IV. LUYỆN TẬP VẬN DỤNG -->
+    <section class="slide" data-title="12. Phần IV. Luyện tập vận dụng">
+      <div class="lesson-mini-header">
+        <span>Bài 4 • Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học</span>
+        <span>Trang 12 / 12</span>
+      </div>
+      <div class="slide-header">
+        <h2 class="slide-title">PHẦN IV. LUYỆN TẬP VẬN DỤNG</h2>
+        <span id="rubric-total" class="tag" style="background:#d1fae5; color:#065f46;">Bảng kiểm: 0 / 10</span>
+      </div>
+
+      <div class="method-strip">
+        <div><span class="method-pill">Nhiệm vụ về nhà</span> <strong>Bước 1:</strong> Hoàn thiện bài viết ở nhà → <strong>Bước 2:</strong> Tự kiểm tra &amp; sửa bài dựa vào Bảng kiểm (Bước 4 SGK) → <strong>Bước 3:</strong> Xuất tệp và nộp bài lên <strong>Google Classroom</strong>.</div>
+      </div>
+
+      <div class="card">
+        <h3>Bảng kiểm tự đánh giá &amp; chỉnh sửa bài viết ở nhà (10 điểm)</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">Tiêu chí</th>
+              <th style="width:43%;">Yêu cầu kiểm tra &amp; chỉnh sửa</th>
+              <th style="width:35%;">Học sinh tự đánh giá</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Mở bài (1.5đ)</strong></td>
+              <td>Nêu đúng tác phẩm nguồn (cổ tích), kịch Lưu Quang Vũ và luận đề vay mượn – cải biến – sáng tạo.</td>
+              <td>
+                <button type="button" class="rubric-opt" onclick="setScore(0, 1.5, 'good', this)">Đạt tốt (1.5đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(0, 1.0, 'mid', this)">Khá (1đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(0, 0.5, 'low', this)">Cần sửa (0.5đ)</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Vay mượn (2.0đ)</strong></td>
+              <td>Chỉ rõ tình huống Nam Tào gạch nhầm sổ, mô-típ nhập hồn và hệ thống nhân vật kế thừa.</td>
+              <td>
+                <button type="button" class="rubric-opt" onclick="setScore(1, 2.0, 'good', this)">Đạt tốt (2đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(1, 1.25, 'mid', this)">Khá (1.25đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(1, 0.5, 'low', this)">Cần sửa (0.5đ)</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. Cải biến &amp; Sáng tạo (3.5đ)</strong></td>
+              <td>Phân tích xung đột Hồn – Xác, cái kết từ chối nhập xác cu Tị, đối thoại kịch và thông điệp nhân tính.</td>
+              <td>
+                <button type="button" class="rubric-opt" onclick="setScore(2, 3.5, 'good', this)">Đạt tốt (3.5đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(2, 2.5, 'mid', this)">Khá (2.5đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(2, 1.5, 'low', this)">Cần sửa (1.5đ)</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. Kết bài (1.5đ)</strong></td>
+              <td>Khẳng định giá trị sáng tạo của tác phẩm và ý nghĩa tiếp biến truyền thống.</td>
+              <td>
+                <button type="button" class="rubric-opt" onclick="setScore(3, 1.5, 'good', this)">Đạt tốt (1.5đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(3, 1.0, 'mid', this)">Khá (1đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(3, 0.5, 'low', this)">Cần sửa (0.5đ)</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5. Chỉnh sửa diễn đạt (1.5đ)</strong></td>
+              <td>Đã rà soát mạch lạc, chính tả, dấu câu và đảm bảo dung lượng bài viết (~600 chữ).</td>
+              <td>
+                <button type="button" class="rubric-opt" onclick="setScore(4, 1.5, 'good', this)">Đạt tốt (1.5đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(4, 1.0, 'mid', this)">Khá (1đ)</button>
+                <button type="button" class="rubric-opt" onclick="setScore(4, 0.5, 'low', this)">Cần sửa (0.5đ)</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card success">
+        <h3>Hướng dẫn nộp bài lên Google Classroom</h3>
+        <p><strong>1.</strong> Bấm nút <strong>“Tải tệp bài hoàn chỉnh (.txt)”</strong> hoặc <strong>“Xem &amp; Sao chép bài nộp”</strong> bên dưới sau khi đã rà soát theo Bảng kiểm.</p>
+        <p style="margin-top:4px;"><strong>2.</strong> Truy cập lớp học trên <strong>Google Classroom</strong> → mở bài tập <em>“Bài 4 – Viết bài văn nghị luận về việc vay mượn – cải biến – sáng tạo”</em> → đính kèm tệp hoặc dán bài làm và bấm <strong>Nộp bài (Turn in)</strong>.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn-primary" onclick="openSubmitModal()">Xem &amp; Sao chép bài nộp</button>
+          <button type="button" class="btn btn-success" onclick="exportStudentWork()">Tải tệp bài hoàn chỉnh (.txt)</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL XEM & NỘP BÀI -->
+  <div id="submit-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('submit-modal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border); padding-bottom:8px; margin-bottom:12px;">
+        <h3 style="color:var(--primary);">Bài làm hoàn chỉnh &amp; Kết quả Bảng kiểm</h3>
+        <button class="btn" onclick="closeModal('submit-modal')">Đóng</button>
+      </div>
+      <textarea id="submitPreviewText" style="min-height:240px;" readonly></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-primary" onclick="copyTextSafe(document.getElementById('submitPreviewText').value)">Sao chép toàn bộ</button>
+        <button type="button" class="btn btn-warn" onclick="shareWork()">Chia sẻ nhanh</button>
+        <button type="button" class="btn btn-success" onclick="exportStudentWork()">Tải tệp (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOMBAR -->
+  <div class="bottombar">
+    <div id="stepIndicator">Nhấn → để mở lần lượt từng nội dung</div>
+    <div id="slideCounter">Trang 1 / 12</div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideSelect = document.getElementById('slideSelect');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const stepIndicator = document.getElementById('stepIndicator');
+    let currentIdx = 0, fontScale = 1, scoreA = 0, scoreB = 0, studentModeOn = false;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.dataset.title || `Trang ${i + 1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function toggleStudentMode(force) {
+      studentModeOn = typeof force === 'boolean' ? force : !studentModeOn;
+      document.body.classList.toggle('student-mode', studentModeOn);
+      const btn = document.getElementById('btnStudentMode');
+      if (btn) {
+        btn.style.background = studentModeOn ? '#059669' : '#334155';
+        btn.textContent = studentModeOn ? '✓ Chế độ HS' : 'Chế độ HS';
+      }
+      updateStepStatus();
+    }
+
+    function updateStepStatus() {
+      const items = slides[currentIdx].querySelectorAll('.reveal-item');
+      if (!items.length) { stepIndicator.textContent = `Trang ${currentIdx + 1}`; return; }
+      const total = items.length;
+      const shown = total - slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').length;
+      stepIndicator.textContent = `Đã mở ${shown}/${total} mục • Nhấn →`;
+    }
+
+    function updateSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+      slideSelect.value = currentIdx;
+      slideCounter.textContent = `Trang ${currentIdx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      updateStepStatus();
+    }
+
+    function goToSlide(idx) { currentIdx = Math.max(0, Math.min(slides.length - 1, idx)); updateSlide(); }
+    function nextSlide() { goToSlide(currentIdx + 1); }
+    function prevSlide() { goToSlide(currentIdx - 1); }
+
+    function revealNext() {
+      const nextHidden = slides[currentIdx].querySelector('.reveal-item.is-hidden');
+      if (nextHidden) { nextHidden.classList.remove('is-hidden'); updateStepStatus(); }
+      else if (currentIdx < slides.length - 1) nextSlide();
+    }
+    function revealAll() { slides[currentIdx].querySelectorAll('.reveal-item.is-hidden').forEach(el => el.classList.remove('is-hidden')); updateStepStatus(); }
+    function changeFont(d) { fontScale = Math.min(1.25, Math.max(0.85, +(fontScale + d).toFixed(2))); document.documentElement.style.setProperty('--body-fs', Math.round(22 * fontScale) + 'px'); }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
+    function toggleAnalyze(id) { const el = document.getElementById(id); if (el) el.classList.toggle('colored'); }
+    function toggleAnswer(id) { const el = document.getElementById(id); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
+
+    /* Trò chơi Lật mảnh ghép: Bấm lần 1 -> Câu hỏi, Bấm lần 2 -> Đáp án */
+    const PUZZLES = [
+      { q: 'Vay mượn trong sáng tác văn học là gì?', a: 'Tiếp nhận yếu tố có sẵn (cốt truyện, mô-típ, nhân vật, tình huống) làm nền tảng.' },
+      { q: 'Cải biến trong tiếp nhận văn học là gì?', a: 'Thay đổi cách tổ chức tình huống, xung đột, kết thúc hoặc vai trò nhân vật.' },
+      { q: 'Sáng tạo trong sáng tác văn học là gì?', a: 'Định hình tư tưởng, cảm hứng, nghệ thuật và thông điệp mới giàu giá trị thời đại.' },
+      { q: 'Luận đề của bài nghị luận này là gì?', a: 'Vấn đề vay mượn – cải biến – sáng tạo trong một tác phẩm văn học cụ thể.' },
+      { q: 'Lí lẽ và bằng chứng giữ vai trò gì?', a: 'Lí lẽ phân tích khía cạnh tiếp biến; bằng chứng trích dẫn cụ thể từ hai văn bản để chứng minh.' },
+      { q: 'Vì sao cần đối chiếu với tác phẩm nguồn?', a: 'Để thấy rõ cả điểm kế thừa lẫn giá trị cách tân độc đáo của tác giả đời sau.' }
+    ];
+    function stepPuzzle(idx, btn) {
+      const item = PUZZLES[idx];
+      if (!item) return;
+      const step = Number(btn.dataset.step || '0');
+      if (step === 0) {
+        btn.dataset.step = '1';
+        btn.classList.add('state-q');
+        btn.innerHTML = `<span class="tile-badge">Mảnh ghép ${idx + 1} • Câu hỏi</span><span>${item.q}</span>`;
+      } else if (step === 1) {
+        btn.dataset.step = '2';
+        btn.classList.remove('state-q');
+        btn.classList.add('state-a');
+        btn.innerHTML = `<span class="tile-badge">Mảnh ghép ${idx + 1} • Đáp án</span><span><strong>Hỏi:</strong> ${item.q}<br><strong>Đáp:</strong> ${item.a}</span>`;
+      }
+    }
+    function resetPuzzleAndScore() {
+      resetScores();
+      document.querySelectorAll('#puzzleGrid .puzzle-tile').forEach((tile, i) => {
+        tile.dataset.step = '0';
+        tile.classList.remove('state-q', 'state-a');
+        tile.innerHTML = `<span class="tile-badge">Mảnh ghép ${i + 1}</span><span>Bấm lần 1 xem câu hỏi</span>`;
+      });
+    }
+
+    function checkReqQuiz(btn, ok) {
+      const fb = document.getElementById('reqQuizFb');
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      fb.style.display = 'block';
+      if (ok) {
+        btn.classList.add('correct');
+        fb.style.color = '#047857';
+        fb.textContent = '✓ Chính xác! Người viết cần phân tích cả sự kế thừa, cách tân và đánh giá giá trị dựa trên dẫn chứng cụ thể.';
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '✕ Chưa chính xác, em hãy đối chiếu lại 4 yêu cầu cốt lõi của kiểu bài.';
+      }
+    }
+
+    let selectedLeft = null, selectedRight = null, matchedCount = 0;
+    function pickMatch(btn) {
+      if (btn.classList.contains('matched')) return;
+      const side = btn.dataset.side;
+      const slide7 = slides[6];
+      slide7.querySelectorAll(`.match-btn[data-side="${side}"]:not(.matched)`).forEach(b => b.classList.remove('selected', 'mismatch'));
+      btn.classList.add('selected');
+      if (side === 'left') selectedLeft = btn;
+      else selectedRight = btn;
+
+      const fb = document.getElementById('matchFb');
+      if (selectedLeft && selectedRight) {
+        if (selectedLeft.dataset.pair === selectedRight.dataset.pair) {
+          selectedLeft.classList.remove('selected');
+          selectedRight.classList.remove('selected');
+          selectedLeft.classList.add('matched');
+          selectedRight.classList.add('matched');
+          matchedCount++;
+          fb.style.color = '#047857';
+          fb.textContent = matchedCount === 3
+            ? '✓ Hoàn thành cả 3 cặp nối! Bây giờ các nhóm cùng thực hành viết (Bước 3 & 4).'
+            : `✓ Đúng cặp (${matchedCount}/3)! Tiếp tục nối các cặp còn lại.`;
+          selectedLeft = null;
+          selectedRight = null;
+        } else {
+          const l = selectedLeft, r = selectedRight;
+          l.classList.add('mismatch');
+          r.classList.add('mismatch');
+          fb.style.color = '#b91c1c';
+          fb.textContent = '✕ Chưa khớp cặp luận điểm – dẫn chứng, hãy chọn lại!';
+          setTimeout(() => { l.classList.remove('selected', 'mismatch'); r.classList.remove('selected', 'mismatch'); }, 650);
+          selectedLeft = null;
+          selectedRight = null;
+        }
+      }
+    }
+    function resetMatchGame() {
+      selectedLeft = null;
+      selectedRight = null;
+      matchedCount = 0;
+      slides[6].querySelectorAll('.match-btn').forEach(b => b.classList.remove('selected', 'matched', 'mismatch'));
+      document.getElementById('matchFb').textContent = '';
+    }
+
+    const timers = { t1: { sec: 600, iv: null }, t2: { sec: 600, iv: null }, t3: { sec: 900, iv: null } };
+    function renderTimer(k) { const el = document.getElementById(k); if (el) el.textContent = `${String(Math.floor(timers[k].sec/60)).padStart(2,'0')}:${String(timers[k].sec%60).padStart(2,'0')}`; }
+    function startTimer(k) { if (timers[k].iv) return; timers[k].iv = setInterval(() => { if (timers[k].sec > 0) { timers[k].sec--; renderTimer(k); } else { clearInterval(timers[k].iv); timers[k].iv = null; showToast('Hết thời gian thảo luận! Mời đại diện nhóm trình bày.'); } }, 1000); }
+    function pauseTimer(k) { clearInterval(timers[k].iv); timers[k].iv = null; }
+    function resetTimer(k, s) { pauseTimer(k); timers[k].sec = s; renderTimer(k); }
+
+    function switchGrp(btn, prefix, n) {
+      const card = btn.closest('.card');
+      card.querySelectorAll('.grp-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      card.querySelectorAll('.grp-pane').forEach(p => p.classList.toggle('active', p.dataset.grp === `${prefix}-${n}`));
+    }
+
+    function addScore(team, pts) { if (team === 'A') { scoreA += pts; document.getElementById('scoreA').textContent = scoreA; } else { scoreB += pts; document.getElementById('scoreB').textContent = scoreB; } }
+    function resetScores() { scoreA = 0; scoreB = 0; document.getElementById('scoreA').textContent = 0; document.getElementById('scoreB').textContent = 0; }
+
+    const GAME_QUIZ = [
+      {
+        q: 'Điểm cải biến cốt lõi ở phần kết của vở kịch Hồn Trương Ba, da hàng thịt so với truyện cổ tích là gì?',
+        opts: [
+          'A. Trương Ba được thần tiên ban cho thân xác mới đẹp đẽ hơn',
+          'B. Trương Ba từ chối nhập vào xác cu Tị để giữ sự sống vẹn nguyên',
+          'C. Trương Ba chấp nhận sống chung với xác hàng thịt đến hết đời',
+          'D. Trương Ba quay lại nhập vào thân xác cũ đã phân hủy trước đó'
+        ],
+        ans: 1,
+        okMsg: '✓ Chính xác! Sự từ chối nhập xác cu Tị thể hiện khát vọng sống vẹn nguyên, không làm khổ người khác.',
+        errMsg: '✕ Vướng mìn rồi! Hãy đối chiếu lại phần kết của vở kịch Lưu Quang Vũ.'
+      },
+      {
+        q: 'Trong ngữ liệu tham khảo "Sự tích những ngày đẹp trời", nhân vật Mị Nương được "biến đổi" thế nào so với mẫu gốc truyền thuyết?',
+        opts: [
+          'A. Trở thành nhân vật phản diện mưu mô',
+          'B. Không còn là "nguyên cớ" mờ nhạt, vừa chu toàn bổn phận vừa có khát vọng, nỗi niềm riêng',
+          'C. Không có tâm trạng giằng xé nội tâm',
+          'D. Thay đổi hoàn toàn tên gọi và xuất thân'
+        ],
+        ans: 1,
+        okMsg: '✓ Chính xác! Mị Nương vừa giữ nét đẹp bổn phận Việt Nam vừa có những "chút riêng nhỏ âm thầm".',
+        errMsg: '✕ Vướng mìn rồi! Hãy xem lại phần phân tích nhân vật Mị Nương ở ngữ liệu tham khảo.'
+      },
+      {
+        q: 'Khi phân tích sự "sáng tạo" trong bài văn nghị luận kiểu này, người viết cần chú trọng điều gì?',
+        opts: [
+          'A. Kể lại toàn bộ cốt truyện cũ mà không đối chiếu tác phẩm mới',
+          'B. Liệt kê ý rời rạc, bỏ qua nghệ thuật và thông điệp',
+          'C. Làm rõ sự đổi mới về nghệ thuật, tư tưởng, thông điệp gắn với dẫn chứng cụ thể',
+          'D. Chỉ chép lại lời nhận xét chung chung'
+        ],
+        ans: 2,
+        okMsg: '✓ Chính xác! Sáng tạo cần gắn với nghệ thuật, tư tưởng, thông điệp và dẫn chứng xác đáng.',
+        errMsg: '✕ Vướng mìn rồi! Hãy nhớ lại yêu cầu của kĩ năng viết bài nghị luận dạng này.'
+      }
+    ];
+    let gqIdx = 0, lives = 3;
+    function renderGameQuiz() {
+      const item = GAME_QUIZ[gqIdx];
+      if (!item) return;
+      document.getElementById('gqTitle').textContent = `Câu ${gqIdx + 1} / ${GAME_QUIZ.length}`;
+      document.getElementById('gqQuestion').textContent = item.q;
+      document.getElementById('equalQuizFb').textContent = '';
+      document.getElementById('livesVal').textContent = lives > 0 ? '♥'.repeat(lives) : 'Hết mạng';
+      const box = document.getElementById('gqOptions');
+      box.innerHTML = '';
+      item.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = optText;
+        b.onclick = () => checkEqualQuiz(b, i === item.ans, item.okMsg, item.errMsg);
+        box.appendChild(b);
+      });
+    }
+    function checkEqualQuiz(btn, ok, okMsg, errMsg) {
+      const fb = document.getElementById('equalQuizFb');
+      btn.closest('#gameQuizCard').querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      if (ok) {
+        btn.classList.add('correct');
+        fb.style.color = '#047857';
+        fb.textContent = okMsg;
+      } else {
+        btn.classList.add('wrong');
+        if (lives > 0) lives--;
+        document.getElementById('livesVal').textContent = lives > 0 ? '♥'.repeat(lives) : 'Hết mạng';
+        fb.style.color = '#b91c1c';
+        fb.textContent = lives > 0 ? errMsg : '✕ Hết lượt! Bấm "Chơi lại" để thử lại từ đầu.';
+      }
+    }
+    function nextGq() { gqIdx = (gqIdx + 1) % GAME_QUIZ.length; renderGameQuiz(); }
+    function prevGq() { gqIdx = (gqIdx - 1 + GAME_QUIZ.length) % GAME_QUIZ.length; renderGameQuiz(); }
+    function resetGameQuiz() { gqIdx = 0; lives = 3; renderGameQuiz(); }
+
+    const FIELDS = ['g-p1-1','g-p1-2','g-p1-3','g-p1-4','g-p2-1','g-p2-2','g-p2-3','g-p2-4','g-dy-1','g-dy-2','g-dy-3','g-dy-4','hs-name','hs-class','hs-essay-mb','hs-essay-tb','hs-essay-kb'];
+    function saveField(id) { const el = document.getElementById(id); if (el) try { localStorage.setItem('nv12_b4v4_' + id, el.value); } catch (e) {} }
+    function restoreFields() { FIELDS.forEach(id => { const el = document.getElementById(id); if (el) try { const v = localStorage.getItem('nv12_b4v4_' + id); if (v !== null) el.value = v; } catch (e) {} }); }
+    function updateWordCount() {
+      const txt = ['hs-essay-mb', 'hs-essay-tb', 'hs-essay-kb'].map(id => document.getElementById(id)?.value || '').join(' ').trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      const b = document.getElementById('wc-badge');
+      if (b) b.textContent = `${count} chữ`;
+    }
+
+    const rubricScores = [0, 0, 0, 0, 0];
+    function setScore(idx, val, tier, btn) {
+      rubricScores[idx] = val;
+      const td = btn.closest('td');
+      td.querySelectorAll('.rubric-opt').forEach(b => b.classList.remove('active-good', 'active-mid', 'active-low'));
+      btn.classList.add(`active-${tier}`);
+      const total = rubricScores.reduce((a, b) => a + b, 0);
+      document.getElementById('rubric-total').textContent = `Bảng kiểm: ${total} / 10`;
+    }
+
+    function exportGroupDrafts() {
+      const lines = ['DÀN Ý 4 NHÓM – VAY MƯỢN, CẢI BIẾN, SÁNG TẠO (HỒN TRƯƠNG BA, DA HÀNG THỊT)'];
+      ['g-dy-1', 'g-dy-2', 'g-dy-3', 'g-dy-4'].forEach((id, i) => {
+        lines.push('', `NHÓM ${i + 1}:`, (document.getElementById(id)?.value || '').trim() || '(Chưa nhập)');
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Dan_y_4_Nhom_Bai4_NV12.txt'; a.click();
+      showToast('Đã xuất dàn ý 4 nhóm (.txt)!');
+    }
+
+    function buildStudentText() {
+      const g = id => (document.getElementById(id)?.value || '').trim() || '(chưa điền)';
+      const total = rubricScores.reduce((a, b) => a + b, 0);
+      return [
+        'BÀI LÀM HOÀN CHỈNH NỘP GOOGLE CLASSROOM – NGỮ VĂN 12 (BÀI 4)',
+        `Họ và tên: ${g('hs-name')} | Lớp: ${g('hs-class')}`,
+        `Kết quả tự đánh giá theo Bảng kiểm: ${total} / 10 điểm`,
+        '----------------------------------------',
+        '1. MỞ BÀI:', g('hs-essay-mb'),
+        '', '2. THÂN BÀI:', g('hs-essay-tb'),
+        '', '3. KẾT BÀI:', g('hs-essay-kb')
+      ].join('\n');
+    }
+    function openSubmitModal() {
+      document.getElementById('submitPreviewText').value = buildStudentText();
+      document.getElementById('submit-modal').classList.add('open');
+    }
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✓ Đã sao chép bài làm! Em hãy nộp lên Google Classroom.')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('✓ Đã sao chép bài làm!'); } catch (e) { showToast('Vui lòng bôi đen để sao chép.'); }
+      document.body.removeChild(ta);
+    }
+    function shareWork() {
+      const text = buildStudentText();
+      if (navigator.share) navigator.share({ title: 'Bài làm Ngữ văn 12 - Bài 4', text }).catch(() => copyTextSafe(text));
+      else copyTextSafe(text);
+    }
+    function exportStudentWork() {
+      const blob = new Blob([buildStudentText()], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Bai_lam_Hoan_chinh_Bai4_NV12.txt'; a.click();
+      showToast('Đã tải tệp bài làm (.txt) để nộp Google Classroom!');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'Escape') { closeModal('submit-modal'); return; }
+      if (e.key === 'ArrowRight' && !e.shiftKey) { e.preventDefault(); revealNext(); }
+      if ((e.key === 'ArrowRight' && e.shiftKey) || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+    (function setupTouchSwipe() {
+      const stage = document.querySelector('.stage'); let sx = 0, sy = 0;
+      stage.addEventListener('touchstart', e => { if (e.target.closest('textarea, input, select')) return; sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+      stage.addEventListener('touchend', e => { if (!sx) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = 0; sy = 0; if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) nextSlide(); else prevSlide(); } }, { passive: true });
+    })();
+
+    if (window.innerWidth <= 900) toggleStudentMode(true);
+    restoreFields();
+    updateWordCount();
+    renderGameQuiz();
+    updateSlide();
+  </script>
+</body>
+</html>
